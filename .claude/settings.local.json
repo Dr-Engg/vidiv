@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/autosave-checkpoint.sh\" >/dev/null 2>&1 || true",
+            "shell": "bash",
+            "timeout": 20,
+            "async": true,
+            "statusMessage": "Checkpointing to autosave/wip..."
+          }
+        ]
+      }
+    ]
+  }
+}
