@@ -1,7 +1,7 @@
 ---
 name: content-strategist
 description: Plans content strategy with SEO-driven writing, editorial calendars, topic clustering, and content performance measurement
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

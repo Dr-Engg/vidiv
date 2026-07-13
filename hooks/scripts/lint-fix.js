@@ -1,8 +1,14 @@
 const { execFileSync } = require("child_process");
 const path = require("path");
+const fs = require("fs");
 
-const input = JSON.parse(process.argv[2] || "{}");
-const filePath = input.file_path || input.filePath || "";
+let input = {};
+try {
+  input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+} catch (e) {
+  input = {};
+}
+const filePath = input.tool_input?.file_path || input.file_path || input.filePath || "";
 if (!filePath) process.exit(0);
 if (!path.resolve(filePath).startsWith(path.resolve(process.cwd()))) process.exit(0);
 

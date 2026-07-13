@@ -1,5 +1,12 @@
-const input = JSON.parse(process.argv[2] || "{}");
-const command = (input.command || "").trim();
+const fs = require("fs");
+
+let input = {};
+try {
+  input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+} catch (e) {
+  input = {};
+}
+const command = (input.command || input.tool_input?.command || "").trim();
 
 if (!command.startsWith("git push")) {
   console.log(JSON.stringify({ allowed: true }));
@@ -23,7 +30,15 @@ if (!command.includes("origin") && !command.includes("-u")) {
 }
 
 if (warnings.length > 0) {
-  console.log(JSON.stringify({ warnings, command }));
+  console.log(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "PreToolUse",
+        permissionDecision: "ask",
+        permissionDecisionReason: "Before pushing:\n" + warnings.map((w) => "  - " + w).join("\n"),
+      },
+    })
+  );
 } else {
   console.log(JSON.stringify({ allowed: true }));
 }

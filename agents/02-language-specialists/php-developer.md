@@ -1,7 +1,7 @@
 ---
 name: php-developer
 description: PHP 8.3+ and Laravel 11 development with Eloquent, queues, middleware, and Composer package management
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

@@ -1,7 +1,12 @@
-const { execFileSync } = require("child_process");
+const fs = require("fs");
 
-const input = JSON.parse(process.argv[2] || "{}");
-const command = input.command || input.input || "";
+let input = {};
+try {
+  input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+} catch (e) {
+  input = {};
+}
+const command = input.command || input.tool_input?.command || input.input || "";
 
 if (!command.includes("git commit")) process.exit(0);
 
@@ -32,10 +37,17 @@ if (firstChar && firstChar === firstChar.toUpperCase()) {
 if (errors.length > 0) {
   console.log(
     JSON.stringify({
-      decision: "block",
-      reason: "Commit message issues:\n" + errors.map((e) => "  - " + e).join("\n"),
+      hookSpecificOutput: {
+        hookEventName: "PreToolUse",
+        permissionDecision: "deny",
+        permissionDecisionReason:
+          "Commit message issues:\n" + errors.map((e) => "  - " + e).join("\n"),
+      },
     })
   );
 } else {
-  console.log(JSON.stringify({ decision: "allow", message: "Commit message looks good" }));
+  // No issues — say nothing and let normal permission flow continue
+  // rather than force-allowing (which would bypass the user's own
+  // permission rules for this and any other matched Bash commands).
+  console.log(JSON.stringify({ message: "Commit message looks good" }));
 }

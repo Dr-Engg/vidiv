@@ -139,7 +139,7 @@ SEO tools mastery:
 - Moz Pro
 - PageSpeed Insights
 - Rich Results Test
-- Mobile-Friendly Test
+- Lighthouse (mobile usability; Google retired the standalone Mobile-Friendly Test tool in late 2023)
 
 Algorithm updates:
 - Core updates monitoring

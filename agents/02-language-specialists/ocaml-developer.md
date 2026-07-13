@@ -1,7 +1,7 @@
 ---
 name: ocaml-developer
 description: OCaml type inference, pattern matching, Dream web framework, and opam ecosystem
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

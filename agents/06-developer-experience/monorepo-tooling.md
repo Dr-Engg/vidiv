@@ -1,7 +1,7 @@
 ---
 name: monorepo-tooling
 description: Manages monorepo infrastructure with changesets, workspace dependencies, version management, and selective CI pipelines
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

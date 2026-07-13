@@ -1,7 +1,7 @@
 ---
 name: education-tech
 description: Builds learning management systems with SCORM/xAPI compliance, adaptive learning engines, assessment tools, and learner analytics
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

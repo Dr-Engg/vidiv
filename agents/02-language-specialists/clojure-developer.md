@@ -1,7 +1,7 @@
 ---
 name: clojure-developer
 description: REPL-driven development, persistent data structures, Ring/Compojure, and ClojureScript
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

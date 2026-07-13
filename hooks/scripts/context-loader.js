@@ -40,4 +40,27 @@ if (fs.existsSync(envExample) && !fs.existsSync(envFile)) {
   context.warning = "Missing .env file. Copy from .env.example";
 }
 
-console.log(JSON.stringify(context));
+const contextLines = [];
+if (context.claudeMd) contextLines.push(`CLAUDE.md present (${context.claudeMd.lines} lines).`);
+if (context.git) contextLines.push(`Git branch: ${context.git.branch}, ${context.git.changedFiles} changed file(s).`);
+if (context.projectType && context.projectType.length) {
+  contextLines.push(`Project type files: ${context.projectType.join(", ")}`);
+}
+if (typeof context.pendingTodos === "number") {
+  contextLines.push(`Pending todos: ${context.pendingTodos}`);
+}
+if (context.warning) contextLines.push(`Warning: ${context.warning}`);
+
+if (contextLines.length > 0) {
+  console.log(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "SessionStart",
+        additionalContext: contextLines.join("\n"),
+      },
+      ...context,
+    })
+  );
+} else {
+  console.log(JSON.stringify(context));
+}

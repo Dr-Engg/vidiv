@@ -1,7 +1,7 @@
 ---
 name: computer-vision-engineer
 description: Builds image classification, object detection, and segmentation pipelines using OpenCV, PyTorch, and production-grade inference optimization
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

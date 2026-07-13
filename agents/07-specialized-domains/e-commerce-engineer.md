@@ -1,7 +1,7 @@
 ---
 name: e-commerce-engineer
 description: Builds e-commerce systems including product catalogs, shopping carts, inventory management, and order processing
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

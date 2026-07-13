@@ -1,7 +1,7 @@
 ---
 name: testing-infrastructure
 description: Designs test runners, CI test splitting, flaky test management, and test infrastructure that scales across large engineering organizations
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

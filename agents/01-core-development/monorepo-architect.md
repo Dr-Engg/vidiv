@@ -1,7 +1,7 @@
 ---
 name: monorepo-architect
 description: Turborepo/Nx workspace strategies, dependency graphs, and monorepo build optimization
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

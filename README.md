@@ -12,9 +12,9 @@ This repo is content, not a product: drop what you need into `.claude/`
 
 <!-- BEGIN:STATS -->
 - **210** agents across **10** categories
-- **42** commands across **9** categories
+- **42** commands across **8** categories
 - **40** skills
-- **20** hook scripts
+- **21** hook scripts
 - **15** rules
 - **16** MCP config bundles
 
@@ -63,7 +63,6 @@ Slash commands (`.claude/commands/<category>/<name>.md`), invoked as
 <!-- BEGIN:COMMAND_CATEGORIES -->
 | Category | Commands |
 |---|---|
-| .claude-plugin |  |
 | architecture | `/architecture:adr`, `/architecture:design-review`, `/architecture:diagram`, `/architecture:migrate`, `/architecture:plan`, `/architecture:refactor` |
 | devops | `/devops:ci-pipeline`, `/devops:deploy`, `/devops:dockerfile`, `/devops:k8s-manifest`, `/devops:monitor` |
 | documentation | `/documentation:api-docs`, `/documentation:doc-gen`, `/documentation:memory-bank`, `/documentation:onboard`, `/documentation:update-codemap` |

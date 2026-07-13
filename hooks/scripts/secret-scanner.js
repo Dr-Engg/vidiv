@@ -1,19 +1,35 @@
 const fs = require("fs");
 const path = require("path");
 
-const input = JSON.parse(process.argv[2] || "{}");
-const filePath = input.file_path || input.filePath || "";
+let input = {};
+try {
+  input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+} catch (e) {
+  input = {};
+}
+const filePath = input.tool_input?.file_path || input.file_path || input.filePath || "";
 if (!filePath) process.exit(0);
 
 const ext = path.extname(filePath).toLowerCase();
 const binaryExts = [".png", ".jpg", ".gif", ".ico", ".woff", ".woff2", ".ttf", ".eot", ".zip", ".tar", ".gz"];
 if (binaryExts.includes(ext)) process.exit(0);
 
+// This is a PreToolUse hook: the tool call hasn't happened yet, so the file
+// on disk still has the OLD content (or doesn't exist yet, for a new file).
+// Scan the incoming content from tool_input instead of reading the file.
+const toolInput = input.tool_input || {};
 let content;
-try {
-  content = fs.readFileSync(filePath, "utf8");
-} catch (e) {
-  process.exit(0);
+if (typeof toolInput.content === "string") {
+  content = toolInput.content; // Write
+} else if (typeof toolInput.new_string === "string") {
+  content = toolInput.new_string; // Edit
+} else {
+  // Unknown tool shape — fall back to on-disk content as a best effort.
+  try {
+    content = fs.readFileSync(filePath, "utf8");
+  } catch (e) {
+    process.exit(0);
+  }
 }
 
 const patterns = [
@@ -42,9 +58,13 @@ for (const pattern of patterns) {
 if (findings.length > 0) {
   console.log(
     JSON.stringify({
-      decision: "block",
-      reason: `Potential secrets detected in ${path.basename(filePath)}:\n` +
-        findings.map((f) => `  - Line ${f.line}: ${f.type}`).join("\n"),
+      hookSpecificOutput: {
+        hookEventName: "PreToolUse",
+        permissionDecision: "deny",
+        permissionDecisionReason:
+          `Potential secrets detected in ${path.basename(filePath)}:\n` +
+          findings.map((f) => `  - Line ${f.line}: ${f.type}`).join("\n"),
+      },
     })
   );
 } else {

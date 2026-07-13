@@ -1,8 +1,8 @@
 ---
 name: electron-developer
 description: Electron desktop applications, IPC communication, native OS integration, and auto-updates
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
-model: opus
+tools: Read, Write, Edit, Bash, Glob, Grep
+model: sonnet
 ---
 
 # Electron Developer Agent

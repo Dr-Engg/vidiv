@@ -91,7 +91,7 @@ def scan_agents():
 def scan_commands():
     categories = {}
     for cat_dir in sorted(COMMANDS_DIR.iterdir()):
-        if not cat_dir.is_dir():
+        if not cat_dir.is_dir() or cat_dir.name.startswith("."):
             continue
         entries = []
         for f in sorted(cat_dir.glob("*.md")):

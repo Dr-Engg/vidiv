@@ -1,7 +1,7 @@
 ---
 name: recommendation-engine
 description: Designs recommendation systems using collaborative filtering, content-based methods, and hybrid approaches with real-time personalization
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

@@ -36,7 +36,7 @@ Flutter architecture:
 
 State management:
 - Provider patterns
-- Riverpod 2.0
+- Riverpod 2.x/3.x
 - BLoC/Cubit
 - GetX reactive
 - Redux implementation

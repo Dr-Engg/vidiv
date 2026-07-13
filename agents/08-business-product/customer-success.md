@@ -1,7 +1,7 @@
 ---
 name: customer-success
 description: Builds customer support infrastructure with ticket triage, knowledge base systems, workflow automation, and customer health scoring
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

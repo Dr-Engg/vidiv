@@ -1,7 +1,7 @@
 ---
 name: security-researcher
 description: Conducts CVE analysis, vulnerability research, threat modeling, attack surface assessment, and security advisory evaluation
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

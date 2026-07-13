@@ -1,7 +1,7 @@
 ---
 name: test-architect
 description: Testing strategy with unit/integration/e2e, TDD, property-based testing, and mutation testing
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

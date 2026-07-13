@@ -1,7 +1,7 @@
 ---
 name: feature-engineer
 description: Designs feature stores, feature pipelines, and encoding strategies that ensure consistent feature computation across training and serving
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

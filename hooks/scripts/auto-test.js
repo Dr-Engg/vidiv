@@ -2,8 +2,13 @@ const { execFileSync } = require("child_process");
 const path = require("path");
 const fs = require("fs");
 
-const input = JSON.parse(process.argv[2] || "{}");
-const filePath = input.file_path || input.filePath || "";
+let input = {};
+try {
+  input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+} catch (e) {
+  input = {};
+}
+const filePath = input.tool_input?.file_path || input.file_path || input.filePath || "";
 if (!filePath) process.exit(0);
 if (!path.resolve(filePath).startsWith(path.resolve(process.cwd()))) process.exit(0);
 
@@ -12,12 +17,23 @@ if (![".ts", ".tsx", ".js", ".jsx", ".py", ".go", ".rs"].includes(ext)) process.
 
 const dir = path.dirname(filePath);
 const base = path.basename(filePath, ext);
+
+// Build a "src" -> "tests" sibling directory in a path-separator-safe way
+// (the old code did dir.replace("/src/", "/tests/") which never matched on
+// Windows, where dir uses backslashes).
+const dirParts = dir.split(path.sep);
+const srcIdx = dirParts.lastIndexOf("src");
+const testsDir =
+  srcIdx !== -1
+    ? [...dirParts.slice(0, srcIdx), "tests", ...dirParts.slice(srcIdx + 1)].join(path.sep)
+    : dir;
+
 const testPatterns = [
   path.join(dir, `${base}.test${ext}`),
   path.join(dir, `${base}.spec${ext}`),
   path.join(dir, "__tests__", `${base}.test${ext}`),
   path.join(dir, "__tests__", `${base}${ext}`),
-  path.join(dir.replace("/src/", "/tests/"), `test_${base}.py`),
+  path.join(testsDir, `test_${base}.py`),
 ];
 
 const testFile = testPatterns.find((p) => fs.existsSync(p));
@@ -43,5 +59,12 @@ try {
   console.log(JSON.stringify({ tests: "pass", file: testFile, output: output.toString().slice(-300) }));
 } catch (e) {
   const stderr = (e.stderr || e.stdout || "").toString().slice(0, 500);
-  console.log(JSON.stringify({ tests: "fail", file: testFile, output: stderr }));
+  console.log(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "PostToolUse",
+        additionalContext: `Related test ${testFile} FAILED:\n${stderr}`,
+      },
+    })
+  );
 }

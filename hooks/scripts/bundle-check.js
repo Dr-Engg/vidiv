@@ -2,8 +2,13 @@ const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-const input = JSON.parse(process.argv[2] || "{}");
-const filePath = input.file_path || input.filePath || "";
+let input = {};
+try {
+  input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+} catch (e) {
+  input = {};
+}
+const filePath = input.tool_input?.file_path || input.file_path || input.filePath || "";
 if (!filePath) process.exit(0);
 
 const ext = path.extname(filePath).toLowerCase();
@@ -51,6 +56,14 @@ const result = { bundleSize: `${sizeMB}MB`, directory: path.basename(distDir) };
 
 if (parseFloat(sizeMB) > thresholdMB) {
   result.warning = `Bundle size (${sizeMB}MB) exceeds ${thresholdMB}MB threshold`;
+  console.log(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "PostToolUse",
+        additionalContext: `Bundle size check: ${result.warning} (directory: ${result.directory})`,
+      },
+    })
+  );
+} else {
+  console.log(JSON.stringify(result));
 }
-
-console.log(JSON.stringify(result));

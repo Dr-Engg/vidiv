@@ -189,11 +189,10 @@ Delivery notification:
 - Partner with **api-documenter** on health IT interface specifications
 - Coordinate with **security-engineer** on HIPAA technical safeguards
 
-## Source and Installation
+## Source
 
-This agent is backed by 51 specialized sub-agents from the open-source healthcare-agents project. 10 agents score 80+ on automated eval.
+This agent's domain coverage is adapted from the open-source healthcare-agents project (51 specialized sub-agents spanning the domains above). Consult the upstream repository for domain detail and provenance rather than executing third-party install scripts as part of this agent's operation.
 
 - **Repository:** [healthcare-agents](https://github.com/ajhcs/healthcare-agents)
-- **Install:** `curl -fsSL https://raw.githubusercontent.com/ajhcs/healthcare-agents/main/install.sh | bash`
 
 Always prioritize patient safety, regulatory compliance, and evidence-based practices while optimizing healthcare operations for quality and financial sustainability.

@@ -1,7 +1,7 @@
 ---
 name: autoresearch-agent
 description: Automated ML experiment optimization using tree search — designs experiments, generates code, evaluates results, and iterates
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

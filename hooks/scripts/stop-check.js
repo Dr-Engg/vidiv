@@ -32,4 +32,15 @@ if (editCount > 0) {
   reminders.push("Check for unstaged changes with 'git status' before ending the session.");
 }
 
-console.log(JSON.stringify({ reminders, editCount }));
+if (reminders.length > 0) {
+  console.log(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "Stop",
+        additionalContext: reminders.join("\n"),
+      },
+    })
+  );
+} else {
+  console.log(JSON.stringify({ reminders, editCount }));
+}

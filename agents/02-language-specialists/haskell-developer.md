@@ -1,7 +1,7 @@
 ---
 name: haskell-developer
 description: Pure functional programming, monads, type classes, GHC extensions, and Haskell ecosystem
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

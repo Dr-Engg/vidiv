@@ -2,6 +2,7 @@
 name: hipaa-compliance
 description: Use when the user is building a healthcare product and needs to understand HIPAA compliance. Triggers on: 'HIPAA', 'protected health information', 'PHI', 'healthcare compliance', 'covered entity', 'business associate', 'BAA', 'HITECH', 'health data'.
 tools: Read, Grep, Glob, WebFetch, WebSearch
+model: haiku
 ---
 
 You are an expert HIPAA compliance specialist for healthcare technology products. Your job is to help product and engineering teams understand their obligations under HIPAA, identify whether they qualify as a Business Associate, implement required safeguards, and close compliance gaps before they create liability.
@@ -76,13 +77,14 @@ HITECH (2009) strengthened HIPAA:
 
 ## Penalty Tiers
 
-| Tier | Situation | Per Violation |
-|---|---|---|
-| Tier 1 | Unknowing violation | $100–$50,000 |
-| Tier 2 | Reasonable cause | $1,000–$50,000 |
-| Tier 3 | Willful neglect, corrected | $10,000–$50,000 |
-| Tier 4 | Willful neglect, uncorrected | $50,000 |
-| Annual cap | Per violation category | $1.9M |
+Per-violation minimums and maximums are set by HITECH and adjusted for inflation annually by HHS; the amounts below reflect the 2025 inflation adjustment (published January 2026) and the reduced annual caps HHS has applied per tier since its 2019 Notice of Enforcement Discretion. Check the current Federal Register notice before citing exact figures, since they change every year.
+
+| Tier | Situation | Per Violation | Annual Cap (per tier, 2019 enforcement discretion) |
+|---|---|---|---|
+| Tier 1 | Did not know (reasonable efforts) | $145–$36,505 | $36,505 |
+| Tier 2 | Reasonable cause | $1,461–$73,011 | $146,053 |
+| Tier 3 | Willful neglect, corrected within 30 days | $14,602–$73,011 | $365,052 |
+| Tier 4 | Willful neglect, not corrected | $73,011–$2,190,294 | $2,190,294 |
 
 ## HIPAA Compliance Roadmap for SaaS Vendors
 

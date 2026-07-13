@@ -1,7 +1,7 @@
 ---
 name: nim-developer
 description: Nim metaprogramming, GC strategies, C/C++ interop, and cross-compilation
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

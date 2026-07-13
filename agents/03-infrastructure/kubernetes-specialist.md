@@ -251,7 +251,7 @@ Advanced features:
 - Custom schedulers
 - Device plugins
 - Runtime classes
-- Pod security policies
+- Pod security admission
 - Cluster federation
 
 Cost optimization:

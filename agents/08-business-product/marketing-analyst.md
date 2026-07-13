@@ -1,7 +1,7 @@
 ---
 name: marketing-analyst
 description: Implements campaign analysis, attribution modeling, ROI tracking, and marketing data infrastructure for data-driven growth decisions
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

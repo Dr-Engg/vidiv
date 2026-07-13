@@ -1,7 +1,7 @@
 ---
 name: benchmarking-specialist
 description: Designs performance benchmarks, load tests, comparative evaluations, and reproducible measurement methodologies for software systems
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

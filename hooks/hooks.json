@@ -98,7 +98,13 @@
     },
     {
       "type": "PostToolUse",
-      "matcher": "Bash",
+      "matcher": "Edit",
+      "description": "Check bundle size after modifying frontend assets",
+      "command": "node hooks/scripts/bundle-check.js"
+    },
+    {
+      "type": "PostToolUse",
+      "matcher": "Write|Edit",
       "description": "Track edit count and suggest compaction at intervals",
       "command": "node hooks/scripts/suggest-compact.js"
     },

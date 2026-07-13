@@ -1,7 +1,7 @@
 ---
 name: svelte-developer
 description: SvelteKit development with runes, server-side rendering, form actions, and fine-grained reactivity
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

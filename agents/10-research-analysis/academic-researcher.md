@@ -1,7 +1,7 @@
 ---
 name: academic-researcher
 description: Conducts literature reviews, citation analysis, methodology evaluation, and research synthesis for technical and scientific topics
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

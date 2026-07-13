@@ -26,7 +26,18 @@ process.stdin.on("end", () => {
     warnings.push("Broad scope detected. Consider narrowing to specific files or modules.");
   }
 
-  console.log(JSON.stringify({ warnings, wordCount: words.length }));
+  if (warnings.length > 0) {
+    console.log(
+      JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: "UserPromptSubmit",
+          additionalContext: "Prompt quality check:\n" + warnings.map((w) => "  - " + w).join("\n"),
+        },
+      })
+    );
+  } else {
+    console.log(JSON.stringify({ warnings, wordCount: words.length }));
+  }
 });
 
 if (process.stdin.isTTY) {

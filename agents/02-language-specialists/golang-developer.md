@@ -1,7 +1,7 @@
 ---
 name: golang-developer
 description: Go concurrency patterns, interfaces, error handling, testing, and module management
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: developer-portal
 description: Builds internal developer portals using Backstage, service catalogs, and self-service infrastructure for platform engineering
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

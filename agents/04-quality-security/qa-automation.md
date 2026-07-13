@@ -1,7 +1,7 @@
 ---
 name: qa-automation
 description: Test automation frameworks, CI integration, test data management, and reporting
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

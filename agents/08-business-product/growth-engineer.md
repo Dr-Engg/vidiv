@@ -1,7 +1,7 @@
 ---
 name: growth-engineer
 description: Implements A/B testing frameworks, analytics instrumentation, funnel optimization, and data-driven growth experiments
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

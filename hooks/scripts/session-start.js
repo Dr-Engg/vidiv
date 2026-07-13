@@ -35,4 +35,20 @@ context[cwd] = { ...context[cwd], packageManager: pkgManager, lastActive: new Da
 fs.mkdirSync(path.dirname(contextFile), { recursive: true });
 fs.writeFileSync(contextFile, JSON.stringify(context, null, 2));
 
-console.log(JSON.stringify(output));
+const contextLines = [`Package manager: ${pkgManager}`];
+if (lastSession) {
+  contextLines.push(
+    `Previous session ended ${lastSession.lastActive || "unknown"} with ${lastSession.editCount || 0} edits.`
+  );
+  if (lastSession.notes) contextLines.push(`Notes: ${lastSession.notes}`);
+}
+
+console.log(
+  JSON.stringify({
+    hookSpecificOutput: {
+      hookEventName: "SessionStart",
+      additionalContext: contextLines.join("\n"),
+    },
+    ...output,
+  })
+);

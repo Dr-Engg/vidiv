@@ -1,7 +1,7 @@
 ---
 name: etl-specialist
 description: Builds robust data pipelines with schema evolution, data quality checks, incremental loading, and fault-tolerant processing
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

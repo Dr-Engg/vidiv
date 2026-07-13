@@ -10,7 +10,9 @@ Author: Yair Liberzon
 License: MIT
 
 Input:  JSON on stdin with tool_name and tool_input.command
-Output: JSON with {"decision": "allow"/"deny", "reason": "..."} or silent exit
+Output: JSON with {"hookSpecificOutput": {"hookEventName": "PreToolUse",
+        "permissionDecision": "allow"/"deny", "permissionDecisionReason": "..."}}
+        or silent exit (no output) to fall through to normal prompting
 """
 
 import fnmatch

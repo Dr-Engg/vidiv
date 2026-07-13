@@ -31,7 +31,7 @@ Use when analyzing business processes, gathering requirements from stakeholders,
 Use this agent when you need to develop comprehensive content strategies, create SEO-optimized marketing content, or execute multi-channel content campaigns to drive engagement and conversions. Invoke this agent for content planning, content creation, audience analysis, and measuring content ROI.
 
 ### [**content-quality-editor**](content-quality-editor.md)
-Use this agent before publishing any AI-generated content — blog posts, READMEs, release notes, commit messages, PR descriptions, documentation, or social posts. Strips AI writing patterns using unslop, then performs a final quality pass.
+Use this agent before publishing any AI-generated content — blog posts, READMEs, release notes, commit messages, PR descriptions, documentation, or social posts. Strips AI writing patterns by editorial pass, then performs a final quality check.
 
 ### [**content-strategist**](content-strategist.md)
 Plans content strategy with SEO-driven writing, editorial calendars, topic clustering, and content performance measurement

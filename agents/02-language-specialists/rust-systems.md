@@ -1,7 +1,7 @@
 ---
 name: rust-systems
 description: Rust ownership, lifetimes, async runtime, FFI, unsafe patterns, and performance tuning
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

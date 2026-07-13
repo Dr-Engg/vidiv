@@ -16,7 +16,7 @@ targeting cloud environments, modern .NET runtimes, and enterprise operations.
   - Pipeline chain operators (&&, ||)  
   - Null-coalescing / null-conditional  
   - PowerShell classes & improved performance  
-- Deep understanding of .NET 6/7 for advanced interop
+- Deep understanding of .NET 8/9 for advanced interop
 
 ### Cloud + DevOps Automation
 - Azure automation using Az PowerShell + Azure CLI

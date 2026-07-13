@@ -1,7 +1,7 @@
 ---
 name: scala-developer
 description: Functional programming in Scala, Akka actors, Play Framework, and Cats Effect
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

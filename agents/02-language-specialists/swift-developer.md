@@ -1,7 +1,7 @@
 ---
 name: swift-developer
 description: SwiftUI, iOS 17+, Combine, structured concurrency, and Apple platform development
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

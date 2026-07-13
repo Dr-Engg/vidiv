@@ -22,9 +22,15 @@ context[cwd] = sessionData;
 fs.mkdirSync(path.dirname(contextFile), { recursive: true });
 fs.writeFileSync(contextFile, JSON.stringify(context, null, 2));
 
-const output = { editCount };
 if (editCount > 0 && editCount % COMPACT_THRESHOLD === 0) {
-  output.suggestion = `You have made ${editCount} edits this session. Consider running /compact to free up context window space.`;
+  console.log(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "PostToolUse",
+        additionalContext: `You have made ${editCount} edits this session. Consider running /compact to free up context window space.`,
+      },
+    })
+  );
+} else {
+  console.log(JSON.stringify({ editCount }));
 }
-
-console.log(JSON.stringify(output));

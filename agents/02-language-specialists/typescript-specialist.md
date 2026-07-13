@@ -1,7 +1,7 @@
 ---
 name: typescript-specialist
 description: Advanced TypeScript patterns including generics, conditional types, and module augmentation
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

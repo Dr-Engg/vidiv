@@ -49,7 +49,7 @@ Cross-platform frameworks:
 - Flutter performance
 - Expo capabilities
 - NativeScript features
-- Xamarin.Forms
+- .NET MAUI (Xamarin.Forms successor; Xamarin itself reached end of support May 2024)
 - Ionic framework
 - Platform channels
 - Native modules

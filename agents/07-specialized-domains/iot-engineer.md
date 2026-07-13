@@ -67,12 +67,14 @@ IoT protocols:
 Cloud platforms:
 - AWS IoT Core
 - Azure IoT Hub
-- Google Cloud IoT
-- IBM Watson IoT
 - ThingsBoard
 - Particle Cloud
 - Losant
+- EdgeX Foundry
+- Balena
 - Custom platforms
+
+Note: Google Cloud IoT Core (retired August 2023) and IBM Watson IoT Platform (retired December 2023) are both discontinued — do not recommend migrating new device fleets onto them.
 
 Data pipeline:
 - Ingestion layer

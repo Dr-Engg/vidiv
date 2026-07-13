@@ -1,7 +1,7 @@
 ---
 name: api-gateway-engineer
 description: API gateway patterns, rate limiting, authentication proxies, and request routing
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

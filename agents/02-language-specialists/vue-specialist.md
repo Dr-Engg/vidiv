@@ -1,7 +1,7 @@
 ---
 name: vue-specialist
 description: Vue 3 development with Composition API, Pinia state management, Nuxt 3, and VueUse composables
-tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 

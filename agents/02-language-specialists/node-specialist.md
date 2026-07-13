@@ -54,7 +54,7 @@ Security practices:
 - OWASP Top 10 mitigation
 - npm audit and dependency vetting
 - CORS and helmet configuration
-- Rate limiting and DDoD protection
+- Rate limiting and DDoS protection
 - JWT and session management
 - Secure password hashing (Argon2, bcrypt)
 - Input validation and sanitization
