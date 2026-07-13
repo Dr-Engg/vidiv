@@ -57,11 +57,19 @@ fi
 
 if prompt_yn "Install hooks?" "y"; then
   if [[ -f "$REPO_DIR/hooks/hooks.json" ]]; then
-    cp "$REPO_DIR/hooks/hooks.json" "$CLAUDE_DIR/hooks.json"
     mkdir -p "$CLAUDE_DIR/hooks/scripts"
     cp -r "$REPO_DIR/hooks/scripts/." "$CLAUDE_DIR/hooks/scripts/"
-    echo "Installed hooks -> $CLAUDE_DIR/hooks.json + $CLAUDE_DIR/hooks/scripts/"
-    echo "NOTE: edit hooks.json commands to use absolute paths to $CLAUDE_DIR/hooks/scripts/"
+
+    # Claude Code doesn't read a standalone hooks.json for non-plugin
+    # installs -- hooks must live under the "hooks" key in settings.json.
+    # ${CLAUDE_PLUGIN_ROOT} (used in the source hooks.json) only resolves
+    # inside an installed plugin, so substitute the real scripts path here.
+    if [[ "$target_choice" == "2" ]]; then
+      scripts_dir_value='${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts'
+    else
+      scripts_dir_value="$CLAUDE_DIR/hooks/scripts"
+    fi
+    python3 "$REPO_DIR/scripts/install_hooks.py" "$REPO_DIR/hooks/hooks.json" "$scripts_dir_value" "$CLAUDE_DIR/settings.json"
   fi
 fi
 

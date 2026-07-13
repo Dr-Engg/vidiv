@@ -72,13 +72,22 @@ if (Confirm-Action "Install hooks?" $true) {
     $hooksJson = "$RepoDir\hooks\hooks.json"
     if (Test-Path $hooksJson) {
         if ($DryRun) {
-            Write-Host "[dry-run] would install hooks -> $ClaudeDir\hooks.json + $ClaudeDir\hooks\scripts\"
+            Write-Host "[dry-run] would install hooks -> $ClaudeDir\hooks\scripts\ and merge into $ClaudeDir\settings.json"
         } else {
-            Copy-Item $hooksJson "$ClaudeDir\hooks.json" -Force
             New-Item -ItemType Directory -Force -Path "$ClaudeDir\hooks\scripts" | Out-Null
             Copy-Item -Path "$RepoDir\hooks\scripts\*" -Destination "$ClaudeDir\hooks\scripts" -Recurse -Force
-            Write-Host "Installed hooks -> $ClaudeDir\hooks.json + $ClaudeDir\hooks\scripts\"
-            Write-Host "NOTE: edit hooks.json commands to use absolute paths to $ClaudeDir\hooks\scripts\"
+
+            # Claude Code doesn't read a standalone hooks.json for non-plugin
+            # installs -- hooks must live under the "hooks" key in
+            # settings.json. ${CLAUDE_PLUGIN_ROOT} (used in the source
+            # hooks.json) only resolves inside an installed plugin, so
+            # substitute the real scripts path for this install mode.
+            if ($targetChoice -eq "2") {
+                $scriptsDirValue = "`${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts"
+            } else {
+                $scriptsDirValue = "$ClaudeDir\hooks\scripts".Replace("\", "/")
+            }
+            python "$RepoDir\scripts\install_hooks.py" $hooksJson $scriptsDirValue "$ClaudeDir\settings.json"
         }
     }
 }
