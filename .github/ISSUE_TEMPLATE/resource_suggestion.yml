@@ -1,0 +1,32 @@
+name: Suggest a new agent/command/skill/hook
+description: Propose new content to add to this repo
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of content is this?
+      options:
+        - Agent
+        - Command
+        - Skill
+        - Hook
+        - Rule
+        - Template
+        - MCP config
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name
+      placeholder: kebab-case, e.g. terraform-cost-optimizer
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do, and why does this repo need it?
+      description: See CONTRIBUTING.md for where new content of each type goes and the expected format.
+    validations:
+      required: true

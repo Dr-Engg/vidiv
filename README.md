@@ -1,5 +1,8 @@
 # vidiv
 
+[![CI](https://github.com/Dr-Engg/vidiv/actions/workflows/ci.yml/badge.svg)](https://github.com/Dr-Engg/vidiv/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Dr-Engg/vidiv/actions/workflows/codeql.yml/badge.svg)](https://github.com/Dr-Engg/vidiv/actions/workflows/codeql.yml)
+
 A combined, deduplicated toolkit of agents, slash commands, skills, hooks,
 rules, and configs for [Claude Code](https://claude.com/claude-code) —
 merged from three community projects into one installable set, packaged as

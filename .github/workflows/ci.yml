@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    name: Validate repo integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: README tables are up to date
+        run: python scripts/generate_readme.py --check
+
+      - name: Plugin manifests reference real files
+        run: python scripts/validate_plugins.py
+
+      - name: Agent/skill frontmatter is valid
+        run: python scripts/validate_frontmatter.py
+
+      - name: Hook scripts have valid syntax (Node)
+        run: |
+          for f in hooks/scripts/*.js; do
+            echo "checking $f"
+            node --check "$f"
+          done
+
+      - name: Hook scripts have valid syntax (Python)
+        run: python -m py_compile hooks/scripts/smart-approve.py
+
+      - name: hooks.json is valid JSON
+        run: python -c "import json; json.load(open('hooks/hooks.json'))"

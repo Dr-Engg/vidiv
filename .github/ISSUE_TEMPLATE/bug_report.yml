@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in an agent, command, skill, or hook is wrong or broken
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the bug?
+      options:
+        - agents/
+        - commands/
+        - skills/
+        - hooks/
+        - rules/ or templates/ or mcp-configs/
+        - scripts/ (generator/validator tooling)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: File path
+      placeholder: e.g. skills/redis-patterns/SKILL.md or hooks/scripts/secret-scanner.js
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What's wrong?
+      description: Be as specific as possible — wrong code, stale version claim, hook not firing, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen instead?
