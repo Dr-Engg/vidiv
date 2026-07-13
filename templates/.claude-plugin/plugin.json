@@ -1,11 +1,11 @@
 {
-  "name": "arsenal-templates",
+  "name": "vidiv-templates",
   "version": "1.0.0",
   "description": "CLAUDE.md starter templates and project-scaffolding docs",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT"
 }

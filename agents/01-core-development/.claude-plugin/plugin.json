@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-core-dev",
+  "name": "vidiv-core-dev",
   "version": "1.0.0",
-  "description": "Core Development agents (17 total) from Claude Code Arsenal",
+  "description": "Core Development agents (17 total) from vidiv",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "agents": [
     "./api-designer.md",

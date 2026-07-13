@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-infra",
+  "name": "vidiv-infra",
   "version": "1.0.0",
-  "description": "Infrastructure agents (17 total) from Claude Code Arsenal",
+  "description": "Infrastructure agents (17 total) from vidiv",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "agents": [
     "./azure-infra-engineer.md",

@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-dev-exp",
+  "name": "vidiv-dev-exp",
   "version": "1.0.0",
-  "description": "Developer Experience agents (20 total) from Claude Code Arsenal",
+  "description": "Developer Experience agents (20 total) from vidiv",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "agents": [
     "./api-documentation.md",

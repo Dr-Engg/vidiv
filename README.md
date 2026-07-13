@@ -1,4 +1,4 @@
-# Claude Code Arsenal
+# vidiv
 
 A combined, deduplicated toolkit of agents, slash commands, skills, hooks,
 rules, and configs for [Claude Code](https://claude.com/claude-code) —
@@ -151,7 +151,7 @@ Code. Install it like any other command set (see below).
 **Everything, as Claude Code plugins:**
 
 ```
-/plugin marketplace add Dr-Engg/claude-code-arsenal
+/plugin marketplace add Dr-Engg/vidiv
 /plugin install <plugin-name>
 ```
 

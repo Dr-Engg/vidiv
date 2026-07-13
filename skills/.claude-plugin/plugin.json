@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-skills",
+  "name": "vidiv-skills",
   "version": "1.0.0",
   "description": "All skills (40 total)",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "skills": [
     "accessibility-wcag",

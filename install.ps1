@@ -1,4 +1,4 @@
-# Claude Code Arsenal installer (Windows / PowerShell)
+# vidiv installer (Windows / PowerShell)
 # Usage: .\install.ps1            interactive
 #        .\install.ps1 -DryRun    list what would happen, no copying, no prompts
 
@@ -31,7 +31,7 @@ function Copy-Tree($Src, $Dest, $Label) {
 
 Write-Host ""
 Write-Host "========================================"
-Write-Host "  Claude Code Arsenal Installer"
+Write-Host "  vidiv Installer"
 Write-Host "========================================"
 Write-Host ""
 

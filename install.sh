@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code Arsenal installer (macOS/Linux)
+# vidiv installer (macOS/Linux)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -16,7 +16,7 @@ prompt_yn() {
 
 echo ""
 echo "========================================"
-echo "  Claude Code Arsenal Installer"
+echo "  vidiv Installer"
 echo "========================================"
 echo ""
 echo "1) Global  (~/.claude)"

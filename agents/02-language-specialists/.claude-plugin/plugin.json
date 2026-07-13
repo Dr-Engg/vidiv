@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-lang",
+  "name": "vidiv-lang",
   "version": "1.0.0",
-  "description": "Language Specialists agents (45 total) from Claude Code Arsenal",
+  "description": "Language Specialists agents (45 total) from vidiv",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "agents": [
     "./angular-architect.md",

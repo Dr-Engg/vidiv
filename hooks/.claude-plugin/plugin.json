@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-hooks",
+  "name": "vidiv-hooks",
   "version": "1.0.0",
   "description": "Lifecycle hooks (PreToolUse, PostToolUse, SessionStart, Stop, etc.)",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "hooks": "./hooks.json"
 }

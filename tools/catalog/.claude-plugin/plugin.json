@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-catalog",
+  "name": "vidiv-catalog",
   "version": "1.0.0",
   "description": "In-session /catalog:search, /catalog:list, /catalog:fetch commands",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "commands": [
     "fetch.md",

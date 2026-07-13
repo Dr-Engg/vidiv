@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-domains",
+  "name": "vidiv-domains",
   "version": "1.0.0",
-  "description": "Specialized Domains agents (22 total) from Claude Code Arsenal",
+  "description": "Specialized Domains agents (22 total) from vidiv",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "agents": [
     "./api-documenter.md",

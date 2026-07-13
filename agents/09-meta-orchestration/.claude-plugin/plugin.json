@@ -1,12 +1,12 @@
 {
-  "name": "arsenal-meta",
+  "name": "vidiv-meta",
   "version": "1.0.0",
-  "description": "Meta & Orchestration agents (13 total) from Claude Code Arsenal",
+  "description": "Meta & Orchestration agents (13 total) from vidiv",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT",
   "agents": [
     "./agent-installer.md",

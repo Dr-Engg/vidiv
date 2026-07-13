@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS_DIR = ROOT / "agents"
-REPO_URL = "https://github.com/Dr-Engg/claude-code-arsenal"
-AUTHOR = {"name": "Claude Code Arsenal contributors", "url": REPO_URL}
+REPO_URL = "https://github.com/Dr-Engg/vidiv"
+AUTHOR = {"name": "vidiv contributors", "url": REPO_URL}
 
 AGENT_CATEGORY_META = {
     "01-core-development": ("core-dev", "Core Development", ["backend", "frontend", "fullstack", "api", "mobile"]),
@@ -57,8 +57,8 @@ def main():
             continue
         slug, title, keywords = AGENT_CATEGORY_META[cat_dir.name]
         agent_files = sorted(f"./{f.name}" for f in cat_dir.glob("*.md") if f.name != "README.md")
-        name = f"arsenal-{slug}"
-        manifest = base_manifest(name, f"{title} agents ({len(agent_files)} total) from Claude Code Arsenal")
+        name = f"vidiv-{slug}"
+        manifest = base_manifest(name, f"{title} agents ({len(agent_files)} total) from vidiv")
         manifest["agents"] = agent_files
         write_json(cat_dir / ".claude-plugin" / "plugin.json", manifest)
         marketplace_plugins.append({
@@ -72,11 +72,11 @@ def main():
     command_files = sorted(
         f"{f.parent.name}/{f.name}" for f in commands_dir.glob("*/*.md")
     )
-    manifest = base_manifest("arsenal-commands", f"All slash commands ({len(command_files)} total)")
+    manifest = base_manifest("vidiv-commands", f"All slash commands ({len(command_files)} total)")
     manifest["commands"] = command_files
     write_json(commands_dir / ".claude-plugin" / "plugin.json", manifest)
     marketplace_plugins.append({
-        "name": "arsenal-commands", "source": "./commands",
+        "name": "vidiv-commands", "source": "./commands",
         "description": manifest["description"], "version": "1.0.0",
         "category": "commands", "keywords": [],
     })
@@ -84,32 +84,32 @@ def main():
     # --- skills plugin ---
     skills_dir = ROOT / "skills"
     skill_names = sorted(d.name for d in skills_dir.iterdir() if (d / "SKILL.md").exists())
-    manifest = base_manifest("arsenal-skills", f"All skills ({len(skill_names)} total)")
+    manifest = base_manifest("vidiv-skills", f"All skills ({len(skill_names)} total)")
     manifest["skills"] = skill_names
     write_json(skills_dir / ".claude-plugin" / "plugin.json", manifest)
     marketplace_plugins.append({
-        "name": "arsenal-skills", "source": "./skills",
+        "name": "vidiv-skills", "source": "./skills",
         "description": manifest["description"], "version": "1.0.0",
         "category": "skills", "keywords": [],
     })
 
     # --- hooks plugin ---
     hooks_dir = ROOT / "hooks"
-    manifest = base_manifest("arsenal-hooks", "Lifecycle hooks (PreToolUse, PostToolUse, SessionStart, Stop, etc.)")
+    manifest = base_manifest("vidiv-hooks", "Lifecycle hooks (PreToolUse, PostToolUse, SessionStart, Stop, etc.)")
     manifest["hooks"] = "./hooks.json"
     write_json(hooks_dir / ".claude-plugin" / "plugin.json", manifest)
     marketplace_plugins.append({
-        "name": "arsenal-hooks", "source": "./hooks",
+        "name": "vidiv-hooks", "source": "./hooks",
         "description": manifest["description"], "version": "1.0.0",
         "category": "hooks", "keywords": [],
     })
 
     # --- simple descriptive-only plugins: rules, templates, mcp-configs, contexts ---
     simple_dirs = [
-        ("rules", "arsenal-rules", "Standalone coding rules to drop in .claude/rules/ or reference from CLAUDE.md"),
-        ("templates", "arsenal-templates", "CLAUDE.md starter templates and project-scaffolding docs"),
-        ("mcp-configs", "arsenal-mcp-configs", "Themed MCP server config bundles"),
-        ("contexts", "arsenal-contexts", "Context/mode files (dev, review, research, debug, deploy)"),
+        ("rules", "vidiv-rules", "Standalone coding rules to drop in .claude/rules/ or reference from CLAUDE.md"),
+        ("templates", "vidiv-templates", "CLAUDE.md starter templates and project-scaffolding docs"),
+        ("mcp-configs", "vidiv-mcp-configs", "Themed MCP server config bundles"),
+        ("contexts", "vidiv-contexts", "Context/mode files (dev, review, research, debug, deploy)"),
     ]
     for dirname, name, desc in simple_dirs:
         d = ROOT / dirname
@@ -127,17 +127,17 @@ def main():
     catalog_dir = ROOT / "tools" / "catalog"
     if catalog_dir.exists():
         catalog_commands = sorted(f.name for f in catalog_dir.glob("*.md") if f.name != "README.md")
-        manifest = base_manifest("arsenal-catalog", "In-session /catalog:search, /catalog:list, /catalog:fetch commands")
+        manifest = base_manifest("vidiv-catalog", "In-session /catalog:search, /catalog:list, /catalog:fetch commands")
         manifest["commands"] = catalog_commands
         write_json(catalog_dir / ".claude-plugin" / "plugin.json", manifest)
         marketplace_plugins.append({
-            "name": "arsenal-catalog", "source": "./tools/catalog",
+            "name": "vidiv-catalog", "source": "./tools/catalog",
             "description": manifest["description"], "version": "1.0.0",
             "category": "commands", "keywords": ["search", "discovery"],
         })
 
     marketplace = {
-        "name": "claude-code-arsenal",
+        "name": "vidiv",
         "owner": AUTHOR,
         "metadata": {
             "version": "1.0.0",

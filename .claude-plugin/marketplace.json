@@ -1,8 +1,8 @@
 {
-  "name": "claude-code-arsenal",
+  "name": "vidiv",
   "owner": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
   "metadata": {
     "version": "1.0.0",
@@ -10,9 +10,9 @@
   },
   "plugins": [
     {
-      "name": "arsenal-core-dev",
+      "name": "vidiv-core-dev",
       "source": "./agents/01-core-development",
-      "description": "Core Development agents (17 total) from Claude Code Arsenal",
+      "description": "Core Development agents (17 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -24,9 +24,9 @@
       ]
     },
     {
-      "name": "arsenal-lang",
+      "name": "vidiv-lang",
       "source": "./agents/02-language-specialists",
-      "description": "Language Specialists agents (45 total) from Claude Code Arsenal",
+      "description": "Language Specialists agents (45 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -38,9 +38,9 @@
       ]
     },
     {
-      "name": "arsenal-infra",
+      "name": "vidiv-infra",
       "source": "./agents/03-infrastructure",
-      "description": "Infrastructure agents (17 total) from Claude Code Arsenal",
+      "description": "Infrastructure agents (17 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -52,9 +52,9 @@
       ]
     },
     {
-      "name": "arsenal-qa-sec",
+      "name": "vidiv-qa-sec",
       "source": "./agents/04-quality-security",
-      "description": "Quality & Security agents (20 total) from Claude Code Arsenal",
+      "description": "Quality & Security agents (20 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -65,9 +65,9 @@
       ]
     },
     {
-      "name": "arsenal-data-ai",
+      "name": "vidiv-data-ai",
       "source": "./agents/05-data-ai",
-      "description": "Data & AI agents (20 total) from Claude Code Arsenal",
+      "description": "Data & AI agents (20 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -78,9 +78,9 @@
       ]
     },
     {
-      "name": "arsenal-dev-exp",
+      "name": "vidiv-dev-exp",
       "source": "./agents/06-developer-experience",
-      "description": "Developer Experience agents (20 total) from Claude Code Arsenal",
+      "description": "Developer Experience agents (20 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -91,9 +91,9 @@
       ]
     },
     {
-      "name": "arsenal-domains",
+      "name": "vidiv-domains",
       "source": "./agents/07-specialized-domains",
-      "description": "Specialized Domains agents (22 total) from Claude Code Arsenal",
+      "description": "Specialized Domains agents (22 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -104,9 +104,9 @@
       ]
     },
     {
-      "name": "arsenal-biz",
+      "name": "vidiv-biz",
       "source": "./agents/08-business-product",
-      "description": "Business & Product agents (20 total) from Claude Code Arsenal",
+      "description": "Business & Product agents (20 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -117,9 +117,9 @@
       ]
     },
     {
-      "name": "arsenal-meta",
+      "name": "vidiv-meta",
       "source": "./agents/09-meta-orchestration",
-      "description": "Meta & Orchestration agents (13 total) from Claude Code Arsenal",
+      "description": "Meta & Orchestration agents (13 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -129,9 +129,9 @@
       ]
     },
     {
-      "name": "arsenal-research",
+      "name": "vidiv-research",
       "source": "./agents/10-research-analysis",
-      "description": "Research & Analysis agents (16 total) from Claude Code Arsenal",
+      "description": "Research & Analysis agents (16 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "name": "arsenal-commands",
+      "name": "vidiv-commands",
       "source": "./commands",
       "description": "All slash commands (42 total)",
       "version": "1.0.0",
@@ -149,7 +149,7 @@
       "keywords": []
     },
     {
-      "name": "arsenal-skills",
+      "name": "vidiv-skills",
       "source": "./skills",
       "description": "All skills (40 total)",
       "version": "1.0.0",
@@ -157,7 +157,7 @@
       "keywords": []
     },
     {
-      "name": "arsenal-hooks",
+      "name": "vidiv-hooks",
       "source": "./hooks",
       "description": "Lifecycle hooks (PreToolUse, PostToolUse, SessionStart, Stop, etc.)",
       "version": "1.0.0",
@@ -165,7 +165,7 @@
       "keywords": []
     },
     {
-      "name": "arsenal-rules",
+      "name": "vidiv-rules",
       "source": "./rules",
       "description": "Standalone coding rules to drop in .claude/rules/ or reference from CLAUDE.md",
       "version": "1.0.0",
@@ -173,7 +173,7 @@
       "keywords": []
     },
     {
-      "name": "arsenal-templates",
+      "name": "vidiv-templates",
       "source": "./templates",
       "description": "CLAUDE.md starter templates and project-scaffolding docs",
       "version": "1.0.0",
@@ -181,7 +181,7 @@
       "keywords": []
     },
     {
-      "name": "arsenal-mcp-configs",
+      "name": "vidiv-mcp-configs",
       "source": "./mcp-configs",
       "description": "Themed MCP server config bundles",
       "version": "1.0.0",
@@ -189,7 +189,7 @@
       "keywords": []
     },
     {
-      "name": "arsenal-contexts",
+      "name": "vidiv-contexts",
       "source": "./contexts",
       "description": "Context/mode files (dev, review, research, debug, deploy)",
       "version": "1.0.0",
@@ -197,7 +197,7 @@
       "keywords": []
     },
     {
-      "name": "arsenal-catalog",
+      "name": "vidiv-catalog",
       "source": "./tools/catalog",
       "description": "In-session /catalog:search, /catalog:list, /catalog:fetch commands",
       "version": "1.0.0",

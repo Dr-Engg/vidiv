@@ -1,8 +1,8 @@
-# Example: Setting Up a New Project with the Arsenal
+# Example: Setting Up a New Project with vidiv
 
 A step-by-step walkthrough of configuring a new Next.js project with
-Claude Code Arsenal for maximum productivity. Paths below assume you've
-cloned this repo to `~/claude-code-arsenal` (adjust to wherever you put
+vidiv for maximum productivity. Paths below assume you've
+cloned this repo to `~/vidiv` (adjust to wherever you put
 it, or use `install.ps1`/`install.sh` instead of these manual `cp` steps).
 
 ## 1. Initialize the Project
@@ -18,7 +18,7 @@ git init && git add -A && git commit -m "Initial Next.js scaffold"
 Start with a template and customize it for your project:
 
 ```bash
-cp ~/claude-code-arsenal/templates/claude-md/fullstack-app.md ./CLAUDE.md
+cp ~/vidiv/templates/claude-md/fullstack-app.md ./CLAUDE.md
 ```
 
 Edit `CLAUDE.md` to reflect your actual stack, commands, and project structure.
@@ -30,11 +30,11 @@ Copy relevant rule files into your project's `.claude/rules/` directory:
 
 ```bash
 mkdir -p .claude/rules
-cp ~/claude-code-arsenal/rules/coding-style.md .claude/rules/
-cp ~/claude-code-arsenal/rules/testing.md .claude/rules/
-cp ~/claude-code-arsenal/rules/security.md .claude/rules/
-cp ~/claude-code-arsenal/rules/api-design.md .claude/rules/
-cp ~/claude-code-arsenal/rules/git-workflow.md .claude/rules/
+cp ~/vidiv/rules/coding-style.md .claude/rules/
+cp ~/vidiv/rules/testing.md .claude/rules/
+cp ~/vidiv/rules/security.md .claude/rules/
+cp ~/vidiv/rules/api-design.md .claude/rules/
+cp ~/vidiv/rules/git-workflow.md .claude/rules/
 ```
 
 These rules are automatically loaded by Claude Code and applied to all interactions.
@@ -44,7 +44,7 @@ These rules are automatically loaded by Claude Code and applied to all interacti
 Copy the appropriate MCP config for your stack:
 
 ```bash
-cp ~/claude-code-arsenal/mcp-configs/fullstack.json .claude/mcp.json
+cp ~/vidiv/mcp-configs/fullstack.json .claude/mcp.json
 ```
 
 Edit the config to set your actual database connection string, API keys,
@@ -55,7 +55,7 @@ and project paths. Never commit real credentials.
 Copy the hooks configuration for automated quality checks:
 
 ```bash
-cp -r ~/claude-code-arsenal/hooks/ .claude/hooks/
+cp -r ~/vidiv/hooks/ .claude/hooks/
 ```
 
 Key hooks to enable:
@@ -70,10 +70,10 @@ Copy context files for different working modes:
 
 ```bash
 mkdir -p .claude/contexts
-cp ~/claude-code-arsenal/contexts/dev.md .claude/contexts/
-cp ~/claude-code-arsenal/contexts/review.md .claude/contexts/
-cp ~/claude-code-arsenal/contexts/debug.md .claude/contexts/
-cp ~/claude-code-arsenal/contexts/deploy.md .claude/contexts/
+cp ~/vidiv/contexts/dev.md .claude/contexts/
+cp ~/vidiv/contexts/review.md .claude/contexts/
+cp ~/vidiv/contexts/debug.md .claude/contexts/
+cp ~/vidiv/contexts/deploy.md .claude/contexts/
 ```
 
 Switch contexts during your session with `/context load dev` or `/context load debug`.
@@ -84,8 +84,8 @@ Copy relevant skills into your project's `.claude/skills/` directory:
 
 ```bash
 mkdir -p .claude/skills
-cp -r ~/claude-code-arsenal/skills/tdd-mastery .claude/skills/
-cp -r ~/claude-code-arsenal/skills/api-design-patterns .claude/skills/
+cp -r ~/vidiv/skills/tdd-mastery .claude/skills/
+cp -r ~/vidiv/skills/api-design-patterns .claude/skills/
 ```
 
 ## 8. Verify the Setup

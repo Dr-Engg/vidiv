@@ -1,11 +1,11 @@
 {
-  "name": "arsenal-mcp-configs",
+  "name": "vidiv-mcp-configs",
   "version": "1.0.0",
   "description": "Themed MCP server config bundles",
   "author": {
-    "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
+    "name": "vidiv contributors",
+    "url": "https://github.com/Dr-Engg/vidiv"
   },
-  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/vidiv",
   "license": "MIT"
 }
