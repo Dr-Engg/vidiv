@@ -1,0 +1,11 @@
+{
+  "name": "arsenal-rules",
+  "version": "1.0.0",
+  "description": "Standalone coding rules to drop in .claude/rules/ or reference from CLAUDE.md",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT"
+}

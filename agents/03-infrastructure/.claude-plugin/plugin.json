@@ -1,0 +1,30 @@
+{
+  "name": "arsenal-infra",
+  "version": "1.0.0",
+  "description": "Infrastructure agents (17 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./azure-infra-engineer.md",
+    "./cloud-architect.md",
+    "./database-admin.md",
+    "./database-administrator.md",
+    "./deployment-engineer.md",
+    "./devops-engineer.md",
+    "./devops-incident-responder.md",
+    "./docker-expert.md",
+    "./incident-responder.md",
+    "./kubernetes-specialist.md",
+    "./network-engineer.md",
+    "./platform-engineer.md",
+    "./security-engineer.md",
+    "./sre-engineer.md",
+    "./terraform-engineer.md",
+    "./terragrunt-expert.md",
+    "./windows-infra-admin.md"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "arsenal-core-dev",
+  "version": "1.0.0",
+  "description": "Core Development agents (17 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./api-designer.md",
+    "./api-gateway-engineer.md",
+    "./backend-developer.md",
+    "./design-bridge.md",
+    "./electron-developer.md",
+    "./electron-pro.md",
+    "./event-driven-architect.md",
+    "./frontend-architect.md",
+    "./frontend-developer.md",
+    "./fullstack-developer.md",
+    "./fullstack-engineer.md",
+    "./graphql-architect.md",
+    "./microservices-architect.md",
+    "./mobile-developer.md",
+    "./monorepo-architect.md",
+    "./ui-designer.md",
+    "./websocket-engineer.md"
+  ]
+}

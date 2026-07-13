@@ -1,0 +1,33 @@
+{
+  "name": "arsenal-data-ai",
+  "version": "1.0.0",
+  "description": "Data & AI agents (20 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./ai-engineer.md",
+    "./autoresearch-agent.md",
+    "./computer-vision-engineer.md",
+    "./data-analyst.md",
+    "./data-engineer.md",
+    "./data-scientist.md",
+    "./data-visualization.md",
+    "./database-optimizer.md",
+    "./etl-specialist.md",
+    "./feature-engineer.md",
+    "./llm-architect.md",
+    "./machine-learning-engineer.md",
+    "./ml-engineer.md",
+    "./mlops-engineer.md",
+    "./nlp-engineer.md",
+    "./postgres-pro.md",
+    "./prompt-engineer.md",
+    "./recommendation-engine.md",
+    "./reinforcement-learning-engineer.md",
+    "./vector-database-engineer.md"
+  ]
+}

@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Claude Code Arsenal installer (macOS/Linux)
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+prompt_yn() {
+  local prompt="$1" default="${2:-n}" reply
+  if [[ "$default" == "y" ]]; then
+    read -rp "$prompt [Y/n]: " reply; reply="${reply:-y}"
+  else
+    read -rp "$prompt [y/N]: " reply; reply="${reply:-n}"
+  fi
+  [[ "$reply" =~ ^[Yy]$ ]]
+}
+
+echo ""
+echo "========================================"
+echo "  Claude Code Arsenal Installer"
+echo "========================================"
+echo ""
+echo "1) Global  (~/.claude)"
+echo "2) Project (./.claude)"
+read -rp "Install target [1/2]: " target_choice
+if [[ "$target_choice" == "2" ]]; then
+  CLAUDE_DIR="$(pwd)/.claude"
+else
+  CLAUDE_DIR="$HOME/.claude"
+fi
+echo "Target: $CLAUDE_DIR"
+mkdir -p "$CLAUDE_DIR"
+echo ""
+
+copy_tree() {
+  local src="$1" dest="$2" label="$3"
+  if [[ ! -d "$src" ]]; then return; fi
+  mkdir -p "$dest"
+  cp -r "$src/." "$dest/"
+  echo "Installed $label -> $dest"
+}
+
+if prompt_yn "Install agents (210 files, 10 categories)?" "y"; then
+  copy_tree "$REPO_DIR/agents" "$CLAUDE_DIR/agents" "agents"
+fi
+
+if prompt_yn "Install slash commands (42 files)?" "y"; then
+  copy_tree "$REPO_DIR/commands" "$CLAUDE_DIR/commands" "commands"
+fi
+
+if prompt_yn "Install catalog search commands (/catalog:*)?" "y"; then
+  copy_tree "$REPO_DIR/tools/catalog" "$CLAUDE_DIR/commands/catalog" "catalog commands"
+fi
+
+if prompt_yn "Install skills (40 folders)?" "y"; then
+  copy_tree "$REPO_DIR/skills" "$CLAUDE_DIR/skills" "skills"
+fi
+
+if prompt_yn "Install hooks?" "y"; then
+  if [[ -f "$REPO_DIR/hooks/hooks.json" ]]; then
+    cp "$REPO_DIR/hooks/hooks.json" "$CLAUDE_DIR/hooks.json"
+    mkdir -p "$CLAUDE_DIR/hooks/scripts"
+    cp -r "$REPO_DIR/hooks/scripts/." "$CLAUDE_DIR/hooks/scripts/"
+    echo "Installed hooks -> $CLAUDE_DIR/hooks.json + $CLAUDE_DIR/hooks/scripts/"
+    echo "NOTE: edit hooks.json commands to use absolute paths to $CLAUDE_DIR/hooks/scripts/"
+  fi
+fi
+
+if prompt_yn "Install rules?" "y"; then
+  copy_tree "$REPO_DIR/rules" "$CLAUDE_DIR/rules" "rules"
+fi
+
+if prompt_yn "Install CLAUDE.md templates?" "y"; then
+  copy_tree "$REPO_DIR/templates" "$CLAUDE_DIR/templates" "templates"
+fi
+
+if prompt_yn "Install context/mode files?" "n"; then
+  copy_tree "$REPO_DIR/contexts" "$CLAUDE_DIR/contexts" "contexts"
+fi
+
+if prompt_yn "Copy MCP config reference (recommended.json)?" "n"; then
+  mkdir -p "$CLAUDE_DIR/mcp-configs"
+  cp "$REPO_DIR/mcp-configs/recommended.json" "$CLAUDE_DIR/mcp-configs/recommended.json"
+  echo "Copied recommended.json -> $CLAUDE_DIR/mcp-configs/"
+  echo "Fill in credentials and merge the servers you need into your .mcp.json."
+fi
+
+echo ""
+echo "========================================"
+echo "  Done. Installed to: $CLAUDE_DIR"
+echo "========================================"

@@ -1,0 +1,33 @@
+{
+  "name": "arsenal-qa-sec",
+  "version": "1.0.0",
+  "description": "Quality & Security agents (20 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./accessibility-specialist.md",
+    "./accessibility-tester.md",
+    "./ad-security-reviewer.md",
+    "./ai-writing-auditor.md",
+    "./architect-reviewer.md",
+    "./chaos-engineer.md",
+    "./code-reviewer.md",
+    "./compliance-auditor.md",
+    "./debugger.md",
+    "./error-detective.md",
+    "./gdpr-ccpa-compliance.md",
+    "./penetration-tester.md",
+    "./performance-engineer.md",
+    "./powershell-security-hardening.md",
+    "./qa-automation.md",
+    "./qa-expert.md",
+    "./security-auditor.md",
+    "./test-architect.md",
+    "./test-automator.md",
+    "./ui-ux-tester.md"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "arsenal-mcp-configs",
+  "version": "1.0.0",
+  "description": "Themed MCP server config bundles",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT"
+}

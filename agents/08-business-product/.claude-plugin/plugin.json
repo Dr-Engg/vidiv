@@ -1,0 +1,33 @@
+{
+  "name": "arsenal-biz",
+  "version": "1.0.0",
+  "description": "Business & Product agents (20 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./assumption-mapping.md",
+    "./backlog-grooming.md",
+    "./business-analyst.md",
+    "./content-marketer.md",
+    "./content-quality-editor.md",
+    "./content-strategist.md",
+    "./customer-success-manager.md",
+    "./customer-success.md",
+    "./growth-engineer.md",
+    "./growth-loops.md",
+    "./legal-advisor.md",
+    "./license-engineer.md",
+    "./marketing-analyst.md",
+    "./product-manager.md",
+    "./project-manager.md",
+    "./sales-engineer.md",
+    "./scrum-master.md",
+    "./technical-writer.md",
+    "./ux-researcher.md",
+    "./wordpress-master.md"
+  ]
+}

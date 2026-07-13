@@ -1,0 +1,26 @@
+{
+  "name": "arsenal-meta",
+  "version": "1.0.0",
+  "description": "Meta & Orchestration agents (13 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./agent-installer.md",
+    "./agent-organizer.md",
+    "./codebase-orchestrator.md",
+    "./context-manager.md",
+    "./error-coordinator.md",
+    "./it-ops-orchestrator.md",
+    "./knowledge-synthesizer.md",
+    "./multi-agent-coordinator.md",
+    "./performance-monitor.md",
+    "./task-coordinator.md",
+    "./task-distributor.md",
+    "./workflow-director.md",
+    "./workflow-orchestrator.md"
+  ]
+}

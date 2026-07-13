@@ -1,0 +1,16 @@
+{
+  "name": "arsenal-catalog",
+  "version": "1.0.0",
+  "description": "In-session /catalog:search, /catalog:list, /catalog:fetch commands",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "commands": [
+    "fetch.md",
+    "list.md",
+    "search.md"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "arsenal-research",
+  "version": "1.0.0",
+  "description": "Research & Analysis agents (16 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./ab-test-analysis.md",
+    "./academic-researcher.md",
+    "./benchmarking-specialist.md",
+    "./cohort-analysis.md",
+    "./competitive-analyst.md",
+    "./data-researcher.md",
+    "./first-principles-thinking.md",
+    "./market-researcher.md",
+    "./patent-analyst.md",
+    "./project-idea-validator.md",
+    "./research-analyst.md",
+    "./scientific-literature-researcher.md",
+    "./search-specialist.md",
+    "./security-researcher.md",
+    "./technology-scout.md",
+    "./trend-analyst.md"
+  ]
+}

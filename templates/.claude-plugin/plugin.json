@@ -1,0 +1,11 @@
+{
+  "name": "arsenal-templates",
+  "version": "1.0.0",
+  "description": "CLAUDE.md starter templates and project-scaffolding docs",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT"
+}

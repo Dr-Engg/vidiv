@@ -1,0 +1,33 @@
+{
+  "name": "arsenal-dev-exp",
+  "version": "1.0.0",
+  "description": "Developer Experience agents (20 total) from Claude Code Arsenal",
+  "author": {
+    "name": "Claude Code Arsenal contributors",
+    "url": "https://github.com/<you>/claude-code-arsenal"
+  },
+  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "license": "MIT",
+  "agents": [
+    "./api-documentation.md",
+    "./build-engineer.md",
+    "./cli-developer.md",
+    "./dependency-manager.md",
+    "./developer-portal.md",
+    "./documentation-engineer.md",
+    "./dx-optimizer.md",
+    "./git-workflow-manager.md",
+    "./legacy-modernizer.md",
+    "./mcp-developer.md",
+    "./monorepo-tooling.md",
+    "./powershell-module-architect.md",
+    "./powershell-ui-architect.md",
+    "./readme-generator.md",
+    "./refactoring-specialist.md",
+    "./slack-expert.md",
+    "./testing-infrastructure.md",
+    "./tooling-engineer.md",
+    "./visual-asset-generator.md",
+    "./vscode-extension.md"
+  ]
+}
