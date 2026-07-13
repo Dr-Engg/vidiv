@@ -17,7 +17,7 @@ This repo is content, not a product: drop what you need into `.claude/`
 - **210** agents across **10** categories
 - **42** commands across **8** categories
 - **40** skills
-- **21** hook scripts
+- **20** hook scripts
 - **15** rules
 - **16** MCP config bundles
 

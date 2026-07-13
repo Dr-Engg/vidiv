@@ -188,7 +188,11 @@ def main():
     skills = scan_skills()
     mcp_count = len(list(MCP_DIR.glob("*.json"))) if MCP_DIR.exists() else 0
     rules_count = len(list(RULES_DIR.glob("*.md"))) if RULES_DIR.exists() else 0
-    hooks_count = len(list((HOOKS_DIR / "scripts").iterdir())) if (HOOKS_DIR / "scripts").exists() else 0
+    hooks_scripts_dir = HOOKS_DIR / "scripts"
+    hooks_count = (
+        len([f for f in hooks_scripts_dir.iterdir() if f.is_file() and f.suffix in (".js", ".py")])
+        if hooks_scripts_dir.exists() else 0
+    )
 
     dupes = {n: locs for n, locs in name_locations.items() if len(locs) > 1}
     if dupes:
