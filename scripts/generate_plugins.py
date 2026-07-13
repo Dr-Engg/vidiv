@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS_DIR = ROOT / "agents"
-REPO_URL = "https://github.com/<you>/claude-code-arsenal"  # update after publishing
+REPO_URL = "https://github.com/Dr-Engg/claude-code-arsenal"
 AUTHOR = {"name": "Claude Code Arsenal contributors", "url": REPO_URL}
 
 AGENT_CATEGORY_META = {

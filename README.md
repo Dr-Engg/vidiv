@@ -151,7 +151,7 @@ Code. Install it like any other command set (see below).
 **Everything, as Claude Code plugins:**
 
 ```
-/plugin marketplace add <this-repo>
+/plugin marketplace add Dr-Engg/claude-code-arsenal
 /plugin install <plugin-name>
 ```
 

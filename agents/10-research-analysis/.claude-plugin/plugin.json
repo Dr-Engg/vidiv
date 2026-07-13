@@ -4,9 +4,9 @@
   "description": "Research & Analysis agents (16 total) from Claude Code Arsenal",
   "author": {
     "name": "Claude Code Arsenal contributors",
-    "url": "https://github.com/<you>/claude-code-arsenal"
+    "url": "https://github.com/Dr-Engg/claude-code-arsenal"
   },
-  "repository": "https://github.com/<you>/claude-code-arsenal",
+  "repository": "https://github.com/Dr-Engg/claude-code-arsenal",
   "license": "MIT",
   "agents": [
     "./ab-test-analysis.md",
