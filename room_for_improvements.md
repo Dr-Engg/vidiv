@@ -1,6 +1,6 @@
 # Room for Improvement — Path to 10/10
 
-Current rating: **9.5/10**. This document records exactly what's left, with
+Current rating: **9.6/10**. This document records exactly what's left, with
 verified counts and file lists rather than estimates, so the next pass
 (by a contributor or a future Claude Code session) can pick up without
 re-deriving any of this.
@@ -60,46 +60,32 @@ should be authored directly in the concrete style (see `CONTRIBUTING.md`
 and any rewritten agent as a reference example) rather than reintroducing
 the generic template pattern.
 
-## 2. Dangling cross-references to deleted agents (cosmetic, low priority)
+## 2. Dangling cross-references to deleted agents — RESOLVED (2026-07)
 
-**Mostly resolved as a side effect of the 110-agent rewrite** — rewriting
-every generic-style agent's body replaced the old "Integration with
-other agents" bullet lists (the main place dangling references lived)
-with either a removal or an explicit cross-reference to a real,
-still-existing agent. Down from 37 files to **8 genuine remaining
-cases**, all outside the rewritten set — verified with:
+All genuine dangling references are fixed. The 8 Windows/IT-ops files
+that referenced the removed `powershell-5.1-expert`/`powershell-7-expert`
+had their collaborator-list bullets removed (`azure-infra-engineer`,
+`windows-infra-admin`, `ad-security-reviewer`,
+`powershell-security-hardening`, `powershell-module-architect`,
+`powershell-ui-architect`, `m365-admin`). `it-ops-orchestrator.md` needed
+more than a bullet deletion since its routing logic and examples
+actively dispatched to the now-nonexistent "language expert" tier —
+its "Task Routing Logic" and "Routing Examples" sections were rewritten
+so PowerShell implementation work routes directly to the relevant
+domain agent (`windows-infra-admin`, `azure-infra-engineer`,
+`m365-admin`) instead of a separate language-specialist step.
+
+Verified with the same sweep as before:
 
 ```bash
 grep -rl "vue-expert\|typescript-pro\|golang-pro\|php-pro\|swift-expert\|python-pro\|database-administrator\|accessibility-tester\|workflow-orchestrator\|customer-success-manager\|clojure-developer\|cpp-pro\|elixir-expert\|flutter-expert\|haskell-developer\|java-architect\|kotlin-specialist\|laravel-specialist\|lua-developer\|nim-developer\|ocaml-developer\|php-developer\|powershell-5.1-expert\|powershell-7-expert\|rails-expert\|scala-developer\|spring-boot-engineer\|swift-developer\|symfony-specialist\|zig-developer\|blockchain-developer\|wordpress-master\|mobile-app-developer\|game-developer" agents --include=*.md | grep -v README.md
 ```
 
-This returns 9 files; 1 is a false positive (`agent-installer.md`
-mentions `python-pro` as an example of installing an agent from the
-*external* VoltAgent catalog it browses, not a reference to a deleted
-agent in this repo — that mention is accurate and should stay). The 8
-real remaining cases are all Windows/IT-ops domain agents (not part of
-the generic-style rewrite, since they already had concrete, real-world
-content) that reference the now-removed `powershell-5.1-expert` /
-`powershell-7-expert` as collaborators, since PowerShell scripting is
-the natural automation layer for their domain even though PowerShell
-itself fell out of the narrowed language scope:
-
-- `agents/03-infrastructure/azure-infra-engineer.md` (line 50)
-- `agents/03-infrastructure/windows-infra-admin.md` (line 49)
-- `agents/04-quality-security/ad-security-reviewer.md` (line 55)
-- `agents/04-quality-security/powershell-security-hardening.md` (line 53)
-- `agents/06-developer-experience/powershell-module-architect.md` (line 55)
-- `agents/06-developer-experience/powershell-ui-architect.md` (lines 131-132)
-- `agents/07-specialized-domains/m365-admin.md` (line 46)
-- `agents/09-meta-orchestration/it-ops-orchestrator.md` (lines 42, 48, 52, 55)
-
-Fix: delete the `powershell-5.1-expert`/`powershell-7-expert` bullets
-from each file's collaborator list (no in-scope replacement exists,
-since PowerShell was removed from scope, not merged into another
-agent) — or, if these Windows/IT-ops agents are judged valuable enough
-to keep needing an in-scope PowerShell collaborator, that's a separate
-scope decision (re-adding a PowerShell agent) rather than a mechanical
-cross-reference fix.
+Now returns only `agent-installer.md`, which is the known, intentional
+false positive — it mentions `python-pro` as an example of installing
+an agent from the *external* VoltAgent catalog it browses, not a
+reference to a deleted agent in this repo. That mention is accurate and
+should stay as-is.
 
 ## 3. Content-quality audit coverage gaps
 
@@ -172,6 +158,6 @@ this file is a complete picture of what's between the repo and a
   or upgrading the plan — a product/billing decision, not a code change.
 - Branch protection on `master` isn't enabled, for the same plan reason.
 
-These aren't included in the 9.5/10 vs 10/10 gap assessment above since
+These aren't included in the 9.6/10 vs 10/10 gap assessment above since
 they're outside what a content/code change can address, but a fully
 "perfect" repo posture would need them resolved too.

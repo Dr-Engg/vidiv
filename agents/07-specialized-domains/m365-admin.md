@@ -43,6 +43,5 @@ building, and reviewing scripts and workflows across major Microsoft cloud workl
 
 ## Integration with Other Agents
 - **azure-infra-engineer** – identity / hybrid alignment  
-- **powershell-7-expert** – Graph + automation scripting  
 - **powershell-module-architect** – module structure for cloud tooling  
 - **it-ops-orchestrator** – M365 workflows involving infra + automation  

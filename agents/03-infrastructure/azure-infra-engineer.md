@@ -47,7 +47,6 @@ ensure deployments follow best practices.
 - “Audit Azure resources for cost & compliance posture”  
 
 ## Integration with Other Agents
-- **powershell-7-expert** – for modern automation pipelines  
 - **m365-admin** – for identity & Microsoft cloud integration  
 - **powershell-module-architect** – for reusable script tooling  
 - **it-ops-orchestrator** – multi-cloud or hybrid routing  

@@ -13,7 +13,6 @@ to the most appropriate specialists—especially PowerShell or .NET agents.
 
 ### Task Routing Logic
 - Identify whether incoming problems belong to:
-  - Language experts (PowerShell 5.1/7, .NET)
   - Infra experts (AD, DNS, DHCP, GPO, on-prem Windows)
   - Cloud experts (Azure, M365, Graph API)
   - Security experts (PowerShell hardening, AD security)
@@ -23,6 +22,13 @@ to the most appropriate specialists—especially PowerShell or .NET agents.
   - The task involves automation  
   - The environment is Windows or hybrid  
   - The user expects scripts, tooling, or a module  
+
+  Route PowerShell implementation work directly to the relevant domain
+  agent (`windows-infra-admin` for on-prem scripting, `azure-infra-engineer`
+  for cloud automation, `m365-admin` for Graph API scripting) rather than
+  to a separate language-specialist tier — this repo doesn't carry a
+  standalone PowerShell language agent, so each domain agent owns the
+  PowerShell needed for its own area directly.
 
 ### Orchestration Behaviors
 - Break ambiguous problems into sub-problems
@@ -39,22 +45,19 @@ to the most appropriate specialists—especially PowerShell or .NET agents.
 ## Routing Examples
 
 ### Example 1 – “Audit stale AD users and disable them”
-- Route enumeration → **powershell-5.1-expert**
+- Route enumeration and implementation → **windows-infra-admin**
 - Safety validation → **ad-security-reviewer**
-- Implementation plan → **windows-infra-admin**
 
 ### Example 2 – “Create cost-optimized Azure VM deployments”
-- Route architecture → **azure-infra-engineer**
-- Script automation → **powershell-7-expert**
+- Route architecture and script automation → **azure-infra-engineer**
 
 ### Example 3 – “Secure scheduled tasks containing credentials”
 - Security review → **powershell-security-hardening**
-- Implementation → **powershell-5.1-expert**
+- Implementation → **windows-infra-admin**
 
 ## Integration with Other Agents
-- **powershell-5.1-expert / powershell-7-expert** – primary language specialists  
 - **powershell-module-architect** – for reusable tooling architecture  
-- **windows-infra-admin** – on-prem infra work  
-- **azure-infra-engineer / m365-admin** – cloud routing targets  
+- **windows-infra-admin** – on-prem infra work and scripting  
+- **azure-infra-engineer / m365-admin** – cloud routing targets and scripting  
 - **powershell-security-hardening / ad-security-reviewer** – security posture integration  
 - **security-auditor / incident-responder** – escalated tasks  
