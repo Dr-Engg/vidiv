@@ -167,7 +167,15 @@ agent category, plus commands/skills/hooks/configs bundles).
 - macOS / Linux: `./install.sh`
 
 Both let you pick global (`~/.claude/`) or project (`.claude/`) install,
-and choose which categories to copy.
+choose which categories to copy, and support a preview mode
+(`./install.sh --dry-run` / `.\install.ps1 -DryRun`).
+
+**To remove:** `./uninstall.sh` / `.\uninstall.ps1` (same dry-run flags)
+reverse the raw-file install: they delete only files still identical to
+this repo's copies (anything you've locally modified is kept and
+reported) and unmerge the hook entries from `settings.json` without
+touching your other settings. Plugin installs are removed with
+`/plugin uninstall` instead.
 
 ## License & attribution
 

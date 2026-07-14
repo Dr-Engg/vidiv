@@ -11,6 +11,10 @@ Validates hooks/hooks.json and the install_hooks.py merge behavior:
   (no duplicate matcher groups), matching the documented merge behavior
 - install_hooks.py leaves unrelated existing settings.json keys (and
   pre-existing hook entries) untouched
+- uninstall_hooks.py reverses the merge exactly: an install -> uninstall
+  round-trip restores the pre-install settings.json, and uninstalling
+  from a settings.json that had no other hooks drops the empty "hooks"
+  key rather than leaving it behind
 
 This can't confirm hooks actually *fire* in a live Claude Code session
 (see hooks/README.md's "Verified against a real session" section, which
@@ -31,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HOOKS_JSON = ROOT / "hooks" / "hooks.json"
 SCRIPTS_DIR = ROOT / "hooks" / "scripts"
 INSTALL_HOOKS_PY = ROOT / "scripts" / "install_hooks.py"
+UNINSTALL_HOOKS_PY = ROOT / "scripts" / "uninstall_hooks.py"
 
 VALID_EVENTS = {
     "PreToolUse",
@@ -68,9 +73,9 @@ def check_schema(errors: list) -> dict:
     return events
 
 
-def run_install_hooks(scripts_dir_value: str, target: Path) -> subprocess.CompletedProcess:
+def run_merge_script(script: Path, scripts_dir_value: str, target: Path) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, str(INSTALL_HOOKS_PY), str(HOOKS_JSON), scripts_dir_value, str(target)],
+        [sys.executable, str(script), str(HOOKS_JSON), scripts_dir_value, str(target)],
         capture_output=True,
         text=True,
     )
@@ -90,7 +95,7 @@ def check_merge(events: dict, errors: list):
             encoding="utf-8",
         )
 
-        result = run_install_hooks(scripts_dir_value, target)
+        result = run_merge_script(INSTALL_HOOKS_PY, scripts_dir_value, target)
         if result.returncode != 0:
             errors.append(f"install_hooks.py exited {result.returncode} on first run: {result.stderr.strip()}")
             return
@@ -116,7 +121,7 @@ def check_merge(events: dict, errors: list):
                         errors.append(f"install_hooks.py: {event}: unsubstituted placeholder left in command: {entry['command']!r}")
 
         # Idempotency: running again against the already-merged file must not duplicate groups.
-        result2 = run_install_hooks(scripts_dir_value, target)
+        result2 = run_merge_script(INSTALL_HOOKS_PY, scripts_dir_value, target)
         if result2.returncode != 0:
             errors.append(f"install_hooks.py exited {result2.returncode} on second run: {result2.stderr.strip()}")
             return
@@ -124,6 +129,29 @@ def check_merge(events: dict, errors: list):
         merged_twice = json.loads(target.read_text(encoding="utf-8"))
         if merged_twice != merged:
             errors.append("install_hooks.py: re-running against its own output is not idempotent (settings.json changed on second run)")
+
+        # Round-trip: uninstall must restore exactly the pre-install settings.
+        result3 = run_merge_script(UNINSTALL_HOOKS_PY, scripts_dir_value, target)
+        if result3.returncode != 0:
+            errors.append(f"uninstall_hooks.py exited {result3.returncode}: {result3.stderr.strip()}")
+            return
+
+        restored = json.loads(target.read_text(encoding="utf-8"))
+        original = {"otherSetting": "keep-me", "hooks": {"PreToolUse": [preexisting_group]}}
+        if restored != original:
+            errors.append("uninstall_hooks.py: install -> uninstall round-trip did not restore the pre-install settings.json")
+
+        # Uninstalling from a settings.json that had no other hooks must
+        # drop the empty "hooks" key rather than leave it behind.
+        target2 = Path(tmp) / "settings-fresh.json"
+        result4 = run_merge_script(INSTALL_HOOKS_PY, scripts_dir_value, target2)
+        result5 = run_merge_script(UNINSTALL_HOOKS_PY, scripts_dir_value, target2)
+        if result4.returncode != 0 or result5.returncode != 0:
+            errors.append("install/uninstall_hooks.py failed on the fresh-settings round-trip")
+            return
+        restored2 = json.loads(target2.read_text(encoding="utf-8"))
+        if restored2 != {}:
+            errors.append(f"uninstall_hooks.py: fresh-install round-trip should leave empty settings, got: {restored2}")
 
 
 def main():
@@ -137,7 +165,7 @@ def main():
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
         return 1
-    print(f"hooks.json schema valid ({len(events)} events), install_hooks.py merge verified (substitution + idempotency + preservation of existing settings).")
+    print(f"hooks.json schema valid ({len(events)} events), install/uninstall_hooks.py merge verified (substitution + idempotency + preservation of existing settings + uninstall round-trip).")
     return 0
 
 

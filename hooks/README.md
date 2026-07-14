@@ -39,4 +39,8 @@ actually recur: every event name in `hooks.json` is one Claude Code
 recognizes, every `command` references a script that exists in
 `hooks/scripts/`, and `install_hooks.py`'s merge into `settings.json` —
 substitution, idempotency, and preservation of unrelated existing
-settings — behaves as documented above.
+settings — behaves as documented above. It also verifies the reverse
+direction: `scripts/uninstall_hooks.py` (used by
+`uninstall.sh`/`uninstall.ps1`) removes exactly the matcher-groups the
+installer added, so an install → uninstall round-trip restores your
+prior `settings.json`.
