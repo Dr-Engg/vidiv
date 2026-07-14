@@ -81,62 +81,47 @@ Vue 3 development with Composition API, Pinia state management, Nuxt 3, and VueU
 | Language/Framework | Subagent | Best For |
 |-------------------|----------|----------|
 | Angular | **angular-architect** | Enterprise web apps, complex SPAs |
-| C++ | **cpp-pro** | Systems programming, performance-critical code |
 | C#/.NET | **csharp-developer** | Windows apps, enterprise software |
 | Django | **django-developer** | Python web apps, REST APIs |
-| FastAPI | **fastapi-developer** | Modern async Python APIs |
 | .NET Core | **dotnet-core-expert** | Cross-platform .NET, microservices |
 | .NET Framework | **dotnet-framework-4.8-expert** | Legacy enterprise apps, Windows services |
-| Elixir | **elixir-expert** | Fault-tolerant systems, Phoenix/LiveView |
 | Expo/React Native | **expo-react-native-expert** | Expo mobile apps, EAS deployment |
-| Flutter | **flutter-expert** | Cross-platform mobile apps |
-| Go | **golang-pro** | Concurrent systems, microservices |
-| Java | **java-architect** | Enterprise applications |
+| FastAPI | **fastapi-developer** | Modern async Python APIs |
+| Go | **golang-developer** | Concurrent systems, microservices |
 | JavaScript | **javascript-pro** | Web development, Node.js |
-| Kotlin | **kotlin-specialist** | Android apps, modern JVM |
-| Laravel | **laravel-specialist** | PHP web applications |
 | Next.js | **nextjs-developer** | Full-stack React apps |
 | Node.js | **node-specialist** | Backend services, scripts |
-| PHP | **php-pro** | Web development, APIs |
-| Python | **python-pro** | General purpose, data science |
-| Rails | **rails-expert** | Rapid web development |
+| Python | **python-engineer** | General purpose, data science |
 | React | **react-specialist** | Modern web UIs |
-| Rust | **rust-engineer** | Systems software, WebAssembly |
-| Spring Boot | **spring-boot-engineer** | Java microservices |
+| Rust | **rust-engineer** | Systems programming, embedded, async, high-performance services |
+| Rust (language internals) | **rust-systems** | Deep ownership/lifetimes/unsafe/FFI/async-runtime work |
 | SQL | **sql-pro** | Database queries, optimization |
-| Swift | **swift-expert** | iOS/macOS development |
-| Symfony | **symfony-specialist** | Symfony/Doctrine PHP applications |
-| TypeScript | **typescript-pro** | Type-safe JavaScript |
-| Vue | **vue-expert** | Progressive web apps |
+| Svelte | **svelte-developer** | Compiler-driven reactive web apps |
+| TypeScript | **typescript-specialist** | Type-safe JavaScript |
+| Vue | **vue-specialist** | Progressive web apps |
 
 ##   Common Technology Stacks
 
 **Modern Web Application:**
-- **react-specialist** + **typescript-pro** + **nextjs-developer**
-- **vue-expert** + **typescript-pro** + **laravel-specialist**
-- **angular-architect** + **spring-boot-engineer**
+- **react-specialist** + **typescript-specialist** + **nextjs-developer**
+- **vue-specialist** + **typescript-specialist**
+- **svelte-developer** + **typescript-specialist**
+- **angular-architect** for enterprise SPAs
 
 **Mobile Development:**
 - **expo-react-native-expert** for Expo/React Native cross-platform
-- **flutter-expert** for Flutter cross-platform
-- **swift-expert** for iOS native
-- **kotlin-specialist** for Android native
 
 **Enterprise Backend:**
-- **java-architect** + **spring-boot-engineer**
 - **csharp-developer** + **dotnet-core-expert**
-- **python-pro** + **django-developer**
-- **python-pro** + **fastapi-developer**
-- **node-specialist** + **typescript-pro**
+- **python-engineer** + **django-developer**
+- **python-engineer** + **fastapi-developer**
+- **node-specialist** + **typescript-specialist**
+- **dotnet-framework-4.8-expert** for legacy Windows/enterprise .NET
 
 **Systems Programming:**
-- **rust-engineer** for safety-critical systems
-- **cpp-pro** for performance-critical applications
-- **golang-pro** for concurrent systems
-
-**Real-time & Distributed:**
-- **elixir-expert** for fault-tolerant distributed systems
-- **elixir-expert** + Phoenix LiveView for real-time web apps
+- **rust-engineer** for systems programming, embedded, and high-performance services
+- **rust-systems** for deep ownership/unsafe/FFI/async-runtime-level Rust work
+- **golang-developer** for concurrent systems and microservices
 
 ##    Getting Started
 

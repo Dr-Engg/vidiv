@@ -1,97 +1,104 @@
 # Example: Multi-Agent Pipeline
 
-Chain multiple Claude Code agents together to build, review, and deploy a feature.
+Chain multiple named agents from this catalog together to build, review, and
+deploy a feature — each invoked as a subagent (via Claude Code's Agent/Task
+tool) with a narrow, self-contained brief, rather than one session
+context-switching through every role itself.
 
 ## Architecture
 
 ```
-[Planner Agent] --> [Developer Agent] --> [Reviewer Agent] --> [Deploy Agent]
-      |                    |                     |                    |
-  Creates plan      Implements code       Reviews changes      Deploys safely
+[business-analyst] --> [payment-integration] --> [code-reviewer] --> [deployment-engineer]
+       |                        |                       |                    |
+  Breaks down the         Implements the          Reviews the           Deploys the
+  feature into tasks      Stripe integration       changes               feature safely
 ```
 
-Each agent runs with a specific context that constrains its behavior and focus.
+Each agent is a real file in this repo (`agents/08-business-product/business-analyst.md`,
+`agents/07-specialized-domains/payment-integration.md`,
+`agents/04-quality-security/code-reviewer.md`,
+`agents/03-infrastructure/deployment-engineer.md`) — delegate to it by name,
+give it a self-contained brief (per `context-manager`'s guidance: pass what's
+expensive to re-derive, not a replay of the whole conversation), and let it
+report back before moving to the next stage.
 
-## Step 1: Planner Agent
-
-The planner breaks down a feature request into implementable tasks.
+## Step 1: business-analyst — break down the feature
 
 ```
-> /context load research
-> Break down this feature request into implementation tasks:
-  "Add Stripe subscription billing with usage-based pricing"
+Delegate to business-analyst: "Break down this feature request into
+implementable tasks with acceptance criteria: 'Add Stripe subscription
+billing with usage-based pricing.' Trace each task back to the actual
+business requirement it satisfies."
 ```
 
-The planner agent outputs:
+Expected output:
 1. Database schema: `subscriptions`, `usage_records`, `invoices` tables.
 2. Stripe integration: webhook handler, checkout session, customer portal.
 3. Usage tracking: metered event ingestion, aggregation, billing period rollup.
 4. API endpoints: subscription CRUD, usage reporting, invoice history.
 5. UI: pricing page, billing settings, usage dashboard.
 
-## Step 2: Developer Agent
-
-The developer agent implements each task following project conventions.
+## Step 2: payment-integration — implement the Stripe integration
 
 ```
-> /context load dev
-> Implement tasks 1-3 from the billing plan. Follow existing patterns in the
-  codebase for the repository, service, and API layers.
+Delegate to payment-integration: "Implement tasks 1-3 from the attached
+billing plan [paste the plan]. Follow existing patterns in the codebase for
+the repository, service, and API layers. Use hosted fields/tokenization —
+never let raw card data touch our servers."
 ```
 
-The developer agent:
-- Creates migration files for the new tables.
-- Implements `SubscriptionRepository`, `UsageRepository`, `InvoiceRepository`.
-- Creates `BillingService` with Stripe SDK integration.
-- Adds webhook handler with signature verification.
-- Writes unit tests for the service layer.
-- Commits each logical unit separately with descriptive messages.
+Following `payment-integration`'s own guidance, expect it to:
+- Create migration files for the new tables.
+- Implement `SubscriptionRepository`, `UsageRepository`, `InvoiceRepository`.
+- Create a `BillingService` using Stripe's hosted checkout/tokenization.
+- Add a webhook handler with signature verification and an idempotency key
+  on every charge-creation call.
+- Write unit tests for the service layer.
+- Commit each logical unit separately with descriptive messages.
 
-## Step 3: Reviewer Agent
-
-The reviewer agent inspects the changes with a security and quality lens.
+## Step 3: code-reviewer — review with a security and correctness lens
 
 ```
-> /context load review
-> Review all changes on this branch against main. Focus on security,
-  error handling, and Stripe integration correctness.
+Delegate to code-reviewer: "Review all changes on this branch against main.
+Focus on security, error handling, and Stripe integration correctness —
+verify against payment-integration's own checklist (idempotency keys,
+webhook signature verification, no raw card data touching our servers)."
 ```
 
-The reviewer agent checks:
-- Webhook signature verification is in place.
-- Idempotency keys are used for Stripe API calls.
+Expect it to check:
+- Webhook signature verification is actually implemented, not assumed.
+- Idempotency keys are present on every Stripe charge-creation call.
 - Failed payment handling covers retry, grace period, and cancellation.
-- No raw Stripe API keys in source code.
+- No raw Stripe secret keys or card data anywhere in source.
 - Database transactions wrap multi-table writes.
 - Tests cover webhook replay, duplicate events, and failed charges.
 
-It leaves structured comments and blocks on critical issues.
+It leaves structured comments and blocks on critical issues before the next
+stage proceeds.
 
-## Step 4: Deploy Agent
-
-After review approval, the deploy agent handles the release.
+## Step 4: deployment-engineer — deploy safely
 
 ```
-> /context load deploy
-> Deploy the billing feature to staging. Run the migration and smoke test
-  the webhook endpoint.
+Delegate to deployment-engineer: "Deploy the billing feature to staging.
+Run the migration and smoke-test the webhook endpoint. Confirm a rollback
+path exists before promoting to production."
 ```
 
-The deploy agent:
-- Verifies CI passes on the branch.
-- Applies database migrations to staging.
-- Deploys the application to the staging environment.
-- Sends a test webhook event and verifies the handler responds correctly.
-- Monitors error rates and latency for 10 minutes.
-- Reports deployment status with health check results.
+Expect it to:
+- Verify CI passes on the branch.
+- Apply database migrations to staging.
+- Deploy the application to the staging environment.
+- Send a test webhook event and verify the handler responds correctly.
+- Monitor error rates and latency for a defined window before promoting.
+- Report deployment status with health-check results and a rollback plan.
 
 ## Coordination
 
-Agents communicate through structured artifacts:
-- **Plans**: Markdown task lists with acceptance criteria.
-- **Code**: Git branches with atomic commits.
-- **Reviews**: Structured comments with severity prefixes.
-- **Deploy reports**: Status, metrics, and rollback instructions.
-
-Each agent reads the output of the previous agent and operates within its context
-boundaries. No agent modifies artifacts outside its designated scope.
+Each stage reads only what the prior stage actually produced — the plan,
+the diff, the review comments — not a replay of the entire conversation
+that produced them (see `context-manager` and `multi-agent-coordinator` for
+why: a subagent should get a self-contained brief, not everything that
+happens to be in context). No stage should proceed past a blocking issue
+raised by the previous one — a `code-reviewer` block on a critical finding
+means `deployment-engineer` should not run until it's resolved and
+re-reviewed.

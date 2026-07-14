@@ -3,8 +3,8 @@
 ## Version Pinning
 - Pin exact versions in applications: `"lodash": "4.17.21"` not `"^4.17.21"`.
 - Use ranges in libraries to avoid peer dependency conflicts: `"react": "^18.0.0"`.
-- Commit lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `Pipfile.lock`, `Cargo.lock`) to version control.
-- Never run `npm install` or `pip install` without updating the lockfile.
+- Commit lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `Pipfile.lock`, `Cargo.lock`, `go.sum`, `packages.lock.json`) to version control.
+- Never run `npm install`, `pip install`, `go get`, or `dotnet add package` without the lockfile actually updating and getting committed alongside it.
 
 ## Adding Dependencies
 - Check the package before adding: maintenance status, download count, open issues, last publish date.
@@ -14,7 +14,7 @@
 - Prefer well-known packages: `zod` over `yup`, `date-fns` over `moment`, `got` over `request`.
 
 ## Auditing
-- Run `npm audit`, `pip audit`, or `cargo audit` on every CI build.
+- Run `npm audit`, `pip-audit`, `cargo audit`, `govulncheck`, or `dotnet list package --vulnerable` on every CI build, matching whichever ecosystem the project uses.
 - Fail the build on critical or high severity vulnerabilities.
 - Use Dependabot or Renovate for automated dependency update PRs.
 - Review Dependabot PRs weekly. Do not let them accumulate.

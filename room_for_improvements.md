@@ -1,6 +1,6 @@
 # Room for Improvement — Path to 10/10
 
-Current rating: **9.6/10**. This document records exactly what's left, with
+Current rating: **9.8/10**. This document records exactly what's left, with
 verified counts and file lists rather than estimates, so the next pass
 (by a contributor or a future Claude Code session) can pick up without
 re-deriving any of this.
@@ -87,25 +87,76 @@ an agent from the *external* VoltAgent catalog it browses, not a
 reference to a deleted agent in this repo. That mention is accurate and
 should stay as-is.
 
-## 3. Content-quality audit coverage gaps
+## 3. Content-quality audit coverage gaps — `rules/`/`mcp-configs/`/`templates/`/`contexts/`/`examples/` RESOLVED (2026-07)
 
-This session's deep-read audit covered agents thoroughly (all 210
-original files at least skimmed, 22 duplicate candidates read in full)
-but only sampled a fraction of the rest of the catalog:
+The five previously-unaudited directories (`rules/`, `mcp-configs/`,
+`templates/`, `contexts/`, `examples/`) have now each had every file
+read in full, in parallel, with real defects fixed rather than just
+flagged:
 
-- **Skills**: ~12 of 40 read in full.
-- **Commands**: ~10 of 42 read in full.
-- **Never individually quality-audited this session**: `rules/` (15
-  files), `mcp-configs/` (16 bundles), `templates/` (9 files),
-  `contexts/` (5 files), `examples/` (3 files).
+- **`rules/`**: `coding-style.md` incorrectly stated Go uses
+  `snake_case` for variables/functions (it doesn't — camelCase
+  unexported / PascalCase exported), directly contradicting `naming.md`'s
+  own correct Go section. Fixed. Also found and fixed a real coverage
+  gap: `naming.md`, `coding-style.md`, and `dependency-management.md`
+  covered every in-scope language except C#/.NET despite it being one of
+  the six kept in the 2026-07 scope narrowing — added the missing
+  sections/rows to each. `agents.md`, `api-design.md`, `code-review.md`,
+  `database.md`, `documentation.md`, `error-handling.md`,
+  `git-workflow.md`, `monitoring.md`, `performance.md`, `security.md`,
+  `testing.md`, and `accessibility.md` were all clean — concrete,
+  specific, no fabricated claims.
+- **`mcp-configs/`**: all 17 files (16 bundles + `plugin.json`) are valid
+  JSON. Found and fixed 5 fabricated/wrong MCP server package names that
+  would fail if actually run: `@anthropic/mcp-figma` /
+  `@anthropic/mcp-server-figma` (neither exists — now
+  `figma-developer-mcp`), `@anthropic/mcp-ghidra` (no such package
+  exists at all — now the real LaurieWired/GhidraMCP bridge-script
+  invocation), `snyk-mcp-server` (not real — Snyk's MCP support is an
+  experimental `snyk mcp` CLI subcommand, corrected), `mcp-terraform`
+  (not real — now HashiCorp's `terraform-mcp-server` binary), and a bare
+  `defi-mcp` (not published — now the real `defi-trading-mcp` package).
+  Also de-hardcoded two stale numeric claims (`ecommerce.json`'s
+  "1.5M+ products", `llm-cost.json`'s "167 models from 23 providers")
+  that had drifted from their live upstream sources. `crypto-defi.json`
+  was checked against the language-scope narrowing specifically — it's
+  crypto *market-data* tooling (prices, gas fees, wallet balances), not
+  blockchain/Solidity *development* tooling, so it's legitimately in
+  scope (analogous to `finance.json` tracking stocks), not a missed
+  cleanup target.
+- **`templates/`**: 8 of 9 files clean (including `enterprise.md`,
+  verified to have no leftover Java/Spring Boot references from its
+  2026-07 C#/.NET rewrite). `project-starters/phoenix-prime-starter.md`
+  was removed — it wasn't an Elixir-scope violation as its name
+  suggested, but off-topic third-party self-promotion (a paid upsell
+  link plus an unverifiable "AI CEO agent running in production on
+  Hetzner" claim) that didn't match this directory's documented
+  purpose. A placeholder `README.md` now explains the empty directory
+  and invites real scaffolding-doc contributions; the root `README.md`
+  description was updated to match. Cross-checking this also surfaced a
+  genuinely stale, hand-maintained "Quick Selection Guide" table in
+  `agents/02-language-specialists/README.md` (outside the generated
+  markers) still listing a dozen deleted agents (`elixir-expert`,
+  `cpp-pro`, `java-architect`, `php-pro`, etc.) — rebuilt to reflect the
+  current 19-agent set.
+- **`contexts/`**: all 6 files (5 mode files + `plugin.json`) clean —
+  no fabrications, no scope violations, no dangling references, valid
+  manifest with a correctly-resolving path.
+- **`examples/`**: `project-setup.md` Step 5 had a real functional bug —
+  `cp -r ~/vidiv/hooks/ .claude/hooks/` doesn't actually activate hooks,
+  contradicting `install.sh`'s own documented behavior (Claude Code
+  reads hook wiring from `settings.json`, not a standalone
+  `hooks.json`); fixed to use the real `scripts/install_hooks.py` flow.
+  `multi-agent-pipeline.md` used generic placeholder role names
+  ("Planner Agent", "Developer Agent") disconnected from this repo's
+  actual catalog; rewritten to delegate to real, verified-to-exist
+  agents (`business-analyst`, `payment-integration`, `code-reviewer`,
+  `deployment-engineer`) with realistic self-contained briefs.
+  `session-workflow.md` was clean.
 
-None of these showed problems in the samples taken, but "no problems
-found in a partial sample" is not the same claim as "audited and
-verified," and the agents/ audit specifically shows that a partial
-sample can miss a systemic issue (the fabricated-metrics pattern wasn't
-fully characterized until the 3rd or 4th sweep). A full pass over the
-untouched categories, using the same read-every-file-fully method used
-for agents, is the honest way to raise confidence here.
+`skills/` (~12 of 40 read in full) and `commands/` (~10 of 42 read in
+full) remain partially sampled — the same full-read method used here
+would be the honest way to close out that remaining gap.
 
 ## 4. No automated end-to-end smoke test
 
@@ -129,23 +180,20 @@ Claude Code itself to be available in CI, which may not be feasible
 depending on how CI runners authenticate — worth scoping before
 committing to it.
 
-## 5. `mcp-configs/` credential placeholders — unverified this session
+## 5. `mcp-configs/` credential placeholders — RESOLVED (2026-07)
 
-The 16 MCP config bundles contain placeholder credential fields (per
-README: "fill in the placeholder credentials before use"), but this
-session never read through them to confirm every placeholder is
-obviously a placeholder (e.g. `"<YOUR_API_KEY>"`) rather than something
-that could be mistaken for or actually be a real leaked credential. Given
-`SECURITY.md` explicitly calls out `hooks/scripts/` as high-blast-radius,
-`mcp-configs/` deserves the same scrutiny — a credential-shaped string
-sitting in a config file is exactly the kind of thing that's easy to
-overlook.
+Confirmed as part of the item 3 audit above: every 20+ character string
+matched by
 
-Quick check to run:
 ```bash
 grep -rE '[A-Za-z0-9_-]{20,}' mcp-configs/*.json
 ```
-and manually confirm every hit is a placeholder pattern, not a real key.
+
+is an obvious placeholder pattern (`<your-github-pat>`,
+`<your-sentry-auth-token>`, `<your-buywhere-api-key>`,
+`<ABSOLUTE_PATH_TO_CRYPTO_PROJECT>`, a textbook
+`postgresql://user:password@localhost...` connection string) — none is a
+real or real-looking leaked credential. No action needed.
 
 ## 6. Environmental blockers (not fixable by editing files)
 
@@ -158,6 +206,6 @@ this file is a complete picture of what's between the repo and a
   or upgrading the plan — a product/billing decision, not a code change.
 - Branch protection on `master` isn't enabled, for the same plan reason.
 
-These aren't included in the 9.6/10 vs 10/10 gap assessment above since
+These aren't included in the 9.8/10 vs 10/10 gap assessment above since
 they're outside what a content/code change can address, but a fully
 "perfect" repo posture would need them resolved too.

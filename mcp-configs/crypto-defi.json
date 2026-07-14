@@ -1,9 +1,15 @@
 {
   "mcpServers": {
-    "defi-mcp": {
+    "defi-trading-mcp": {
       "command": "npx",
-      "args": ["defi-mcp"],
-      "description": "DeFi and crypto data — token prices, gas fees, swap quotes, wallet balances, and trending tokens across 9 chains."
+      "args": ["-y", "defi-trading-mcp"],
+      "env": {
+        "USER_PRIVATE_KEY": "<your-wallet-private-key>",
+        "USER_ADDRESS": "<your-wallet-address>",
+        "COINGECKO_API_KEY": "<your-coingecko-api-key>",
+        "ALCHEMY_API_KEY": "<your-alchemy-api-key>"
+      },
+      "description": "DeFi and crypto data — token prices, gas fees, swap quotes, wallet balances, and trending tokens across multiple chains."
     },
     "filesystem": {
       "command": "npx",

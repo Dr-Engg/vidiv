@@ -41,6 +41,15 @@
 - Lifetimes: short lowercase (`'a`, `'ctx`, `'de`).
 - Crate names: `kebab-case` in Cargo.toml, `snake_case` in code (`my-crate` becomes `my_crate`).
 
+## C# / .NET
+- Public members, methods, classes, and namespaces: `PascalCase` (`GetUserById`, `UserService`, `MaxRetries`).
+- Local variables and method parameters: `camelCase` (`userId`, `isActive`, `orderCount`).
+- Private fields: `_camelCase` with a leading underscore (`_userRepository`, `_cache`).
+- Interfaces: prefix with `I` (`IUserRepository`, `IDisposable`).
+- Constants: `PascalCase` (`MaxRetries`, `DefaultTimeout`), not `UPPER_SNAKE_CASE` — this is the one language here where that differs from the rest.
+- Async methods: suffix with `Async` (`GetUserByIdAsync`, `SaveChangesAsync`).
+- Files: one public type per file, filename matches the type name (`UserService.cs`).
+
 ## Database
 - Tables: `snake_case`, plural (`users`, `order_items`, `payment_methods`).
 - Columns: `snake_case`, singular (`user_id`, `created_at`, `is_active`).

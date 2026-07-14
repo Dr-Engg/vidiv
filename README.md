@@ -135,7 +135,10 @@ dev-server safety, and more. See `hooks/README.md` (if present) or
 
 - `rules/` — 15 standalone topical rules (security, testing, git workflow, ...) to drop in `.claude/rules/` or reference from your `CLAUDE.md`.
 - `templates/claude-md/` — starter `CLAUDE.md` files for different project shapes.
-- `templates/project-starters/` — project scaffolding docs.
+- `templates/project-starters/` — project scaffolding docs (currently
+  empty — its one file was removed as off-topic third-party
+  self-promotion unrelated to this repo, see `NOTICE.md`; open to real
+  scaffolding-doc contributions per `CONTRIBUTING.md`).
 - `mcp-configs/` — 16 themed MCP server bundles (devops, security, finance, etc.) — fill in the placeholder credentials before use.
 - `contexts/` — 5 "mode" files (dev/review/research/debug/deploy).
 - `examples/` — worked walkthroughs, including a multi-agent pipeline example.

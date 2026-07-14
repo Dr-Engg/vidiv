@@ -1,11 +1,14 @@
 # Coding Style
 
 ## Naming Conventions
-- Variables and functions: camelCase (JS/TS), snake_case (Python/Rust/Go).
-- Classes and types: PascalCase in all languages.
-- Constants: UPPER_SNAKE_CASE for true constants, camelCase for derived values.
+- Variables and functions: camelCase (JS/TS, C# locals/parameters), snake_case (Python/Rust), camelCase unexported / PascalCase exported (Go).
+- Classes and types: PascalCase in all languages; Go exceptions follow the exported/unexported rule above, not a blanket PascalCase.
+- Public members and methods: PascalCase (C#), matching the exported convention above for Go.
+- Constants: UPPER_SNAKE_CASE for true constants, camelCase for derived values (PascalCase for C# constants, per .NET convention).
 - Booleans: prefix with `is`, `has`, `can`, `should` (e.g., `isActive`, `hasPermission`).
-- Files: kebab-case for most files, PascalCase for React components.
+- Files: kebab-case for most files, PascalCase for React components and C# source files (matching the primary type they contain).
+
+See `rules/naming.md` for the full per-language breakdown — this section is a quick summary, not the source of truth for edge cases.
 
 ## File Organization
 - One exported concept per file. If a file has multiple unrelated exports, split it.
@@ -30,7 +33,7 @@
 - Remove all dead code. Do not comment out code "for later."
 
 ## Formatting
-- Use the project's formatter (Prettier, Black, gofmt, rustfmt). Do not manually format.
-- Consistent indentation: 2 spaces (JS/TS), 4 spaces (Python), tabs (Go).
+- Use the project's formatter (Prettier, Black, gofmt, rustfmt, `dotnet format`/CSharpier). Do not manually format.
+- Consistent indentation: 2 spaces (JS/TS), 4 spaces (Python, Rust, C#), tabs (Go).
 - Trailing commas in multi-line structures (JS/TS).
 - No trailing whitespace. Files end with a single newline.

@@ -7,9 +7,9 @@
     },
     "figma": {
       "command": "npx",
-      "args": ["-y", "@anthropic/mcp-server-figma"],
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
       "env": {
-        "FIGMA_PERSONAL_ACCESS_TOKEN": "<your-figma-pat>"
+        "FIGMA_API_KEY": "<your-figma-api-key>"
       },
       "description": "Read Figma designs, inspect component properties, extract design tokens and spacing values."
     },

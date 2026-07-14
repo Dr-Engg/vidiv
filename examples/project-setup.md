@@ -52,11 +52,23 @@ and project paths. Never commit real credentials.
 
 ## 5. Set Up Hooks
 
-Copy the hooks configuration for automated quality checks:
+Hooks need more than a file copy — Claude Code reads hook definitions from
+the `hooks` key in `.claude/settings.json`, not from a standalone
+`hooks.json`. Copy the scripts, then run the installer script to merge the
+hook definitions into `settings.json`:
 
 ```bash
-cp -r ~/vidiv/hooks/ .claude/hooks/
+mkdir -p .claude/hooks/scripts
+cp -r ~/vidiv/hooks/scripts/. .claude/hooks/scripts/
+python3 ~/vidiv/scripts/install_hooks.py \
+  ~/vidiv/hooks/hooks.json \
+  "$(pwd)/.claude/hooks/scripts" \
+  .claude/settings.json
 ```
+
+(This is exactly what `install.sh`/`install.ps1` do under the hood when
+you answer "yes" to the hooks prompt — use the installer directly if
+you'd rather not run this by hand.)
 
 Key hooks to enable:
 - `session-start.js`: Loads context and checks for pending tasks on session start.
@@ -119,7 +131,8 @@ provide tool access, and the context shapes Claude's behavior for development wo
 my-saas-app/
   .claude/
     rules/          - Coding standards and conventions
-    hooks/          - Automated quality checks
+    hooks/scripts/  - Hook script files (the actual checks run)
+    settings.json   - Hook wiring (which script fires on which event) + other config
     contexts/       - Working mode definitions
     mcp.json        - MCP server configuration
   src/              - Application source code

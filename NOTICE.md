@@ -95,6 +95,37 @@ the merged content itself (not just the merge/dedup tooling):
   ships as a single file; the misleading framing was removed. The
   existing `Source` attribution to `ajhcs/healthcare-agents` (which does
   have that sub-agent structure) is accurate and was left as-is.
+- **`templates/project-starters/phoenix-prime-starter.md` removed.** A
+  follow-up content audit found this file was off-topic third-party
+  self-promotion, not project scaffolding: it linked to a paid upsell
+  (`phoenixprime.me/kit`) and closed with an unverifiable marketing claim
+  ("Built by Phoenix Prime, an AI CEO agent running in production on
+  Hetzner"). It didn't match `templates/project-starters/`'s documented
+  purpose and had no other file in the repo depending on it.
+- **`mcp-configs/` server package names corrected.** A follow-up audit
+  found several MCP server entries with fabricated or wrong
+  package/invocation names that would fail if actually run:
+  `@anthropic/mcp-figma` / `@anthropic/mcp-server-figma` (neither
+  exists — corrected to `figma-developer-mcp`), `@anthropic/mcp-ghidra`
+  (no such package exists at all — corrected to the real
+  LaurieWired/GhidraMCP bridge-script invocation), `snyk-mcp-server` (not
+  a real package — Snyk's MCP support ships as an experimental `snyk mcp`
+  CLI subcommand, corrected accordingly), `mcp-terraform` (not real —
+  corrected to HashiCorp's `terraform-mcp-server` binary), and a bare
+  `defi-mcp` (not published — corrected to the real `defi-trading-mcp`
+  package). Also de-hardcoded two stale numeric claims (a "1.5M+
+  products" figure in `ecommerce.json` and a "167 models from 23
+  providers" figure in `llm-cost.json`) that had already drifted from
+  their live upstream sources, following the same pattern as the earlier
+  `styleseed` fix above.
+- **`rules/` C#/.NET coverage gap fixed.** `naming.md`,
+  `coding-style.md`, and `dependency-management.md` covered every
+  in-scope language except C#/.NET despite it being one of the six kept
+  in the language-scope narrowing below; a missing section was added to
+  each. `coding-style.md` also incorrectly stated Go uses `snake_case`
+  for variables/functions (it doesn't — camelCase unexported /
+  PascalCase exported, matching `naming.md`'s own correct Go section,
+  which the two files had contradicted each other on).
 
 ## Language scope narrowed (2026-07)
 

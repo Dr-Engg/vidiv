@@ -23,9 +23,9 @@
       "description": "Manage repositories, Actions workflows, releases, and infrastructure-as-code PRs."
     },
     "terraform": {
-      "command": "npx",
-      "args": ["-y", "mcp-terraform"],
-      "description": "Plan, apply, and inspect Terraform state. Browse provider documentation and module registry."
+      "command": "terraform-mcp-server",
+      "args": ["-transport=stdio"],
+      "description": "Plan, apply, and inspect Terraform state. Browse provider documentation and module registry. Requires HashiCorp's terraform-mcp-server binary (or Docker image) — download from the hashicorp/terraform-mcp-server GitHub releases."
     },
     "kubectl": {
       "command": "uvx",

@@ -2,7 +2,10 @@
   "mcpServers": {
     "figma": {
       "command": "npx",
-      "args": ["-y", "@anthropic/mcp-figma"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "<your-figma-api-key>"
+      }
     },
     "blender": {
       "command": "npx",
