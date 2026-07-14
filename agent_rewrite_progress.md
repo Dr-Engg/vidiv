@@ -29,11 +29,11 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **84 / 110 done**. Categories `01-core-development` (11/11),
+Status: **94 / 110 done**. Categories `01-core-development` (11/11),
 `02-language-specialists` (13/13), `03-infrastructure` (13/13),
 `04-quality-security` (12/12), `05-data-ai` (13/13),
-`06-developer-experience` (12/12), and `07-specialized-domains` (9/9)
-are complete.
+`06-developer-experience` (12/12), `07-specialized-domains` (9/9), and
+`08-business-product` (10/10) are complete.
 
 ## Legend
 - `[ ]` pending
@@ -138,16 +138,16 @@ are complete.
 - [x] seo-specialist.md
 
 ## 08-business-product (10, after removing 1 out-of-scope-language agent)
-- [ ] business-analyst.md
-- [ ] content-marketer.md
-- [ ] legal-advisor.md
-- [ ] license-engineer.md
-- [ ] product-manager.md
-- [ ] project-manager.md
-- [ ] sales-engineer.md
-- [ ] scrum-master.md
-- [ ] technical-writer.md
-- [ ] ux-researcher.md
+- [x] business-analyst.md
+- [x] content-marketer.md
+- [x] legal-advisor.md
+- [x] license-engineer.md
+- [x] product-manager.md
+- [x] project-manager.md
+- [x] sales-engineer.md
+- [x] scrum-master.md
+- [x] technical-writer.md
+- [x] ux-researcher.md
 
 ## 09-meta-orchestration (9)
 - [ ] agent-installer.md
