@@ -29,9 +29,10 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **63 / 110 done**. Categories `01-core-development` (11/11),
+Status: **75 / 110 done**. Categories `01-core-development` (11/11),
 `02-language-specialists` (13/13), `03-infrastructure` (13/13),
-`04-quality-security` (12/12), and `05-data-ai` (13/13) are complete.
+`04-quality-security` (12/12), `05-data-ai` (13/13), and
+`06-developer-experience` (12/12) are complete.
 
 ## Legend
 - `[ ]` pending
@@ -111,18 +112,18 @@ Status: **63 / 110 done**. Categories `01-core-development` (11/11),
 - [x] reinforcement-learning-engineer.md
 
 ## 06-developer-experience (12)
-- [ ] build-engineer.md
-- [ ] cli-developer.md
-- [ ] dependency-manager.md
-- [ ] documentation-engineer.md
-- [ ] dx-optimizer.md
-- [ ] git-workflow-manager.md
-- [ ] legacy-modernizer.md
-- [ ] mcp-developer.md
-- [ ] readme-generator.md
-- [ ] refactoring-specialist.md
-- [ ] slack-expert.md
-- [ ] tooling-engineer.md
+- [x] build-engineer.md
+- [x] cli-developer.md
+- [x] dependency-manager.md
+- [x] documentation-engineer.md
+- [x] dx-optimizer.md
+- [x] git-workflow-manager.md
+- [x] legacy-modernizer.md
+- [x] mcp-developer.md
+- [x] readme-generator.md
+- [x] refactoring-specialist.md
+- [x] slack-expert.md
+- [x] tooling-engineer.md
 
 ## 07-specialized-domains (9, after removing 3 out-of-scope-language agents)
 - [ ] api-documenter.md
