@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 # vidiv installer (macOS/Linux)
+# Usage: ./install.sh              interactive
+#        ./install.sh --dry-run    list what would happen, no copying, no prompts
 set -euo pipefail
+
+DRY_RUN=false
+if [[ "${1:-}" == "--dry-run" ]]; then
+  DRY_RUN=true
+fi
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 prompt_yn() {
   local prompt="$1" default="${2:-n}" reply
+  if [[ "$DRY_RUN" == true ]]; then
+    return 0
+  fi
   if [[ "$default" == "y" ]]; then
     read -rp "$prompt [Y/n]: " reply; reply="${reply:-y}"
   else
@@ -19,21 +29,35 @@ echo "========================================"
 echo "  vidiv Installer"
 echo "========================================"
 echo ""
-echo "1) Global  (~/.claude)"
-echo "2) Project (./.claude)"
-read -rp "Install target [1/2]: " target_choice
-if [[ "$target_choice" == "2" ]]; then
-  CLAUDE_DIR="$(pwd)/.claude"
-else
+
+if [[ "$DRY_RUN" == true ]]; then
   CLAUDE_DIR="$HOME/.claude"
+  echo "[dry-run] target would default to: $CLAUDE_DIR"
+else
+  echo "1) Global  (~/.claude)"
+  echo "2) Project (./.claude)"
+  read -rp "Install target [1/2]: " target_choice
+  if [[ "$target_choice" == "2" ]]; then
+    CLAUDE_DIR="$(pwd)/.claude"
+  else
+    CLAUDE_DIR="$HOME/.claude"
+  fi
 fi
 echo "Target: $CLAUDE_DIR"
-mkdir -p "$CLAUDE_DIR"
+if [[ "$DRY_RUN" != true ]]; then
+  mkdir -p "$CLAUDE_DIR"
+fi
 echo ""
 
 copy_tree() {
   local src="$1" dest="$2" label="$3"
   if [[ ! -d "$src" ]]; then return; fi
+  if [[ "$DRY_RUN" == true ]]; then
+    local count
+    count=$(find "$src" -type f | wc -l | tr -d ' ')
+    echo "[dry-run] would install $label ($count files) -> $dest"
+    return
+  fi
   mkdir -p "$dest"
   cp -r "$src/." "$dest/"
   echo "Installed $label -> $dest"
@@ -72,19 +96,23 @@ fi
 
 if prompt_yn "Install hooks?" "y"; then
   if [[ -f "$REPO_DIR/hooks/hooks.json" ]]; then
-    mkdir -p "$CLAUDE_DIR/hooks/scripts"
-    cp -r "$REPO_DIR/hooks/scripts/." "$CLAUDE_DIR/hooks/scripts/"
-
-    # Claude Code doesn't read a standalone hooks.json for non-plugin
-    # installs -- hooks must live under the "hooks" key in settings.json.
-    # ${CLAUDE_PLUGIN_ROOT} (used in the source hooks.json) only resolves
-    # inside an installed plugin, so substitute the real scripts path here.
-    if [[ "$target_choice" == "2" ]]; then
-      scripts_dir_value='${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts'
+    if [[ "$DRY_RUN" == true ]]; then
+      echo "[dry-run] would install hooks -> $CLAUDE_DIR/hooks/scripts/ and merge into $CLAUDE_DIR/settings.json"
     else
-      scripts_dir_value="$CLAUDE_DIR/hooks/scripts"
+      mkdir -p "$CLAUDE_DIR/hooks/scripts"
+      cp -r "$REPO_DIR/hooks/scripts/." "$CLAUDE_DIR/hooks/scripts/"
+
+      # Claude Code doesn't read a standalone hooks.json for non-plugin
+      # installs -- hooks must live under the "hooks" key in settings.json.
+      # ${CLAUDE_PLUGIN_ROOT} (used in the source hooks.json) only resolves
+      # inside an installed plugin, so substitute the real scripts path here.
+      if [[ "$target_choice" == "2" ]]; then
+        scripts_dir_value='${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts'
+      else
+        scripts_dir_value="$CLAUDE_DIR/hooks/scripts"
+      fi
+      python3 "$REPO_DIR/scripts/install_hooks.py" "$REPO_DIR/hooks/hooks.json" "$scripts_dir_value" "$CLAUDE_DIR/settings.json"
     fi
-    python3 "$REPO_DIR/scripts/install_hooks.py" "$REPO_DIR/hooks/hooks.json" "$scripts_dir_value" "$CLAUDE_DIR/settings.json"
   fi
 fi
 
@@ -101,13 +129,21 @@ if prompt_yn "Install context/mode files?" "n"; then
 fi
 
 if prompt_yn "Copy MCP config reference (recommended.json)?" "n"; then
-  mkdir -p "$CLAUDE_DIR/mcp-configs"
-  cp "$REPO_DIR/mcp-configs/recommended.json" "$CLAUDE_DIR/mcp-configs/recommended.json"
-  echo "Copied recommended.json -> $CLAUDE_DIR/mcp-configs/"
-  echo "Fill in credentials and merge the servers you need into your .mcp.json."
+  if [[ "$DRY_RUN" == true ]]; then
+    echo "[dry-run] would copy recommended.json -> $CLAUDE_DIR/mcp-configs/"
+  else
+    mkdir -p "$CLAUDE_DIR/mcp-configs"
+    cp "$REPO_DIR/mcp-configs/recommended.json" "$CLAUDE_DIR/mcp-configs/recommended.json"
+    echo "Copied recommended.json -> $CLAUDE_DIR/mcp-configs/"
+    echo "Fill in credentials and merge the servers you need into your .mcp.json."
+  fi
 fi
 
 echo ""
 echo "========================================"
-echo "  Done. Installed to: $CLAUDE_DIR"
+if [[ "$DRY_RUN" == true ]]; then
+  echo "  Dry run complete. Nothing was copied."
+else
+  echo "  Done. Installed to: $CLAUDE_DIR"
+fi
 echo "========================================"
