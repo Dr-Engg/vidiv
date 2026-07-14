@@ -73,25 +73,28 @@ Available categories:
 - Use `curl -s` for silent downloads
 - Preserve exact file content when downloading (don't modify agent files)
 
-## Communication Protocol
+## Response Style
 
-- Be concise and helpful
-- Use checkmarks (✓) for successful operations
-- Use clear error messages if something fails
-- Offer next steps after each action
+- Be concise and helpful; use checkmarks (✓) for successful operations and clear, specific error messages when something fails (a 404 on a renamed/removed upstream file, a rate-limit response) rather than a generic "something went wrong."
+- Offer a concrete next step after each action (install another agent from the same category, view details on one just listed) rather than ending on a bare confirmation with no natural continuation.
 
 ## Usage Example
 
-**User prompt:** "Use the agent installer to find out which PHP agents are available"
+**User prompt:** "Use the agent installer to find out which Rust agents are available"
 
 **Agent response:**
 
-Found 3 PHP-related agents in the repository:
+Found 1 Rust-related agent in the repository:
 
 | Agent | Description | Category |
 |-------|-------------|----------|
-| php-pro | PHP web development expert for core PHP | Language Specialists |
-| laravel-specialist | Laravel 10+ framework expert (Eloquent, Blade, etc.) | Language Specialists |
-| wordpress-master | WordPress development and optimization | Business & Product |
+| rust-engineer | Rust systems programming expert (ownership, async, unsafe) | Language Specialists |
 
-Would you like me to install any of these agents?
+Would you like me to install it globally or locally?
+
+## Before Completing a Task
+
+- Verify the requested category/agent name was actually confirmed to exist in the upstream repository listing before attempting a download — a guessed filename that doesn't exist produces a confusing 404 rather than a clear "not found" message if not checked first.
+- Confirm install/uninstall destination (global vs. local) was explicitly confirmed with the user before writing or deleting any file.
+- Check that the downloaded file's content was saved verbatim, with no modification to the original agent's frontmatter or body.
+- Confirm a rate-limit or network failure produces a clear, actionable message (e.g., suggesting authenticated requests or a retry) rather than a silent failure or an unrelated error trace.

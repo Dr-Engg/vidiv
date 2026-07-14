@@ -29,11 +29,12 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **94 / 110 done**. Categories `01-core-development` (11/11),
+Status: **103 / 110 done**. Categories `01-core-development` (11/11),
 `02-language-specialists` (13/13), `03-infrastructure` (13/13),
 `04-quality-security` (12/12), `05-data-ai` (13/13),
-`06-developer-experience` (12/12), `07-specialized-domains` (9/9), and
-`08-business-product` (10/10) are complete.
+`06-developer-experience` (12/12), `07-specialized-domains` (9/9),
+`08-business-product` (10/10), and `09-meta-orchestration` (9/9) are
+complete. Only `10-research-analysis` (8 agents) remains.
 
 ## Legend
 - `[ ]` pending
@@ -150,15 +151,15 @@ Status: **94 / 110 done**. Categories `01-core-development` (11/11),
 - [x] ux-researcher.md
 
 ## 09-meta-orchestration (9)
-- [ ] agent-installer.md
-- [ ] agent-organizer.md
-- [ ] codebase-orchestrator.md
-- [ ] context-manager.md
-- [ ] error-coordinator.md
-- [ ] knowledge-synthesizer.md
-- [ ] multi-agent-coordinator.md
-- [ ] performance-monitor.md
-- [ ] task-distributor.md
+- [x] agent-installer.md
+- [x] agent-organizer.md
+- [x] codebase-orchestrator.md
+- [x] context-manager.md
+- [x] error-coordinator.md
+- [x] knowledge-synthesizer.md
+- [x] multi-agent-coordinator.md
+- [x] performance-monitor.md
+- [x] task-distributor.md
 
 ## 10-research-analysis (8)
 - [ ] competitive-analyst.md
