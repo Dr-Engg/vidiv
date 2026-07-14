@@ -66,13 +66,13 @@ Status: **25 / 110 done**. Categories `01-core-development` (11/11) and
 - [x] sql-pro.md
 
 ## 03-infrastructure (13)
-- [ ] cloud-architect.md
-- [ ] deployment-engineer.md
-- [ ] devops-engineer.md
-- [ ] devops-incident-responder.md
-- [ ] docker-expert.md
-- [ ] incident-responder.md
-- [ ] kubernetes-specialist.md
+- [x] cloud-architect.md
+- [x] deployment-engineer.md
+- [x] devops-engineer.md
+- [x] devops-incident-responder.md
+- [x] docker-expert.md
+- [x] incident-responder.md
+- [x] kubernetes-specialist.md
 - [ ] network-engineer.md
 - [ ] platform-engineer.md
 - [ ] security-engineer.md
