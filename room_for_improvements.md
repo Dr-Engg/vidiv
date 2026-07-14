@@ -1,6 +1,6 @@
 # Room for Improvement — Path to 10/10
 
-Current rating: **9/10**. This document records exactly what's left, with
+Current rating: **9.5/10**. This document records exactly what's left, with
 verified counts and file lists rather than estimates, so the next pass
 (by a contributor or a future Claude Code session) can pick up without
 re-deriving any of this.
@@ -13,9 +13,7 @@ native mobile Swift/Kotlin/Flutter, game dev) were removed, plus
 `skills/springboot-patterns`; `embedded-systems` was kept and refocused
 on embedded Rust; `skills/mobile-development` and
 `templates/claude-md/enterprise.md` were trimmed/rewritten to fit. Full
-details in `NOTICE.md`. The agent count and generic-style counts below
-reflect this reduced set — see `agent_rewrite_progress.md` for the
-active, file-by-file rewrite tracker (19/110 done as of this update).
+details in `NOTICE.md`. The agent count below reflects this reduced set.
 
 ## What's already solid (not repeated in detail here)
 
@@ -32,116 +30,76 @@ active, file-by-file rewrite tracker (19/110 done as of this update).
   claims remain — these were audited and fixed directly, not just
   flagged.
 
-## 1. Generic-style agent content (the big one)
+## 1. Generic-style agent content — RESOLVED (2026-07)
 
-**91 of the current 176 agents** still match the low-depth VoltAgent
-template signature (verified via `grep -rl "^## Communication Protocol$"
-agents/*/*.md`), versus the concrete, code-backed style of the best
-agents in this repo (e.g. `vue-specialist`, `golang-developer`,
-`python-engineer`, `database-admin`, `customer-success`). This is a live
-count — 19 agents have already been rewritten in-place (tracked in
-`agent_rewrite_progress.md`), so this number will keep dropping as that
-work continues; rerun the grep for the current figure rather than
-trusting this snapshot.
+All **110 of the 176 agents** that matched the low-depth VoltAgent
+template signature have been rewritten in-place into concrete,
+code-backed personas. Verified with a fresh sweep:
 
-### How to tell the difference
+```bash
+grep -rl "^## Communication Protocol$" agents/*/*.md   # 0 results
+```
 
-**Generic template shape** (what to fix):
-- Opens with one paragraph of role description, then a bullet-list
-  "checklist" full of buzzwords with no concrete mechanism behind them
-  (e.g. "Performance optimized successfully", "Tests comprehensive").
-- Has a `## Communication Protocol` section with a fake JSON
-  "context query" block and a `## Development Workflow` section
-  structured as "Architecture Analysis → Implementation Phase → Quality
-  Assurance", each just more bullet lists.
-- Ends with an "Integration with other agents" list of 6-8 generic
-  collaboration bullets.
-- Contains no actual code, no concrete command invocations, no specific
-  tradeoffs or decision rules — just topic-area vocabulary.
+Every category is now fully rewritten — see `agent_rewrite_progress.md`
+for the complete file-by-file record of what changed and why. The
+target shape achieved in each file: a 1-2 sentence role framing, then
+named sections with real, opinionated guidance (actual code, actual CLI
+commands, specific numeric thresholds with stated reasoning), ending in
+a "Before Completing a Task" checklist of concrete verification steps —
+replacing the old buzzword checklists, fake JSON "context query" blocks,
+and generic "Integration with other agents" bullet lists.
 
-**Concrete/good shape** (the target to rewrite toward):
-- Opens with 1-2 sentences of role description, then goes straight into
-  named sections with real, opinionated guidance: actual code blocks,
-  actual CLI commands (`go test ./...`, `EXPLAIN ANALYZE`, `mypy
-  --strict`), specific numeric thresholds with reasoning, and an
-  explicit "Before Completing a Task" checklist of real verification
-  commands.
-- Every bullet is a decision rule a reader could actually apply, not a
-  vague quality aspiration.
+Where two agents covered overlapping ground (e.g. `project-manager` vs.
+`scrum-master`, `technical-writer` vs. `api-documenter`/
+`readme-generator`, `documentation-engineer` vs. both), the rewrite made
+the scope boundary explicit via a cross-reference in the opening
+paragraph rather than leaving the overlap implicit.
 
-### Per-category breakdown (generic remaining / total)
-
-| Category | Generic-style remaining | Total |
-|---|---|---|
-| 01-core-development | 0 | 17 |
-| 02-language-specialists | 6 | 19 |
-| 03-infrastructure | 13 | 16 |
-| 04-quality-security | 12 | 19 |
-| 05-data-ai | 13 | 20 |
-| 06-developer-experience | 12 | 20 |
-| 07-specialized-domains | 8 | 19 |
-| 08-business-product | 10 | 18 |
-| 09-meta-orchestration | 9 | 12 |
-| 10-research-analysis | 8 | 16 |
-| **Total** | **91** | **176** |
-
-01-core-development is fully rewritten (0 remaining). Work is actively
-in progress on 02-language-specialists.
-
-### Recommended approach
-
-This is a large authoring project, not a bug-fix pass — treat it as a
-separate initiative. Use `agent_rewrite_progress.md` as the live tracker
-(check a box, update the running total) rather than this snapshot:
-
-1. Regenerate the list at any time with:
-   ```bash
-   grep -rl "^## Communication Protocol$" agents/*/*.md
-   ```
-2. Continue category order as already established in
-   `agent_rewrite_progress.md` (finish 02-language-specialists next,
-   then 03-infrastructure onward) so progress stays trackable in one
-   place instead of split across two documents.
-3. Rewrite each in the concrete style (see the 19 agents already
-   rewritten, plus the agents kept over their deleted duplicates in the
-   2026-07 cleanup — listed in `NOTICE.md` — as reference examples of
-   the target shape per language/domain).
-4. Don't just delete the fabricated-metrics-style filler and stop there
-   (that was already done in bulk this session) — the remaining issue is
-   *depth*, which requires actually knowing the domain, not a mechanical
-   edit.
+This item is closed. Any *new* agent added to the repo going forward
+should be authored directly in the concrete style (see `CONTRIBUTING.md`
+and any rewritten agent as a reference example) rather than reintroducing
+the generic template pattern.
 
 ## 2. Dangling cross-references to deleted agents (cosmetic, low priority)
 
-**37 files** (deduplicated across both cleanup rounds) still mention an
-agent that no longer exists, in their "Integration with other agents"
-bullet lists (e.g. "Guide golang-pro with type mappings"). These are
-prose mentions, not clickable links or functional dependencies, so
-nothing is broken — but they're stale. Two rounds contributed to this:
+**Mostly resolved as a side effect of the 110-agent rewrite** — rewriting
+every generic-style agent's body replaced the old "Integration with
+other agents" bullet lists (the main place dangling references lived)
+with either a removal or an explicit cross-reference to a real,
+still-existing agent. Down from 37 files to **8 genuine remaining
+cases**, all outside the rewritten set — verified with:
 
-- The 2026-07 duplicate cleanup removed `vue-expert`, `typescript-pro`,
-  `golang-pro`, `php-pro`, `swift-expert`, `python-pro`,
-  `database-administrator`, `accessibility-tester`,
-  `workflow-orchestrator`, `customer-success-manager` (kept counterparts:
-  `vue-specialist`, `typescript-specialist`, `golang-developer`,
-  `php-developer`, `swift-developer`, `python-engineer`,
-  `database-admin`, `accessibility-specialist`, `workflow-director`,
-  `customer-success`).
-- The 2026-07 language-scope narrowing removed 24 more (see `NOTICE.md`
-  for the full list) — these have no direct kept counterpart, since
-  they were removed for being out of scope rather than duplicated, so a
-  dangling reference to one of these should just be deleted from the
-  bullet list, not replaced.
-
-Find them with:
 ```bash
 grep -rl "vue-expert\|typescript-pro\|golang-pro\|php-pro\|swift-expert\|python-pro\|database-administrator\|accessibility-tester\|workflow-orchestrator\|customer-success-manager\|clojure-developer\|cpp-pro\|elixir-expert\|flutter-expert\|haskell-developer\|java-architect\|kotlin-specialist\|laravel-specialist\|lua-developer\|nim-developer\|ocaml-developer\|php-developer\|powershell-5.1-expert\|powershell-7-expert\|rails-expert\|scala-developer\|spring-boot-engineer\|swift-developer\|symfony-specialist\|zig-developer\|blockchain-developer\|wordpress-master\|mobile-app-developer\|game-developer" agents --include=*.md | grep -v README.md
 ```
 
-Fix: for the duplicate-cleanup names, replace with the kept counterpart
-listed above. For the language-scope-narrowing names (everything else
-in the grep), there is no counterpart — just delete that bullet from the
-"Integration with other agents" list.
+This returns 9 files; 1 is a false positive (`agent-installer.md`
+mentions `python-pro` as an example of installing an agent from the
+*external* VoltAgent catalog it browses, not a reference to a deleted
+agent in this repo — that mention is accurate and should stay). The 8
+real remaining cases are all Windows/IT-ops domain agents (not part of
+the generic-style rewrite, since they already had concrete, real-world
+content) that reference the now-removed `powershell-5.1-expert` /
+`powershell-7-expert` as collaborators, since PowerShell scripting is
+the natural automation layer for their domain even though PowerShell
+itself fell out of the narrowed language scope:
+
+- `agents/03-infrastructure/azure-infra-engineer.md` (line 50)
+- `agents/03-infrastructure/windows-infra-admin.md` (line 49)
+- `agents/04-quality-security/ad-security-reviewer.md` (line 55)
+- `agents/04-quality-security/powershell-security-hardening.md` (line 53)
+- `agents/06-developer-experience/powershell-module-architect.md` (line 55)
+- `agents/06-developer-experience/powershell-ui-architect.md` (lines 131-132)
+- `agents/07-specialized-domains/m365-admin.md` (line 46)
+- `agents/09-meta-orchestration/it-ops-orchestrator.md` (lines 42, 48, 52, 55)
+
+Fix: delete the `powershell-5.1-expert`/`powershell-7-expert` bullets
+from each file's collaborator list (no in-scope replacement exists,
+since PowerShell was removed from scope, not merged into another
+agent) — or, if these Windows/IT-ops agents are judged valuable enough
+to keep needing an in-scope PowerShell collaborator, that's a separate
+scope decision (re-adding a PowerShell agent) rather than a mechanical
+cross-reference fix.
 
 ## 3. Content-quality audit coverage gaps
 
@@ -214,6 +172,6 @@ this file is a complete picture of what's between the repo and a
   or upgrading the plan — a product/billing decision, not a code change.
 - Branch protection on `master` isn't enabled, for the same plan reason.
 
-These aren't included in the 9/10 vs 10/10 gap assessment above since
+These aren't included in the 9.5/10 vs 10/10 gap assessment above since
 they're outside what a content/code change can address, but a fully
 "perfect" repo posture would need them resolved too.
