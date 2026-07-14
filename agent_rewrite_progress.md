@@ -29,8 +29,9 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **25 / 110 done**. Categories `01-core-development` (11/11) and
-`02-language-specialists` (13/13) are complete.
+Status: **38 / 110 done**. Categories `01-core-development` (11/11),
+`02-language-specialists` (13/13), and `03-infrastructure` (13/13) are
+complete.
 
 ## Legend
 - `[ ]` pending
@@ -73,12 +74,12 @@ Status: **25 / 110 done**. Categories `01-core-development` (11/11) and
 - [x] docker-expert.md
 - [x] incident-responder.md
 - [x] kubernetes-specialist.md
-- [ ] network-engineer.md
-- [ ] platform-engineer.md
-- [ ] security-engineer.md
-- [ ] sre-engineer.md
-- [ ] terraform-engineer.md
-- [ ] terragrunt-expert.md
+- [x] network-engineer.md
+- [x] platform-engineer.md
+- [x] security-engineer.md
+- [x] sre-engineer.md
+- [x] terraform-engineer.md
+- [x] terragrunt-expert.md
 
 ## 04-quality-security (12)
 - [ ] architect-reviewer.md
