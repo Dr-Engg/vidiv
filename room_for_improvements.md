@@ -201,27 +201,43 @@ This closes the full coverage gap — every file in `agents/`, `rules/`,
 `commands/` has now been read in full at least once, with every real
 defect found fixed rather than just flagged.
 
-## 4. No automated end-to-end smoke test
+## 4. No automated end-to-end smoke test — PARTIALLY RESOLVED (2026-07)
 
 `hooks/README.md` states the hooks schema and installer merge were
-"verified against a real session" — but this was a one-time manual
-verification (a human/agent ran `claude --debug hooks` once), not
-something CI re-checks on every change. If a future edit to
-`hooks/hooks.json` or `scripts/install_hooks.py` reintroduces a schema
-bug, nothing will catch it automatically.
+"verified against a real session" — that was (and still is) a one-time
+manual verification (a human/agent ran `claude --debug hooks` once), not
+something CI re-checks on every change. Actually re-running that check
+in CI would require an authenticated `claude` CLI in GitHub Actions
+(API key secret, headless invocation, session flakiness) — scoped and
+rejected as disproportionate to what it buys.
 
-A real fix would add a CI job that:
-1. Installs into a scratch directory via `install.sh` (non-interactively
-   — the script would need a flag for this, similar to `-DryRun` but
-   actually copying files).
-2. Runs `claude --debug hooks` (or equivalent headless invocation) against
-   a trivial prompt.
-3. Greps the debug output for confirmation that each hook event fired.
+What *is* automatable without the live CLI is the regression class this
+item actually worried about: a future edit to `hooks/hooks.json` or
+`scripts/install_hooks.py` silently breaking the schema or the merge.
+`scripts/validate_hooks.py` (wired into `ci.yml`) now checks, on every
+push/PR:
 
-This is a bigger lift than the other items here since it requires
-Claude Code itself to be available in CI, which may not be feasible
-depending on how CI runners authenticate — worth scoping before
-committing to it.
+- every event name in `hooks.json` is one Claude Code actually
+  recognizes (catches typos like a stray `NotAnEvent`)
+- every hook entry is `{"type": "command", ...}` referencing a
+  `hooks/scripts/*` file that actually exists
+- running `install_hooks.py` against a scratch `settings.json` correctly
+  substitutes `${CLAUDE_PLUGIN_ROOT}/scripts` and leaves no unsubstituted
+  placeholders
+- unrelated existing `settings.json` keys and pre-existing hook entries
+  survive the merge untouched
+- re-running `install_hooks.py` against its own output is idempotent
+  (no duplicate matcher groups), matching the documented merge behavior
+
+Verified to actually catch regressions, not just pass trivially: renaming
+an event to `NotAnEvent` in a scratch copy of `hooks.json` makes the
+script exit 1 with that exact diagnostic.
+
+What remains open: nothing in CI proves hooks *fire* inside a real
+Claude Code session — that still rests on the one-time manual check
+`hooks/README.md` documents. Closing that gap fully would need Claude
+Code available and authenticated in CI, which is a plan/infra decision
+rather than a code change (same category as item 6 below).
 
 ## 5. `mcp-configs/` credential placeholders — RESOLVED (2026-07)
 

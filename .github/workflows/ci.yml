@@ -45,3 +45,6 @@ jobs:
 
       - name: hooks.json is valid JSON
         run: python -c "import json; json.load(open('hooks/hooks.json'))"
+
+      - name: hooks.json schema and install_hooks.py merge are correct
+        run: python scripts/validate_hooks.py
