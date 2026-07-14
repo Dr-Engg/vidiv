@@ -30,3 +30,13 @@ verified by actually installing into a scratch project and running a
 real `claude` session with `--debug hooks`, confirming SessionStart,
 UserPromptSubmit, PreToolUse, Stop, and SessionEnd hooks all fire
 correctly end-to-end — not just checked for syntax validity.
+
+That live-session run was a one-time manual check, not something CI
+repeats on every change (doing so would need an authenticated `claude`
+CLI in CI). What CI *does* re-check on every push/PR, via
+`scripts/validate_hooks.py`, is the regression class most likely to
+actually recur: every event name in `hooks.json` is one Claude Code
+recognizes, every `command` references a script that exists in
+`hooks/scripts/`, and `install_hooks.py`'s merge into `settings.json` —
+substitution, idempotency, and preservation of unrelated existing
+settings — behaves as documented above.

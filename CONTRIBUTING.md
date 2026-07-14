@@ -51,7 +51,10 @@ description: What this skill does and when to use it.
 ## Adding a hook
 
 Add the script to `hooks/scripts/`, then add an entry to `hooks/hooks.json`
-(`type`, `matcher`, `description`, `command`).
+(`type`, `matcher`, `description`, `command`). Run
+`python scripts/validate_hooks.py` before committing — it's what CI runs,
+and it catches a mistyped event name or a `command` pointing at a script
+that doesn't exist in `hooks/scripts/`.
 
 ## Adding a rule, template, or MCP config
 
