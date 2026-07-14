@@ -96,8 +96,8 @@ Status: **50 / 110 done**. Categories `01-core-development` (11/11),
 - [x] ui-ux-tester.md
 
 ## 05-data-ai (13)
-- [ ] ai-engineer.md
-- [ ] data-analyst.md
+- [x] ai-engineer.md
+- [x] data-analyst.md
 - [ ] data-engineer.md
 - [ ] data-scientist.md
 - [ ] database-optimizer.md
