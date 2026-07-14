@@ -38,7 +38,7 @@ python scripts/generate_readme.py
 
 ## Agents
 
-210 subagent definitions (`.claude/agents/`-droppable), organized into 10
+176 subagent definitions (`.claude/agents/`-droppable), organized into 10
 categories. Each category folder has its own README with a fuller
 "when to use" guide.
 
