@@ -29,7 +29,8 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **19 / 110 done**. Category `01-core-development` is complete (11/11).
+Status: **25 / 110 done**. Categories `01-core-development` (11/11) and
+`02-language-specialists` (13/13) are complete.
 
 ## Legend
 - `[ ]` pending
@@ -57,12 +58,12 @@ Status: **19 / 110 done**. Category `01-core-development` is complete (11/11).
 - [x] dotnet-framework-4.8-expert.md
 - [x] expo-react-native-expert.md
 - [x] fastapi-developer.md
-- [ ] javascript-pro.md
-- [ ] nextjs-developer.md
-- [ ] node-specialist.md
-- [ ] react-specialist.md
-- [ ] rust-engineer.md
-- [ ] sql-pro.md
+- [x] javascript-pro.md
+- [x] nextjs-developer.md
+- [x] node-specialist.md
+- [x] react-specialist.md
+- [x] rust-engineer.md
+- [x] sql-pro.md
 
 ## 03-infrastructure (13)
 - [ ] cloud-architect.md
