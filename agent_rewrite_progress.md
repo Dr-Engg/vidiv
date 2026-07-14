@@ -102,8 +102,8 @@ Status: **50 / 110 done**. Categories `01-core-development` (11/11),
 - [x] data-scientist.md
 - [x] database-optimizer.md
 - [x] llm-architect.md
-- [ ] machine-learning-engineer.md
-- [ ] ml-engineer.md
+- [x] machine-learning-engineer.md
+- [x] ml-engineer.md
 - [ ] mlops-engineer.md
 - [ ] nlp-engineer.md
 - [ ] postgres-pro.md
