@@ -1,9 +1,9 @@
 ---
 name: mobile-development
-description: Mobile development patterns for React Native and Flutter including navigation, state management, and responsive design
+description: React Native mobile development patterns including list virtualization, navigation, responsive design, and platform-specific code
 ---
 
-# Mobile Development
+# Mobile Development (React Native)
 
 ## React Native Lists: Why `FlatList`, Not `ScrollView` + `.map()`
 
@@ -85,60 +85,6 @@ function App() {
 ```
 
 `createNativeStackNavigator<RootStackParams>()` types every screen's route params at the generic level, so `navigation.navigate('ProductDetail', { productId })` is checked against `RootStackParams['ProductDetail']` at compile time — a typo'd param name or a missing required param is a build error, not a runtime `undefined`. Nesting a tab navigator inside a stack screen (`headerShown: false` on both layers) is the standard way to combine bottom tabs with pushable detail screens without a doubled header bar.
-
-## Flutter Widget Composition
-
-```dart
-class ProductCard extends StatelessWidget {
-  final Product product;
-  final VoidCallback onTap;
-
-  const ProductCard({
-    super.key,
-    required this.product,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Card(
-        elevation: 2,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
-              child: Image.network(
-                product.imageUrl,
-                height: 200,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Icon(Icons.broken_image, size: 64),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(product.name, style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  Text("\$${product.price.toStringAsFixed(2)}",
-                      style: Theme.of(context).textTheme.bodyLarge),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-```
-
-`StatelessWidget` is the right base class here — `ProductCard` derives everything it renders from its constructor arguments and holds no internal state, so there is nothing for a `State` object's lifecycle to manage. `errorBuilder` on `Image.network` matters in production: without it, a failed image request (bad URL, offline, 404) leaves a red error box on screen; the fallback icon degrades gracefully instead.
 
 ## Responsive Layout
 

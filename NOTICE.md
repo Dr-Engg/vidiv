@@ -96,6 +96,41 @@ the merged content itself (not just the merge/dedup tooling):
   existing `Source` attribution to `ajhcs/healthcare-agents` (which does
   have that sub-agent structure) is accurate and was left as-is.
 
+## Language scope narrowed (2026-07)
+
+The project's supported-language scope was narrowed to Python,
+JavaScript/TypeScript (including React, Vue, Angular, Svelte, Next.js,
+Node, and Expo/React Native), Go, Rust, C#/.NET, and SQL. Agents for
+other languages, and domain agents fundamentally locked to an
+out-of-scope language, were removed:
+
+- **Language agents removed** (`agents/02-language-specialists/`):
+  `clojure-developer`, `cpp-pro`, `elixir-expert`, `flutter-expert`,
+  `haskell-developer`, `java-architect`, `kotlin-specialist`,
+  `laravel-specialist`, `lua-developer`, `nim-developer`,
+  `ocaml-developer`, `php-developer`, `powershell-5.1-expert`,
+  `powershell-7-expert`, `rails-expert`, `scala-developer`,
+  `spring-boot-engineer`, `swift-developer`, `symfony-specialist`,
+  `zig-developer`.
+- **Domain agents removed** for being fundamentally built on an
+  out-of-scope language: `blockchain-developer` (Solidity),
+  `wordpress-master` (PHP), `mobile-app-developer` (native
+  Swift/Kotlin/Flutter — redundant with `mobile-developer` and
+  `expo-react-native-expert` once native-only content is out of scope),
+  `game-developer` (Unity C#/Unreal C++/Godot GDScript — only partial
+  overlap with kept languages).
+- **`embedded-systems` kept, refocused**: rewritten around embedded Rust
+  (`no_std`, `embedded-hal`, Embassy/RTIC) instead of its prior
+  implicit-C content, since embedded Rust is a legitimate, growing
+  choice within the kept language list.
+- **`skills/springboot-patterns` removed** (Java/Spring Boot-specific).
+- **`skills/mobile-development` trimmed**: kept its React Native
+  content, removed a Flutter-specific section.
+- **`templates/claude-md/enterprise.md` rewritten**: was a Java/Spring
+  Boot stack example; rewritten around C#/.NET (ASP.NET Core, EF Core)
+  to match the kept language list while preserving the same
+  enterprise-portal scenario and level of detail.
+
 ## Questions / removal requests
 
 If you're a contributor to any of the above projects and have concerns

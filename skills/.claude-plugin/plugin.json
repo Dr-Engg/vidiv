@@ -1,7 +1,7 @@
 {
   "name": "vidiv-skills",
   "version": "1.0.0",
-  "description": "All skills (39 total)",
+  "description": "All skills (38 total)",
   "author": {
     "name": "vidiv contributors",
     "url": "https://github.com/Dr-Engg/vidiv"
@@ -42,7 +42,6 @@
     "redis-patterns",
     "rust-systems",
     "security-hardening",
-    "springboot-patterns",
     "styleseed",
     "tdd-mastery",
     "testing-strategies",

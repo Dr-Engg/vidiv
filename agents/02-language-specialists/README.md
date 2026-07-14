@@ -19,12 +19,6 @@ Use these subagents when you need to:
 ### [**angular-architect**](angular-architect.md)
 Use when architecting enterprise Angular 15+ applications with complex state management, optimizing RxJS patterns, designing micro-frontend systems, or solving performance and scalability challenges in large codebases.
 
-### [**clojure-developer**](clojure-developer.md)
-REPL-driven development, persistent data structures, Ring/Compojure, and ClojureScript
-
-### [**cpp-pro**](cpp-pro.md)
-Use this agent when building high-performance C++ systems requiring modern C++20/23 features, template metaprogramming, or zero-overhead abstractions for systems programming, embedded systems, or performance-critical applications.
-
 ### [**csharp-developer**](csharp-developer.md)
 Use this agent when building ASP.NET Core web APIs, cloud-native .NET solutions, or modern C# applications requiring async patterns, dependency injection, Entity Framework optimization, and clean architecture.
 
@@ -37,65 +31,26 @@ Use when building .NET Core applications requiring cloud-native architecture, hi
 ### [**dotnet-framework-4.8-expert**](dotnet-framework-4.8-expert.md)
 Use this agent when working on legacy .NET Framework 4.8 enterprise applications that require maintenance, modernization, or integration with Windows-based infrastructure.
 
-### [**elixir-expert**](elixir-expert.md)
-Use this agent when you need to build fault-tolerant, concurrent systems leveraging OTP patterns, GenServer architectures, and Phoenix framework for real-time applications.
-
 ### [**expo-react-native-expert**](expo-react-native-expert.md)
 Use when building mobile applications with Expo and React Native that require native module integration, navigation setup, performant animations, push notifications, OTA updates, or App Store/Play Store deployment.
 
 ### [**fastapi-developer**](fastapi-developer.md)
 Use when building modern async Python APIs with FastAPI, implementing Pydantic v2 validation, dependency injection patterns, or deploying high-performance ASGI applications.
 
-### [**flutter-expert**](flutter-expert.md)
-Use when building cross-platform mobile applications with Flutter 3+ that require custom UI implementation, complex state management, native platform integrations, or performance optimization across iOS/Android/Web.
-
 ### [**golang-developer**](golang-developer.md)
 Go concurrency patterns, interfaces, error handling, testing, and module management
-
-### [**haskell-developer**](haskell-developer.md)
-Pure functional programming, monads, type classes, GHC extensions, and Haskell ecosystem
-
-### [**java-architect**](java-architect.md)
-Use this agent when designing enterprise Java architectures, migrating Spring Boot applications, or establishing microservices patterns for scalable cloud-native systems.
 
 ### [**javascript-pro**](javascript-pro.md)
 Use this agent when you need to build, optimize, or refactor modern JavaScript code for browser, Node.js, or full-stack applications requiring ES2023+ features, async patterns, or performance-critical implementations.
 
-### [**kotlin-specialist**](kotlin-specialist.md)
-Use when building Kotlin applications requiring advanced coroutine patterns, multiplatform code sharing, or Android/server-side development with functional programming principles.
-
-### [**laravel-specialist**](laravel-specialist.md)
-Use when building Laravel 10+ applications, architecting Eloquent models with complex relationships, implementing queue systems for async processing, or optimizing API performance.
-
-### [**lua-developer**](lua-developer.md)
-Game scripting with Lua, Neovim plugin development, embedded Lua integration, and LuaJIT
-
 ### [**nextjs-developer**](nextjs-developer.md)
 Use this agent when building production Next.js 14+ applications that require full-stack development with App Router, server components, and advanced performance optimization. Invoke when you need to architect or implement complete Next.js applications, optimize Core Web Vitals, implement server actions and mutations, or deploy SEO-optimized applications.
-
-### [**nim-developer**](nim-developer.md)
-Nim metaprogramming, GC strategies, C/C++ interop, and cross-compilation
 
 ### [**node-specialist**](node-specialist.md)
 Use this agent when you need to build, optimize, or debug Node.js backend applications, APIs, CLIs, or microservices requiring deep ecosystem knowledge and server-side JavaScript expertise.
 
-### [**ocaml-developer**](ocaml-developer.md)
-OCaml type inference, pattern matching, Dream web framework, and opam ecosystem
-
-### [**php-developer**](php-developer.md)
-PHP 8.3+ and Laravel 11 development with Eloquent, queues, middleware, and Composer package management
-
-### [**powershell-5.1-expert**](powershell-5.1-expert.md)
-Use when automating Windows infrastructure tasks requiring PowerShell 5.1 scripts with RSAT modules for Active Directory, DNS, DHCP, GPO management, or when building safe, enterprise-grade automation workflows in legacy .NET Framework environments.
-
-### [**powershell-7-expert**](powershell-7-expert.md)
-Use when building cross-platform cloud automation scripts, Azure infrastructure orchestration, or CI/CD pipelines requiring PowerShell 7+ with modern .NET interop, idempotent operations, and enterprise-grade error handling.
-
 ### [**python-engineer**](python-engineer.md)
 Python 3.12+ with typing, async/await, dataclasses, pydantic, and packaging
-
-### [**rails-expert**](rails-expert.md)
-Use when building or modernizing Rails applications requiring API development, Hotwire reactivity, real-time features, background job processing, deployment automation, or Rails-idiomatic patterns for maximum productivity. Version-aware: adapts to Rails 7.x and 8.x projects.
 
 ### [**react-specialist**](react-specialist.md)
 Use when optimizing existing React applications for performance, implementing advanced React 18+ features, or solving complex state management and architectural challenges within React codebases.
@@ -106,32 +61,17 @@ Use when building Rust systems where memory safety, ownership patterns, zero-cos
 ### [**rust-systems**](rust-systems.md)
 Rust ownership, lifetimes, async runtime, FFI, unsafe patterns, and performance tuning
 
-### [**scala-developer**](scala-developer.md)
-Functional programming in Scala, Akka actors, Play Framework, and Cats Effect
-
-### [**spring-boot-engineer**](spring-boot-engineer.md)
-Use this agent when building enterprise Spring Boot 3+ applications requiring microservices architecture, cloud-native deployment, or reactive programming patterns.
-
 ### [**sql-pro**](sql-pro.md)
 Use this agent when you need to optimize complex SQL queries, design efficient database schemas, or solve performance issues across PostgreSQL, MySQL, SQL Server, and Oracle requiring advanced query optimization, index strategies, or data warehouse patterns.
 
 ### [**svelte-developer**](svelte-developer.md)
 SvelteKit development with runes, server-side rendering, form actions, and fine-grained reactivity
 
-### [**swift-developer**](swift-developer.md)
-SwiftUI, iOS 17+, Combine, structured concurrency, and Apple platform development
-
-### [**symfony-specialist**](symfony-specialist.md)
-Use when building Symfony 6+/7+/8+ applications, architecting Doctrine ORM entities with complex relationships, implementing Messenger component for async processing, or optimizing API Platform performance.
-
 ### [**typescript-specialist**](typescript-specialist.md)
 Advanced TypeScript patterns including generics, conditional types, and module augmentation
 
 ### [**vue-specialist**](vue-specialist.md)
 Vue 3 development with Composition API, Pinia state management, Nuxt 3, and VueUse composables
-
-### [**zig-developer**](zig-developer.md)
-Zig systems programming, comptime metaprogramming, allocator strategies, and C interop
 
 
 <!-- END:AGENT_LIST -->

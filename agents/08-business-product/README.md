@@ -72,9 +72,6 @@ Use this agent when you need to create, improve, or maintain technical documenta
 ### [**ux-researcher**](ux-researcher.md)
 Use this agent when you need to conduct user research, analyze user behavior, or generate actionable insights to validate design decisions and uncover user needs. Invoke when you need usability testing, user interviews, survey design, analytics interpretation, persona development, or competitive research to inform product strategy.
 
-### [**wordpress-master**](wordpress-master.md)
-Use this agent when you need to architect, optimize, or troubleshoot WordPress implementations ranging from custom theme/plugin development to enterprise-scale multisite platforms. Invoke this agent for performance optimization, security hardening, headless WordPress APIs, WooCommerce solutions, and scaling WordPress to handle millions of visitors.
-
 
 <!-- END:AGENT_LIST -->
 

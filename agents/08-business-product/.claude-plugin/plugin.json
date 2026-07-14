@@ -1,7 +1,7 @@
 {
   "name": "vidiv-biz",
   "version": "1.0.0",
-  "description": "Business & Product agents (19 total) from vidiv",
+  "description": "Business & Product agents (18 total) from vidiv",
   "author": {
     "name": "vidiv contributors",
     "url": "https://github.com/Dr-Engg/vidiv"
@@ -26,7 +26,6 @@
     "./sales-engineer.md",
     "./scrum-master.md",
     "./technical-writer.md",
-    "./ux-researcher.md",
-    "./wordpress-master.md"
+    "./ux-researcher.md"
   ]
 }

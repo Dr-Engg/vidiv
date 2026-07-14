@@ -14,9 +14,9 @@ This repo is content, not a product: drop what you need into `.claude/`
 ## What's inside
 
 <!-- BEGIN:STATS -->
-- **200** agents across **10** categories
+- **176** agents across **10** categories
 - **42** commands across **8** categories
-- **39** skills
+- **38** skills
 - **20** hook scripts
 - **15** rules
 - **16** MCP config bundles
@@ -46,13 +46,13 @@ categories. Each category folder has its own README with a fuller
 | Category | Agents | Link |
 |---|---|---|
 | Core Development | 17 | [01-core-development](agents/01-core-development/README.md) |
-| Language Specialists | 39 | [02-language-specialists](agents/02-language-specialists/README.md) |
+| Language Specialists | 19 | [02-language-specialists](agents/02-language-specialists/README.md) |
 | Infrastructure | 16 | [03-infrastructure](agents/03-infrastructure/README.md) |
 | Quality & Security | 19 | [04-quality-security](agents/04-quality-security/README.md) |
 | Data & AI | 20 | [05-data-ai](agents/05-data-ai/README.md) |
 | Developer Experience | 20 | [06-developer-experience](agents/06-developer-experience/README.md) |
-| Specialized Domains | 22 | [07-specialized-domains](agents/07-specialized-domains/README.md) |
-| Business & Product | 19 | [08-business-product](agents/08-business-product/README.md) |
+| Specialized Domains | 19 | [07-specialized-domains](agents/07-specialized-domains/README.md) |
+| Business & Product | 18 | [08-business-product](agents/08-business-product/README.md) |
 | Meta & Orchestration | 12 | [09-meta-orchestration](agents/09-meta-orchestration/README.md) |
 | Research & Analysis | 16 | [10-research-analysis](agents/10-research-analysis/README.md) |
 
@@ -104,7 +104,7 @@ Slash commands (`.claude/commands/<category>/<name>.md`), invoked as
 | [manage-skills](skills/manage-skills/SKILL.md) | Discover, list, create, edit, toggle, copy, move, and delete AI agent skills across 11 tools (Cursor, Claude, Agents, Windsurf, Copilot, Codex, Cline, Aider, Continue, Roo Code, Augment) |
 | [mcp-development](skills/mcp-development/SKILL.md) | MCP server development including tool design, resource endpoints, prompt templates, and transport configuration |
 | [microservices-design](skills/microservices-design/SKILL.md) | Microservices design patterns including service mesh, event-driven architecture, saga pattern, and API gateway |
-| [mobile-development](skills/mobile-development/SKILL.md) | Mobile development patterns for React Native and Flutter including navigation, state management, and responsive design |
+| [mobile-development](skills/mobile-development/SKILL.md) | React Native mobile development patterns including list virtualization, navigation, responsive design, and platform-specific code |
 | [monitoring-observability](skills/monitoring-observability/SKILL.md) | Monitoring and observability with OpenTelemetry, Prometheus, Grafana dashboards, and structured logging |
 | [nextjs-mastery](skills/nextjs-mastery/SKILL.md) | Next.js 14+ App Router patterns including RSC, ISR, middleware, parallel routes, and data fetching |
 | [performance-optimization](skills/performance-optimization/SKILL.md) | Web performance optimization including bundle analysis, lazy loading, caching strategies, and Core Web Vitals |
@@ -115,7 +115,6 @@ Slash commands (`.claude/commands/<category>/<name>.md`), invoked as
 | [redis-patterns](skills/redis-patterns/SKILL.md) | Redis patterns including caching strategies, pub/sub, streams for event processing, Lua scripts, and data structures |
 | [rust-systems](skills/rust-systems/SKILL.md) | Rust systems programming patterns including ownership, traits, async runtime, error handling, and unsafe guidelines |
 | [security-hardening](skills/security-hardening/SKILL.md) | Application security covering input validation, auth, headers, secrets management, and dependency auditing |
-| [springboot-patterns](skills/springboot-patterns/SKILL.md) | Spring Boot patterns including JPA repositories, REST controllers, layered services, and configuration |
 | [styleseed](skills/styleseed/SKILL.md) | Design-judgment ruleset and component kit that make AI-generated UI look intentionally designed rather than templated |
 | [tdd-mastery](skills/tdd-mastery/SKILL.md) | Test-driven development workflow with Red-Green-Refactor cycle across languages |
 | [testing-strategies](skills/testing-strategies/SKILL.md) | Testing strategies including contract testing, snapshot testing, mutation testing, property-based testing, and test organization |

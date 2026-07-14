@@ -21,9 +21,6 @@ Use these subagents when you need to:
 ### [**api-documenter**](api-documenter.md)
 Use this agent when creating or improving API documentation, writing OpenAPI specifications, building interactive documentation portals, or generating code examples for APIs.
 
-### [**blockchain-developer**](blockchain-developer.md)
-Use this agent when building smart contracts, DApps, and blockchain protocols that require expertise in Solidity, gas optimization, security auditing, and Web3 integration.
-
 ### [**e-commerce-engineer**](e-commerce-engineer.md)
 Builds e-commerce systems including product catalogs, shopping carts, inventory management, and order processing
 
@@ -31,13 +28,10 @@ Builds e-commerce systems including product catalogs, shopping carts, inventory 
 Builds learning management systems with SCORM/xAPI compliance, adaptive learning engines, assessment tools, and learner analytics
 
 ### [**embedded-systems**](embedded-systems.md)
-Use when developing firmware for resource-constrained microcontrollers, implementing RTOS-based applications, or optimizing real-time systems where hardware constraints, latency guarantees, and reliability are critical.
+Use when developing firmware for resource-constrained microcontrollers in Rust, implementing async embedded applications with Embassy or RTIC, or optimizing real-time systems where memory safety, latency guarantees, and reliability are critical.
 
 ### [**fintech-engineer**](fintech-engineer.md)
 Use when building payment systems, financial integrations, or compliance-heavy financial applications that require secure transaction processing, regulatory adherence, and high transaction accuracy.
-
-### [**game-developer**](game-developer.md)
-Use this agent when implementing game systems, optimizing graphics rendering, building multiplayer networking, or developing gameplay mechanics for games targeting specific platforms.
 
 ### [**geospatial-engineer**](geospatial-engineer.md)
 Builds GIS applications with PostGIS, spatial queries, mapping APIs, tile servers, and geospatial data processing pipelines
@@ -59,9 +53,6 @@ Use when automating Microsoft 365 administrative tasks including Exchange Online
 
 ### [**media-streaming**](media-streaming.md)
 Builds video streaming platforms with HLS/DASH delivery, transcoding pipelines, CDN optimization, and adaptive bitrate streaming
-
-### [**mobile-app-developer**](mobile-app-developer.md)
-Use this agent when developing iOS and Android mobile applications with focus on native or cross-platform implementation, performance optimization, and platform-specific user experience.
 
 ### [**payment-integration**](payment-integration.md)
 Use this agent when implementing payment systems, integrating payment gateways, or handling financial transactions that require PCI compliance, fraud prevention, and secure transaction processing.

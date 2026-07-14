@@ -5,6 +5,18 @@ verified counts and file lists rather than estimates, so the next pass
 (by a contributor or a future Claude Code session) can pick up without
 re-deriving any of this.
 
+**Language scope narrowed (2026-07)**: the project now supports only
+Python, JavaScript/TypeScript (incl. React/Vue/Angular/Svelte/Next.js/
+Node/Expo), Go, Rust, C#/.NET, and SQL. 24 agents for other languages
+(and language-locked domain agents: blockchain/Solidity, WordPress/PHP,
+native mobile Swift/Kotlin/Flutter, game dev) were removed, plus
+`skills/springboot-patterns`; `embedded-systems` was kept and refocused
+on embedded Rust; `skills/mobile-development` and
+`templates/claude-md/enterprise.md` were trimmed/rewritten to fit. Full
+details in `NOTICE.md`. The agent count and generic-style counts below
+reflect this reduced set — see `agent_rewrite_progress.md` for the
+active, file-by-file rewrite tracker (19/110 done as of this update).
+
 ## What's already solid (not repeated in detail here)
 
 - Tooling: `generate_readme.py`/`generate_plugins.py` both have `--check`
@@ -22,11 +34,15 @@ re-deriving any of this.
 
 ## 1. Generic-style agent content (the big one)
 
-**123 of the current 200 agents** still match the low-depth VoltAgent
+**91 of the current 176 agents** still match the low-depth VoltAgent
 template signature (verified via `grep -rl "^## Communication Protocol$"
 agents/*/*.md`), versus the concrete, code-backed style of the best
 agents in this repo (e.g. `vue-specialist`, `golang-developer`,
-`python-engineer`, `database-admin`, `customer-success`).
+`python-engineer`, `database-admin`, `customer-success`). This is a live
+count — 19 agents have already been rewritten in-place (tracked in
+`agent_rewrite_progress.md`), so this number will keep dropping as that
+work continues; rerun the grep for the current figure rather than
+trusting this snapshot.
 
 ### How to tell the difference
 
@@ -53,38 +69,43 @@ agents in this repo (e.g. `vue-specialist`, `golang-developer`,
 - Every bullet is a decision rule a reader could actually apply, not a
   vague quality aspiration.
 
-### Per-category breakdown (generic / total)
+### Per-category breakdown (generic remaining / total)
 
-| Category | Generic-style | Total |
+| Category | Generic-style remaining | Total |
 |---|---|---|
-| 01-core-development | 11 | 17 |
-| 02-language-specialists | 22 | 39 |
+| 01-core-development | 0 | 17 |
+| 02-language-specialists | 6 | 19 |
 | 03-infrastructure | 13 | 16 |
 | 04-quality-security | 12 | 19 |
 | 05-data-ai | 13 | 20 |
 | 06-developer-experience | 12 | 20 |
-| 07-specialized-domains | 12 | 22 |
-| 08-business-product | 11 | 19 |
+| 07-specialized-domains | 8 | 19 |
+| 08-business-product | 10 | 18 |
 | 09-meta-orchestration | 9 | 12 |
 | 10-research-analysis | 8 | 16 |
-| **Total** | **123** | **200** |
+| **Total** | **91** | **176** |
+
+01-core-development is fully rewritten (0 remaining). Work is actively
+in progress on 02-language-specialists.
 
 ### Recommended approach
 
 This is a large authoring project, not a bug-fix pass — treat it as a
-separate initiative:
+separate initiative. Use `agent_rewrite_progress.md` as the live tracker
+(check a box, update the running total) rather than this snapshot:
 
 1. Regenerate the list at any time with:
    ```bash
    grep -rl "^## Communication Protocol$" agents/*/*.md
    ```
-2. Prioritize by likely usage frequency, not category order —
-   `02-language-specialists` has both the most total agents (39) and the
-   most generic ones (22), so it's the highest-leverage category to
-   start with.
-3. Rewrite each in the concrete style (see the 10 files kept over their
-   deleted duplicates in the 2026-07 cleanup — listed in `NOTICE.md` —
-   as reference examples of the target shape per language/domain).
+2. Continue category order as already established in
+   `agent_rewrite_progress.md` (finish 02-language-specialists next,
+   then 03-infrastructure onward) so progress stays trackable in one
+   place instead of split across two documents.
+3. Rewrite each in the concrete style (see the 19 agents already
+   rewritten, plus the agents kept over their deleted duplicates in the
+   2026-07 cleanup — listed in `NOTICE.md` — as reference examples of
+   the target shape per language/domain).
 4. Don't just delete the fabricated-metrics-style filler and stop there
    (that was already done in bulk this session) — the remaining issue is
    *depth*, which requires actually knowing the domain, not a mechanical
@@ -92,26 +113,35 @@ separate initiative:
 
 ## 2. Dangling cross-references to deleted agents (cosmetic, low priority)
 
-**39 files** still mention one of the 10 agents deleted in the 2026-07
-duplicate cleanup (`vue-expert`, `typescript-pro`, `golang-pro`,
-`php-pro`, `swift-expert`, `python-pro`, `database-administrator`,
-`accessibility-tester`, `workflow-orchestrator`,
-`customer-success-manager`) in their "Integration with other agents"
+**37 files** (deduplicated across both cleanup rounds) still mention an
+agent that no longer exists, in their "Integration with other agents"
 bullet lists (e.g. "Guide golang-pro with type mappings"). These are
 prose mentions, not clickable links or functional dependencies, so
-nothing is broken — but they're stale.
+nothing is broken — but they're stale. Two rounds contributed to this:
+
+- The 2026-07 duplicate cleanup removed `vue-expert`, `typescript-pro`,
+  `golang-pro`, `php-pro`, `swift-expert`, `python-pro`,
+  `database-administrator`, `accessibility-tester`,
+  `workflow-orchestrator`, `customer-success-manager` (kept counterparts:
+  `vue-specialist`, `typescript-specialist`, `golang-developer`,
+  `php-developer`, `swift-developer`, `python-engineer`,
+  `database-admin`, `accessibility-specialist`, `workflow-director`,
+  `customer-success`).
+- The 2026-07 language-scope narrowing removed 24 more (see `NOTICE.md`
+  for the full list) — these have no direct kept counterpart, since
+  they were removed for being out of scope rather than duplicated, so a
+  dangling reference to one of these should just be deleted from the
+  bullet list, not replaced.
 
 Find them with:
 ```bash
-grep -rl "vue-expert\|typescript-pro\|golang-pro\|php-pro\|swift-expert\|python-pro\|database-administrator\|accessibility-tester\|workflow-orchestrator\|customer-success-manager" agents --include=*.md | grep -v README.md
+grep -rl "vue-expert\|typescript-pro\|golang-pro\|php-pro\|swift-expert\|python-pro\|database-administrator\|accessibility-tester\|workflow-orchestrator\|customer-success-manager\|clojure-developer\|cpp-pro\|elixir-expert\|flutter-expert\|haskell-developer\|java-architect\|kotlin-specialist\|laravel-specialist\|lua-developer\|nim-developer\|ocaml-developer\|php-developer\|powershell-5.1-expert\|powershell-7-expert\|rails-expert\|scala-developer\|spring-boot-engineer\|swift-developer\|symfony-specialist\|zig-developer\|blockchain-developer\|wordpress-master\|mobile-app-developer\|game-developer" agents --include=*.md | grep -v README.md
 ```
 
-Fix: replace each dangling name with the kept counterpart
-(`vue-specialist`, `typescript-specialist`, `golang-developer`,
-`php-developer`, `swift-developer`, `python-engineer`, `database-admin`,
-`accessibility-specialist`, `workflow-director`, `customer-success`) or
-remove the bullet if the kept counterpart is already mentioned elsewhere
-in the same list.
+Fix: for the duplicate-cleanup names, replace with the kept counterpart
+listed above. For the language-scope-narrowing names (everything else
+in the grep), there is no counterpart — just delete that bullet from the
+"Integration with other agents" list.
 
 ## 3. Content-quality audit coverage gaps
 

@@ -1,0 +1,167 @@
+# Agent Rewrite Progress
+
+Tracks the rewrite of the 123 generic-style agents identified in
+`room_for_improvements.md` §1 into concrete, code-backed personas —
+matching the style of the agents kept over their deleted duplicates in
+the 2026-07 cleanup (`vue-specialist`, `typescript-specialist`,
+`golang-developer`, `php-developer`, `swift-developer`,
+`python-engineer`, `database-admin`, `accessibility-specialist`,
+`workflow-director`, `customer-success`).
+
+**Target shape per agent**: short role intro (1-2 sentences), then named
+sections with real opinionated guidance — actual code blocks, actual CLI
+commands, specific numeric thresholds with a reason attached, and a
+closing "Before Completing a Task" checklist of real verification
+commands. No fake JSON "context query"/"progress tracking" blocks, no
+generic buzzword bullet lists, no "Communication Protocol" boilerplate.
+
+Regenerate the source list at any time with:
+```bash
+grep -rl "^## Communication Protocol$" agents/*/*.md | sort
+```
+
+**Scope narrowed 2026-07**: the project now supports only Python,
+JavaScript/TypeScript (incl. React/Vue/Angular/Svelte/Next.js/Node/Expo),
+Go, Rust, C#/.NET, and SQL. Agents for other languages (and
+language-locked domain agents: blockchain/Solidity, WordPress/PHP,
+native mobile Swift/Kotlin/Flutter, game dev) were removed rather than
+rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
+was kept and refocused on embedded Rust rather than removed. Totals below
+reflect the reduced set.
+
+Status: **19 / 110 done**. Category `01-core-development` is complete (11/11).
+
+## Legend
+- `[ ]` pending
+- `[~]` in progress
+- `[x]` done — rewritten and re-validated (`validate_frontmatter.py`)
+
+## 01-core-development (11)
+- [x] api-designer.md
+- [x] backend-developer.md
+- [x] design-bridge.md
+- [x] electron-pro.md
+- [x] frontend-developer.md
+- [x] fullstack-developer.md
+- [x] graphql-architect.md
+- [x] microservices-architect.md
+- [x] mobile-developer.md
+- [x] ui-designer.md
+- [x] websocket-engineer.md
+
+## 02-language-specialists (13, after removing 9 out-of-scope-language agents)
+- [x] angular-architect.md
+- [x] csharp-developer.md
+- [x] django-developer.md
+- [x] dotnet-core-expert.md
+- [x] dotnet-framework-4.8-expert.md
+- [x] expo-react-native-expert.md
+- [x] fastapi-developer.md
+- [ ] javascript-pro.md
+- [ ] nextjs-developer.md
+- [ ] node-specialist.md
+- [ ] react-specialist.md
+- [ ] rust-engineer.md
+- [ ] sql-pro.md
+
+## 03-infrastructure (13)
+- [ ] cloud-architect.md
+- [ ] deployment-engineer.md
+- [ ] devops-engineer.md
+- [ ] devops-incident-responder.md
+- [ ] docker-expert.md
+- [ ] incident-responder.md
+- [ ] kubernetes-specialist.md
+- [ ] network-engineer.md
+- [ ] platform-engineer.md
+- [ ] security-engineer.md
+- [ ] sre-engineer.md
+- [ ] terraform-engineer.md
+- [ ] terragrunt-expert.md
+
+## 04-quality-security (12)
+- [ ] architect-reviewer.md
+- [ ] chaos-engineer.md
+- [ ] code-reviewer.md
+- [ ] compliance-auditor.md
+- [ ] debugger.md
+- [ ] error-detective.md
+- [ ] penetration-tester.md
+- [ ] performance-engineer.md
+- [ ] qa-expert.md
+- [ ] security-auditor.md
+- [ ] test-automator.md
+- [ ] ui-ux-tester.md
+
+## 05-data-ai (13)
+- [ ] ai-engineer.md
+- [ ] data-analyst.md
+- [ ] data-engineer.md
+- [ ] data-scientist.md
+- [ ] database-optimizer.md
+- [ ] llm-architect.md
+- [ ] machine-learning-engineer.md
+- [ ] ml-engineer.md
+- [ ] mlops-engineer.md
+- [ ] nlp-engineer.md
+- [ ] postgres-pro.md
+- [ ] prompt-engineer.md
+- [ ] reinforcement-learning-engineer.md
+
+## 06-developer-experience (12)
+- [ ] build-engineer.md
+- [ ] cli-developer.md
+- [ ] dependency-manager.md
+- [ ] documentation-engineer.md
+- [ ] dx-optimizer.md
+- [ ] git-workflow-manager.md
+- [ ] legacy-modernizer.md
+- [ ] mcp-developer.md
+- [ ] readme-generator.md
+- [ ] refactoring-specialist.md
+- [ ] slack-expert.md
+- [ ] tooling-engineer.md
+
+## 07-specialized-domains (9, after removing 3 out-of-scope-language agents)
+- [ ] api-documenter.md
+- [x] embedded-systems.md
+- [ ] fintech-engineer.md
+- [ ] healthcare-admin.md
+- [ ] iot-engineer.md
+- [ ] payment-integration.md
+- [ ] quant-analyst.md
+- [ ] risk-manager.md
+- [ ] seo-specialist.md
+
+## 08-business-product (10, after removing 1 out-of-scope-language agent)
+- [ ] business-analyst.md
+- [ ] content-marketer.md
+- [ ] legal-advisor.md
+- [ ] license-engineer.md
+- [ ] product-manager.md
+- [ ] project-manager.md
+- [ ] sales-engineer.md
+- [ ] scrum-master.md
+- [ ] technical-writer.md
+- [ ] ux-researcher.md
+
+## 09-meta-orchestration (9)
+- [ ] agent-installer.md
+- [ ] agent-organizer.md
+- [ ] codebase-orchestrator.md
+- [ ] context-manager.md
+- [ ] error-coordinator.md
+- [ ] knowledge-synthesizer.md
+- [ ] multi-agent-coordinator.md
+- [ ] performance-monitor.md
+- [ ] task-distributor.md
+
+## 10-research-analysis (8)
+- [ ] competitive-analyst.md
+- [ ] data-researcher.md
+- [ ] market-researcher.md
+- [ ] project-idea-validator.md
+- [ ] research-analyst.md
+- [ ] scientific-literature-researcher.md
+- [ ] search-specialist.md
+- [ ] trend-analyst.md

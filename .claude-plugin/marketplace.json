@@ -26,7 +26,7 @@
     {
       "name": "vidiv-lang",
       "source": "./agents/02-language-specialists",
-      "description": "Language Specialists agents (39 total) from vidiv",
+      "description": "Language Specialists agents (19 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -93,7 +93,7 @@
     {
       "name": "vidiv-domains",
       "source": "./agents/07-specialized-domains",
-      "description": "Specialized Domains agents (22 total) from vidiv",
+      "description": "Specialized Domains agents (19 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -106,7 +106,7 @@
     {
       "name": "vidiv-biz",
       "source": "./agents/08-business-product",
-      "description": "Business & Product agents (19 total) from vidiv",
+      "description": "Business & Product agents (18 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -151,7 +151,7 @@
     {
       "name": "vidiv-skills",
       "source": "./skills",
-      "description": "All skills (39 total)",
+      "description": "All skills (38 total)",
       "version": "1.0.0",
       "category": "skills",
       "keywords": []

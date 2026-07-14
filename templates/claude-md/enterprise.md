@@ -3,47 +3,48 @@
 Internal enterprise portal for employee management, compliance tracking, and reporting.
 
 ## Stack
-- **Language**: Java 21 (backend), TypeScript 5.x (frontend)
-- **Backend**: Spring Boot 3.3, Spring Security, Spring Data JPA
+- **Language**: C# 12 / .NET 8 (backend), TypeScript 5.x (frontend)
+- **Backend**: ASP.NET Core 8, Entity Framework Core 8, ASP.NET Core Identity
 - **Frontend**: React 19, Vite 6, Ant Design 5, TanStack Query
-- **Database**: Oracle 23c (primary), PostgreSQL 16 (analytics)
-- **Cache**: Hazelcast (distributed session cache)
+- **Database**: SQL Server 2022 (primary), PostgreSQL 16 (analytics)
+- **Cache**: Redis (distributed session cache)
 - **Queue**: Apache Kafka (event streaming)
-- **Auth**: Okta SSO (SAML 2.0) + Spring Security OAuth2
-- **CI/CD**: Jenkins, SonarQube, Artifactory, ArgoCD
+- **Auth**: Okta SSO (SAML 2.0) + OpenID Connect via ASP.NET Core Identity
+- **CI/CD**: Azure DevOps Pipelines, SonarQube, Azure Artifacts, ArgoCD
 - **Infrastructure**: Kubernetes on AWS EKS, Terraform
 - **Monitoring**: Datadog APM, PagerDuty, Splunk
 
 ## Commands
-- `./gradlew build` - Build backend
-- `./gradlew test` - Run unit tests
-- `./gradlew integrationTest` - Run integration tests (requires Docker)
-- `./gradlew sonar` - Run SonarQube analysis
+- `dotnet build` - Build backend
+- `dotnet test` - Run unit tests
+- `dotnet test --filter Category=Integration` - Run integration tests (requires Docker)
+- `dotnet sonarscanner begin/end` - Run SonarQube analysis
 - `npm run dev --workspace=frontend` - Start frontend dev server
 - `npm run build --workspace=frontend` - Production frontend build
 - `npm run test --workspace=frontend` - Frontend unit tests
-- `docker compose up -d` - Start local dependencies (Oracle, Kafka, Redis)
-- `./gradlew flywayMigrate` - Apply database migrations
+- `docker compose up -d` - Start local dependencies (SQL Server, Kafka, Redis)
+- `dotnet ef database update` - Apply database migrations
 - `./scripts/generate-api-client.sh` - Generate TypeScript API client from OpenAPI spec
 
 ## Project Structure
 ```
 backend/
-  src/main/java/com/acme/portal/
-    config/           - Spring configuration, security, Kafka
-    controller/       - REST controllers (thin, delegates to services)
-    service/          - Business logic layer
-    repository/       - JPA repositories and custom queries
-    model/            - JPA entities and domain objects
-    dto/              - Request/response DTOs with Jakarta validation
-    mapper/           - MapStruct mappers (entity <-> DTO)
-    event/            - Kafka producers and consumers
-    security/         - Custom security filters, authorization
-    exception/        - Global exception handler, error codes
-  src/main/resources/
-    db/migration/     - Flyway migration scripts
-    application.yml   - Configuration (profiles: dev, staging, prod)
-  src/test/           - Unit and integration tests
+  src/Portal.Api/
+    Controllers/      - REST controllers (thin, delegates to services)
+    Program.cs        - Startup, DI container, middleware pipeline
+  src/Portal.Application/
+    Services/         - Business logic layer
+    Dtos/             - Request/response DTOs with FluentValidation
+    Mapping/          - AutoMapper profiles (entity <-> DTO)
+  src/Portal.Domain/
+    Entities/         - EF Core entities and domain objects
+    Events/           - Domain events published to Kafka
+  src/Portal.Infrastructure/
+    Persistence/      - DbContext, EF Core configurations, migrations
+    Kafka/            - Producers and consumers
+    Security/         - Custom auth handlers, authorization policies
+  src/Portal.Api/appsettings.{Environment}.json - Configuration per environment
+  tests/              - Unit and integration tests
 frontend/
   src/
     pages/            - Route-level page components
@@ -64,8 +65,8 @@ frontend/
 
 ## Conventions
 - All REST endpoints versioned: `/api/v1/...`.
-- DTOs validated with Jakarta Bean Validation annotations.
-- MapStruct for all entity-to-DTO conversions. No manual mapping.
+- DTOs validated with FluentValidation, not data annotations alone.
+- AutoMapper for all entity-to-DTO conversions. No manual mapping.
 - Kafka events follow CloudEvents specification.
 - Database migrations must be backward-compatible (no column drops without a 2-release window).
 - Feature flags via LaunchDarkly for all new features. No code-level toggles.
@@ -80,20 +81,20 @@ frontend/
 - Penetration testing quarterly via external vendor.
 
 ## Environment Variables
-- `SPRING_DATASOURCE_URL` - Oracle JDBC connection string
-- `SPRING_DATASOURCE_USERNAME` / `PASSWORD` - Database credentials
+- `ConnectionStrings__Default` - SQL Server connection string
+- `ConnectionStrings__Analytics` - PostgreSQL connection string
 - `OKTA_ISSUER_URI` - Okta OIDC issuer
 - `OKTA_CLIENT_ID` / `CLIENT_SECRET` - OAuth2 client credentials
 - `KAFKA_BOOTSTRAP_SERVERS` - Kafka broker addresses
-- `HAZELCAST_CLUSTER_NAME` - Cache cluster identifier
+- `REDIS_CONNECTION_STRING` - Distributed cache connection
 - `DATADOG_API_KEY` - APM and logging
 - `AWS_SECRETS_MANAGER_PREFIX` - Secrets namespace
 
 ## Key Decisions
 | Date | Decision | Rationale |
 |------|----------|-----------|
-| 2024-03-01 | Oracle over PostgreSQL | Enterprise licensing agreement, existing DBA team |
+| 2024-03-01 | SQL Server over Oracle | Existing Microsoft enterprise agreement, in-house DBA team |
 | 2024-06-15 | Kafka over RabbitMQ | Event sourcing requirement, compliance audit trail |
-| 2024-09-01 | MapStruct over manual mapping | Type safety, compile-time validation |
+| 2024-09-01 | AutoMapper over manual mapping | Reduced boilerplate, convention-based configuration |
 | 2025-01-10 | Okta over Auth0 | Corporate SSO standardization |
-| 2025-04-20 | Hazelcast over Redis | Distributed session replication across AZs |
+| 2025-04-20 | Redis over in-memory cache | Distributed session replication across AZs |
