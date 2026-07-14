@@ -82,9 +82,9 @@ complete.
 - [x] terragrunt-expert.md
 
 ## 04-quality-security (12)
-- [ ] architect-reviewer.md
-- [ ] chaos-engineer.md
-- [ ] code-reviewer.md
+- [x] architect-reviewer.md
+- [x] chaos-engineer.md
+- [x] code-reviewer.md
 - [ ] compliance-auditor.md
 - [ ] debugger.md
 - [ ] error-detective.md
