@@ -126,6 +126,37 @@ the merged content itself (not just the merge/dedup tooling):
   for variables/functions (it doesn't — camelCase unexported /
   PascalCase exported, matching `naming.md`'s own correct Go section,
   which the two files had contradicted each other on).
+- **`skills/claude-memory-kit/SKILL.md` corrected.** It documented
+  `/close-day` and `/tour` as if they were slash commands this skill
+  provides, but neither exists anywhere in `commands/` — a SKILL.md
+  can't ship a slash command at all, so the premise was architecturally
+  wrong, not just a missing file. Reframed both as prompted workflows
+  (things to ask Claude to do, following this skill's pattern) rather
+  than commands, and pointed to `commands/documentation/memory-bank.md`
+  as a close relative for anyone who wants a literal installable
+  command instead.
+- **`commands/refactoring/cleanup.md` and `dead-code.md` de-duplicated.**
+  Both commands covered near-identical ground (unused imports, unused
+  exports, unreachable code, dead feature flags), the same
+  "two different takes on the same role" pattern already resolved for
+  agents but never applied to `commands/`. `dead-code.md` was kept as
+  the precise dead-code-detection-and-removal command (gaining
+  `cleanup.md`'s Rust/report-format strengths); `cleanup.md` was
+  repurposed to cover genuinely different ground — leftover debug
+  statements, stale TODO/FIXME comments, unused dependencies, and
+  formatting drift — with each file now pointing to the other for the
+  scope it doesn't cover.
+- **C#/.NET coverage gaps fixed in `commands/`.** `git/release.md`
+  (version-bump detection), `security/audit.md`, and
+  `security/dependency-audit.md` (vulnerability/outdated-package
+  scanning) all covered every in-scope language except C#/.NET; added
+  `.csproj`/`dotnet list package --vulnerable`/`--outdated` coverage to
+  each. Also updated `dependency-audit.md`'s `safety check` reference to
+  `safety scan` (Safety 3.x renamed the subcommand; `check` still works
+  but is deprecated) and added a note in `security/secrets-scan.md`
+  recommending a maintained tool (gitleaks/trufflehog/detect-secrets)
+  over the file's own static regex list, plus fixed an example `git log
+  -S` invocation that was missing its required search-string argument.
 
 ## Language scope narrowed (2026-07)
 

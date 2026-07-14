@@ -7,7 +7,7 @@ Create a tagged release with auto-generated release notes from recent commits.
    - If `--major`, `--minor`, or `--patch` is specified, use that increment.
    - Otherwise, infer from commit types: `feat` = minor, `fix` = patch, breaking changes = major.
 3. Group commits by type (features, fixes, chores, etc.) for the release notes.
-4. Check for a `package.json`, `pyproject.toml`, or `Cargo.toml` and update the version field if present.
+4. Check for a `package.json`, `pyproject.toml`, `Cargo.toml`, or a C#/.NET project file (`.csproj`/`Directory.Build.props`, `<Version>` element) and update the version field if present.
 5. Stage version file changes and commit with `chore: bump version to vX.Y.Z`.
 6. Create an annotated tag: `git tag -a vX.Y.Z -m "Release vX.Y.Z"`.
 7. If `gh` CLI is available, create a GitHub release: `gh release create vX.Y.Z --generate-notes`.

@@ -2,6 +2,7 @@ Scan the codebase for leaked secrets, API keys, tokens, and credentials.
 
 ## Steps
 
+0. Prefer a maintained secret-scanning tool over hand-rolled regex where one is available: `gitleaks detect --source . -v`, `trufflehog filesystem .`, or `detect-secrets scan`. These are actively maintained against evolving credential formats (new provider key prefixes, etc.) in a way a static regex list in this file can't keep up with. Use the patterns below as a manual fallback or a supplement, not a replacement, when no such tool is installed.
 1. Define patterns to search for:
    - AWS keys: `AKIA[0-9A-Z]{16}`, `aws_secret_access_key`.
    - API keys: `sk-[a-zA-Z0-9]{32,}`, `api[_-]?key\s*[:=]`.
@@ -44,6 +45,6 @@ Remediation:
 
 - Never print full secret values; mask all but the first 4 characters.
 - Scan both tracked and untracked files.
-- Check git history for secrets in past commits using `git log -p --all -S`.
+- Check git history for secrets in past commits — `gitleaks detect --source . -v` already scans full history by default; for a manual check on one specific pattern, use `git log -p --all -S'<pattern>'` (the `-S` flag needs an actual search string, e.g. `-S'AKIA'` for an AWS key prefix — it's a pickaxe search, not runnable bare).
 - Suggest `.gitignore` additions for any unprotected secret file patterns.
 - Recommend using environment variables or secret managers for all findings.

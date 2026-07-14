@@ -1,6 +1,6 @@
 # Room for Improvement — Path to 10/10
 
-Current rating: **9.8/10**. This document records exactly what's left, with
+Current rating: **9.9/10**. This document records exactly what's left, with
 verified counts and file lists rather than estimates, so the next pass
 (by a contributor or a future Claude Code session) can pick up without
 re-deriving any of this.
@@ -87,7 +87,7 @@ an agent from the *external* VoltAgent catalog it browses, not a
 reference to a deleted agent in this repo. That mention is accurate and
 should stay as-is.
 
-## 3. Content-quality audit coverage gaps — `rules/`/`mcp-configs/`/`templates/`/`contexts/`/`examples/` RESOLVED (2026-07)
+## 3. Content-quality audit coverage gaps — RESOLVED (2026-07)
 
 The five previously-unaudited directories (`rules/`, `mcp-configs/`,
 `templates/`, `contexts/`, `examples/`) have now each had every file
@@ -154,9 +154,52 @@ flagged:
   `deployment-engineer`) with realistic self-contained briefs.
   `session-workflow.md` was clean.
 
-`skills/` (~12 of 40 read in full) and `commands/` (~10 of 42 read in
-full) remain partially sampled — the same full-read method used here
-would be the honest way to close out that remaining gap.
+- **`skills/` (all 38 files, in three parallel batches)**: 37 clean —
+  concrete, no fabricated stats, no out-of-scope-language content, no
+  dangling agent/skill references, valid frontmatter. Specifically
+  re-verified `mobile-development/SKILL.md` (no Flutter/Dart leftovers
+  from its 2026-07 trim) and `styleseed/SKILL.md` (its documented prior
+  fix holds, no regression). One real defect:
+  `claude-memory-kit/SKILL.md` documented `/close-day` and `/tour` as if
+  they were slash commands the skill ships — but a SKILL.md can't
+  provide a slash command at all (that's what `commands/` is for), so
+  the premise was wrong, not just an unbuilt file. Reframed both as
+  prompted workflows instead, with a pointer to
+  `commands/documentation/memory-bank.md` for anyone who wants an
+  actual installable command. (Soft note, not fixed: `ci-cd-pipelines`
+  and `devops-automation` share a near-identical GitHub Actions example —
+  duplicated content, not a fabrication; lower priority than the fixes
+  above.)
+- **`commands/` (all 42 files, in three parallel batches)**: the large
+  majority clean — real tool invocations (`gh`, `git`, `docker`,
+  `kubectl`, per-language test/lint/audit commands), no fabricated
+  claims, no scope violations, correct no-frontmatter/one-line-description
+  format. Found and fixed: (a) `refactoring/cleanup.md` and
+  `refactoring/dead-code.md` were near-duplicate commands covering the
+  same ground — the same "two takes on one role" pattern already
+  resolved for agents but never applied to `commands/`; de-duplicated by
+  keeping `dead-code.md` as the precise dead-code command and
+  repurposing `cleanup.md` for genuinely different territory (debug
+  statements, stale TODOs, unused deps, formatting drift), with each
+  pointing to the other; (b) `git/release.md`, `security/audit.md`, and
+  `security/dependency-audit.md` had the same C#/.NET coverage gap as
+  `rules/` above — fixed; (c) `security/dependency-audit.md` referenced
+  the deprecated `safety check` syntax (Safety 3.x renamed it `safety
+  scan`) — fixed; (d) `security/secrets-scan.md` relied solely on a
+  static regex list with no mention of maintained tools
+  (gitleaks/trufflehog/detect-secrets) and had one example `git log -S`
+  command missing its required search argument — both fixed. Soft
+  improvement (not a defect): `workflow/orchestrate.md` never mentioned
+  delegating to subagents at all despite being the repo's flagship
+  multi-step workflow command — added an optional delegation note
+  without hardcoding any specific agent name, since this command must
+  stay portable to any project regardless of which agents (if any) are
+  installed there.
+
+This closes the full coverage gap — every file in `agents/`, `rules/`,
+`mcp-configs/`, `templates/`, `contexts/`, `examples/`, `skills/`, and
+`commands/` has now been read in full at least once, with every real
+defect found fixed rather than just flagged.
 
 ## 4. No automated end-to-end smoke test
 
@@ -206,6 +249,6 @@ this file is a complete picture of what's between the repo and a
   or upgrading the plan — a product/billing decision, not a code change.
 - Branch protection on `master` isn't enabled, for the same plan reason.
 
-These aren't included in the 9.8/10 vs 10/10 gap assessment above since
+These aren't included in the 9.9/10 vs 10/10 gap assessment above since
 they're outside what a content/code change can address, but a fully
 "perfect" repo posture would need them resolved too.

@@ -6,16 +6,17 @@ Audit project dependencies for known vulnerabilities and outdated packages.
    - npm: `npm audit --json`
    - pnpm: `pnpm audit --json`
    - yarn: `yarn audit --json`
-   - pip: `pip-audit --format json` or `safety check --json`
+   - pip: `pip-audit --format json` or `safety scan` (Safety 3.x renamed `check` to `scan`; `check` still works but is deprecated)
    - cargo: `cargo audit --json`
    - go: `govulncheck ./...`
+   - dotnet: `dotnet list package --vulnerable --include-transitive`
 2. Parse audit results and categorize by severity (critical, high, moderate, low).
 3. For each vulnerability:
    - Identify the affected package and version range.
    - Check if a patched version is available.
    - Determine if it is a direct or transitive dependency.
    - Assess actual exploitability in the project context.
-4. Check for outdated dependencies: `npm outdated`, `pip list --outdated`.
+4. Check for outdated dependencies: `npm outdated`, `pip list --outdated`, `dotnet list package --outdated`.
 5. Generate an upgrade plan prioritized by:
    - Critical vulnerabilities first.
    - Direct dependencies over transitive.

@@ -87,7 +87,7 @@ Slash commands (`.claude/commands/<category>/<name>.md`), invoked as
 | [authentication-patterns](skills/authentication-patterns/SKILL.md) | Authentication and authorization patterns including OAuth2, JWT, RBAC, session management, and PKCE flows |
 | [aws-cloud-patterns](skills/aws-cloud-patterns/SKILL.md) | AWS cloud patterns for Lambda, ECS, S3, DynamoDB, and Infrastructure as Code with CDK/Terraform |
 | [ci-cd-pipelines](skills/ci-cd-pipelines/SKILL.md) | CI/CD pipeline patterns for GitHub Actions, GitLab CI, testing strategies, and deployment automation |
-| [claude-memory-kit](skills/claude-memory-kit/SKILL.md) | Persistent memory system for Claude Code using a two-layer architecture (hot cache + durable knowledge store), safety hooks against context loss, and an end-of-day synthesis command. |
+| [claude-memory-kit](skills/claude-memory-kit/SKILL.md) | Persistent memory system for Claude Code using a two-layer architecture (hot cache + durable knowledge store), safety hooks against context loss, and an end-of-day synthesis workflow. |
 | [continuous-learning](skills/continuous-learning/SKILL.md) | Auto-extract patterns from coding sessions, track corrections, and build reusable knowledge with confidence scoring |
 | [data-engineering](skills/data-engineering/SKILL.md) | Data engineering patterns for ETL pipelines, data warehousing, Apache Spark, and data quality validation |
 | [database-optimization](skills/database-optimization/SKILL.md) | Query optimization, indexing strategies, and database performance tuning for PostgreSQL and MySQL |

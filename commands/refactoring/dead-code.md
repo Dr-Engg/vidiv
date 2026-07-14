@@ -8,6 +8,8 @@ Find and remove dead code from the codebase.
   - **ESLint**: Check for `no-unused-vars`, `no-unused-imports` violations.
   - **Python**: `ruff check --select F401` or `flake8 --select=F401`.
   - **Go**: The compiler already catches unused imports.
+  - **Rust**: Compiler warnings for unused imports; `cargo clippy` catches more.
+  - **C#/.NET**: Roslyn analyzer `IDE0005` (unnecessary usings), or `dotnet format analyzers`.
 - Remove all unused imports.
 
 ### 2. Unused Exports
@@ -21,6 +23,7 @@ Find and remove dead code from the codebase.
 - Find branches that can never be true based on type narrowing or constant conditions.
 - Identify functions that are defined but never called.
 - Check for commented-out code blocks and remove them.
+- Rust: `#[warn(dead_code)]`/`#[warn(unreachable_code)]` compiler warnings surface most of this directly.
 
 ### 4. Dead Feature Flags
 - Search for feature flags or environment variable checks.
@@ -32,6 +35,28 @@ Find and remove dead code from the codebase.
 - Run the build to confirm compilation succeeds.
 - Check that no public API contracts were broken if this is a library.
 
+## Format
+
+```
+Dead Code Analysis
+==================
+
+Unused imports: <N>
+  - <file>:<line> - import { <symbol> } from '<module>'
+
+Unused exports: <N>
+  - <file>:<line> - export <symbol> (0 references)
+
+Unreachable code: <N>
+  - <file>:<lines> - <reason>
+
+Dead feature flags: <N>
+  - <flag> - always <true/false> since <commit/date if known>
+
+Safe to remove: <N> items
+Needs review: <N> items
+```
+
 ## Rules
 
 - Remove code in small, focused commits. One category of dead code per commit.
@@ -39,3 +64,7 @@ Find and remove dead code from the codebase.
 - Do not remove code that is part of a public API without a deprecation period.
 - Keep test utilities and fixtures even if they seem unused; they may be needed for future tests.
 - Never remove error handling or fallback code just because it has not been triggered yet.
+- Never remove code that might be used via dynamic imports, reflection, or string references.
+- Log removed code with clear commit messages for easy reversal.
+
+For unused *dependencies* (as opposed to unused code within the project), see `/refactoring:cleanup`.

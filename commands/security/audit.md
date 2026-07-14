@@ -3,7 +3,7 @@ Perform a security audit of the codebase covering common vulnerability categorie
 ## Steps
 
 ### 1. Dependency Vulnerabilities
-- Run the package manager's audit: `npm audit`, `pip audit`, `cargo audit`, `govulncheck ./...`.
+- Run the package manager's audit: `npm audit`, `pip-audit`, `cargo audit`, `govulncheck ./...`, `dotnet list package --vulnerable`.
 - List critical and high severity vulnerabilities.
 - For each, determine if the vulnerable code path is actually reachable in this project.
 - Recommend specific version upgrades or patches.

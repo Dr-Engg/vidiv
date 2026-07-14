@@ -18,6 +18,7 @@ Run a multi-step workflow by breaking a complex task into coordinated sub-tasks.
    - Mark each task as pending, in-progress, or complete.
    - Capture output and errors from each step.
    - If a task fails, determine if downstream tasks should be skipped or can proceed.
+   - If the environment supports delegating to specialized subagents (e.g. a project-specific catalog of installed agents), route each sub-task to the narrowest agent whose scope matches it, and give it a self-contained brief rather than the full workflow context — don't hardcode any specific agent name here, since this command is meant to run in any project regardless of which agents (if any) it has installed.
 5. After all tasks complete, run a final verification:
    - Build passes.
    - Tests pass.
