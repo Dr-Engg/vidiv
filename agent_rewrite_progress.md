@@ -29,10 +29,11 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **75 / 110 done**. Categories `01-core-development` (11/11),
+Status: **84 / 110 done**. Categories `01-core-development` (11/11),
 `02-language-specialists` (13/13), `03-infrastructure` (13/13),
-`04-quality-security` (12/12), `05-data-ai` (13/13), and
-`06-developer-experience` (12/12) are complete.
+`04-quality-security` (12/12), `05-data-ai` (13/13),
+`06-developer-experience` (12/12), and `07-specialized-domains` (9/9)
+are complete.
 
 ## Legend
 - `[ ]` pending
@@ -126,15 +127,15 @@ Status: **75 / 110 done**. Categories `01-core-development` (11/11),
 - [x] tooling-engineer.md
 
 ## 07-specialized-domains (9, after removing 3 out-of-scope-language agents)
-- [ ] api-documenter.md
+- [x] api-documenter.md
 - [x] embedded-systems.md
-- [ ] fintech-engineer.md
-- [ ] healthcare-admin.md
-- [ ] iot-engineer.md
-- [ ] payment-integration.md
-- [ ] quant-analyst.md
-- [ ] risk-manager.md
-- [ ] seo-specialist.md
+- [x] fintech-engineer.md
+- [x] healthcare-admin.md
+- [x] iot-engineer.md
+- [x] payment-integration.md
+- [x] quant-analyst.md
+- [x] risk-manager.md
+- [x] seo-specialist.md
 
 ## 08-business-product (10, after removing 1 out-of-scope-language agent)
 - [ ] business-analyst.md
