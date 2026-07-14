@@ -98,8 +98,8 @@ Status: **50 / 110 done**. Categories `01-core-development` (11/11),
 ## 05-data-ai (13)
 - [x] ai-engineer.md
 - [x] data-analyst.md
-- [ ] data-engineer.md
-- [ ] data-scientist.md
+- [x] data-engineer.md
+- [x] data-scientist.md
 - [ ] database-optimizer.md
 - [ ] llm-architect.md
 - [ ] machine-learning-engineer.md
