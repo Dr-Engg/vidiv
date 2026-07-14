@@ -29,12 +29,12 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **103 / 110 done**. Categories `01-core-development` (11/11),
-`02-language-specialists` (13/13), `03-infrastructure` (13/13),
-`04-quality-security` (12/12), `05-data-ai` (13/13),
-`06-developer-experience` (12/12), `07-specialized-domains` (9/9),
-`08-business-product` (10/10), and `09-meta-orchestration` (9/9) are
-complete. Only `10-research-analysis` (8 agents) remains.
+Status: **110 / 110 done — REWRITE COMPLETE.** All ten categories are
+fully rewritten: `01-core-development` (11/11), `02-language-specialists`
+(13/13), `03-infrastructure` (13/13), `04-quality-security` (12/12),
+`05-data-ai` (13/13), `06-developer-experience` (12/12),
+`07-specialized-domains` (9/9), `08-business-product` (10/10),
+`09-meta-orchestration` (9/9), and `10-research-analysis` (8/8).
 
 ## Legend
 - `[ ]` pending
@@ -162,11 +162,11 @@ complete. Only `10-research-analysis` (8 agents) remains.
 - [x] task-distributor.md
 
 ## 10-research-analysis (8)
-- [ ] competitive-analyst.md
-- [ ] data-researcher.md
-- [ ] market-researcher.md
-- [ ] project-idea-validator.md
-- [ ] research-analyst.md
-- [ ] scientific-literature-researcher.md
-- [ ] search-specialist.md
-- [ ] trend-analyst.md
+- [x] competitive-analyst.md
+- [x] data-researcher.md
+- [x] market-researcher.md
+- [x] project-idea-validator.md
+- [x] research-analyst.md
+- [x] scientific-literature-researcher.md
+- [x] search-specialist.md
+- [x] trend-analyst.md
