@@ -104,8 +104,8 @@ Status: **50 / 110 done**. Categories `01-core-development` (11/11),
 - [x] llm-architect.md
 - [x] machine-learning-engineer.md
 - [x] ml-engineer.md
-- [ ] mlops-engineer.md
-- [ ] nlp-engineer.md
+- [x] mlops-engineer.md
+- [x] nlp-engineer.md
 - [ ] postgres-pro.md
 - [ ] prompt-engineer.md
 - [ ] reinforcement-learning-engineer.md
