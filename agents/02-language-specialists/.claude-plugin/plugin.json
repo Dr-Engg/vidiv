@@ -1,7 +1,7 @@
 {
   "name": "vidiv-lang",
   "version": "1.0.0",
-  "description": "Language Specialists agents (45 total) from vidiv",
+  "description": "Language Specialists agents (39 total) from vidiv",
   "author": {
     "name": "vidiv contributors",
     "url": "https://github.com/Dr-Engg/vidiv"
@@ -21,7 +21,6 @@
     "./fastapi-developer.md",
     "./flutter-expert.md",
     "./golang-developer.md",
-    "./golang-pro.md",
     "./haskell-developer.md",
     "./java-architect.md",
     "./javascript-pro.md",
@@ -33,11 +32,9 @@
     "./node-specialist.md",
     "./ocaml-developer.md",
     "./php-developer.md",
-    "./php-pro.md",
     "./powershell-5.1-expert.md",
     "./powershell-7-expert.md",
     "./python-engineer.md",
-    "./python-pro.md",
     "./rails-expert.md",
     "./react-specialist.md",
     "./rust-engineer.md",
@@ -47,11 +44,8 @@
     "./sql-pro.md",
     "./svelte-developer.md",
     "./swift-developer.md",
-    "./swift-expert.md",
     "./symfony-specialist.md",
-    "./typescript-pro.md",
     "./typescript-specialist.md",
-    "./vue-expert.md",
     "./vue-specialist.md",
     "./zig-developer.md"
   ]

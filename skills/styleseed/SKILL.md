@@ -5,7 +5,12 @@ description: Design-judgment ruleset and component kit that make AI-generated UI
 
 # StyleSeed — Design Judgment Engine
 
-> Encodes design *judgment*, not just design *data* — a set of 69 visual rules aimed at the gap between "output that compiles" and output that reads as deliberately designed.
+> Encodes design *judgment*, not just design *data* — a ruleset aimed at the gap between "output that compiles" and output that reads as deliberately designed.
+
+This skill is a pointer, not a bundled copy: the ruleset, components, and
+slash commands it describes live in the external `bitjaru/styleseed`
+repository, not in this repo. Nothing under `skills/styleseed/` ships
+those files directly — see Quick Start below for how to actually use it.
 
 ## What It Covers
 
@@ -18,23 +23,30 @@ description: Design-judgment ruleset and component kit that make AI-generated UI
 
 ## Quick Start
 
+This repo does not bundle StyleSeed's engine, components, or commands —
+you need the external repo first:
+
 ```bash
-# Copy the engine into your own project
+# Clone it, then copy the engine into your own project
+git clone https://github.com/bitjaru/styleseed
 cp -r styleseed/engine/* your-project/
 
-# Or just point Claude at the source repo directly:
-# "Refer to https://github.com/bitjaru/styleseed — read engine/CLAUDE.md and DESIGN-LANGUAGE.md"
+# Or just point Claude at the cloned checkout directly:
+# "Refer to ./styleseed — read engine/CLAUDE.md and DESIGN-LANGUAGE.md"
 ```
 
-## What's Included
+## What's Included (in the external repo, not here)
 
-- 69 brand-agnostic visual design rules
-- 48 React components (shadcn-style primitives, Tailwind CSS v4 + Radix UI under the hood)
-- 11 slash commands for applying the rules during a session (`/ss-page`, `/ss-review`, `/ss-audit`, `/ss-lint`, and others)
+- A set of brand-agnostic visual design rules
+- A kit of React components (shadcn-style primitives, Tailwind CSS + Radix UI under the hood)
+- A set of slash commands for applying the rules during a session (`/ss-page`, `/ss-review`, `/ss-audit`, `/ss-lint`, and others)
 - Swappable brand "skins" modeled on Toss, Stripe, Linear, Vercel, Notion, Raycast, and Arc, for restyling the same components toward a different visual identity
+
+Exact counts of rules/components/commands are intentionally omitted here
+— they live in and change with the upstream repo; check it directly for
+current numbers rather than trusting a snapshot in this file.
 
 ## Links
 
 - **Repository:** https://github.com/bitjaru/styleseed
-- **Live demo:** https://styleseed-demo.vercel.app
-- **License:** MIT
+- **License:** MIT (per that repository)

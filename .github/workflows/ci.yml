@@ -24,6 +24,9 @@ jobs:
       - name: README tables are up to date
         run: python scripts/generate_readme.py --check
 
+      - name: Plugin manifests are up to date
+        run: python scripts/generate_plugins.py --check
+
       - name: Plugin manifests reference real files
         run: python scripts/validate_plugins.py
 

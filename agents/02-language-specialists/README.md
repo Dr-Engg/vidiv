@@ -52,9 +52,6 @@ Use when building cross-platform mobile applications with Flutter 3+ that requir
 ### [**golang-developer**](golang-developer.md)
 Go concurrency patterns, interfaces, error handling, testing, and module management
 
-### [**golang-pro**](golang-pro.md)
-Use when building Go applications requiring concurrent programming, high-performance systems, microservices, or cloud-native architectures where idiomatic patterns, error handling excellence, and efficiency are critical.
-
 ### [**haskell-developer**](haskell-developer.md)
 Pure functional programming, monads, type classes, GHC extensions, and Haskell ecosystem
 
@@ -88,9 +85,6 @@ OCaml type inference, pattern matching, Dream web framework, and opam ecosystem
 ### [**php-developer**](php-developer.md)
 PHP 8.3+ and Laravel 11 development with Eloquent, queues, middleware, and Composer package management
 
-### [**php-pro**](php-pro.md)
-Use this agent when working with PHP 8.3+ projects that require strict typing, modern language features, and enterprise framework expertise (Laravel or Symfony). Use when building scalable applications, optimizing performance, or requiring async/Fiber patterns.
-
 ### [**powershell-5.1-expert**](powershell-5.1-expert.md)
 Use when automating Windows infrastructure tasks requiring PowerShell 5.1 scripts with RSAT modules for Active Directory, DNS, DHCP, GPO management, or when building safe, enterprise-grade automation workflows in legacy .NET Framework environments.
 
@@ -99,9 +93,6 @@ Use when building cross-platform cloud automation scripts, Azure infrastructure 
 
 ### [**python-engineer**](python-engineer.md)
 Python 3.12+ with typing, async/await, dataclasses, pydantic, and packaging
-
-### [**python-pro**](python-pro.md)
-Use this agent when you need to build type-safe, production-ready Python code for web APIs, system utilities, or complex applications requiring modern async patterns and extensive type coverage.
 
 ### [**rails-expert**](rails-expert.md)
 Use when building or modernizing Rails applications requiring API development, Hotwire reactivity, real-time features, background job processing, deployment automation, or Rails-idiomatic patterns for maximum productivity. Version-aware: adapts to Rails 7.x and 8.x projects.
@@ -130,20 +121,11 @@ SvelteKit development with runes, server-side rendering, form actions, and fine-
 ### [**swift-developer**](swift-developer.md)
 SwiftUI, iOS 17+, Combine, structured concurrency, and Apple platform development
 
-### [**swift-expert**](swift-expert.md)
-Use this agent when building native iOS, macOS, or server-side Swift applications requiring advanced concurrency patterns, protocol-oriented architecture, and Swift-specific optimizations. Invoke for SwiftUI modernization, async/await implementation, actor-based state management, or memory safety concerns.
-
 ### [**symfony-specialist**](symfony-specialist.md)
 Use when building Symfony 6+/7+/8+ applications, architecting Doctrine ORM entities with complex relationships, implementing Messenger component for async processing, or optimizing API Platform performance.
 
-### [**typescript-pro**](typescript-pro.md)
-Use when implementing TypeScript code requiring advanced type system patterns, complex generics, type-level programming, or end-to-end type safety across full-stack applications.
-
 ### [**typescript-specialist**](typescript-specialist.md)
 Advanced TypeScript patterns including generics, conditional types, and module augmentation
-
-### [**vue-expert**](vue-expert.md)
-Use this agent when building Vue 3 applications that require Composition API mastery, reactivity optimization, or Nuxt 3 development with enterprise-scale performance concerns.
 
 ### [**vue-specialist**](vue-specialist.md)
 Vue 3 development with Composition API, Pinia state management, Nuxt 3, and VueUse composables

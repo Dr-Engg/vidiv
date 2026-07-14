@@ -4,6 +4,8 @@ Validates frontmatter integrity across agents/ and skills/:
 - every file has a `---`-delimited frontmatter block
 - `name` matches the filename (agent .md stem, or skill folder name)
 - `description` is non-empty
+- agents additionally require a non-empty `tools` and a `model` field
+  whose value is one of sonnet/opus/haiku/inherit (see CONTRIBUTING.md)
 - no two agents share the same `name` across different categories
 
 Run in CI to catch drift before it's merged.
@@ -17,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
+VALID_MODELS = {"sonnet", "opus", "haiku", "inherit"}
 
 
 def parse_frontmatter(text: str) -> dict:
@@ -35,7 +38,7 @@ def parse_frontmatter(text: str) -> dict:
     return fields
 
 
-def check_file(path: Path, expected_name: str, errors: list, name_locations: dict):
+def check_file(path: Path, expected_name: str, errors: list, name_locations: dict, require_agent_fields: bool = False):
     text = path.read_text(encoding="utf-8")
     fm = parse_frontmatter(text)
     if not fm:
@@ -46,6 +49,14 @@ def check_file(path: Path, expected_name: str, errors: list, name_locations: dic
         errors.append(f"{path}: name='{name}' does not match expected '{expected_name}'")
     if not fm.get("description", "").strip():
         errors.append(f"{path}: empty or missing description")
+    if require_agent_fields:
+        if not fm.get("tools", "").strip():
+            errors.append(f"{path}: empty or missing tools")
+        model = fm.get("model", "").strip()
+        if not model:
+            errors.append(f"{path}: empty or missing model")
+        elif model not in VALID_MODELS:
+            errors.append(f"{path}: model='{model}' is not one of {sorted(VALID_MODELS)}")
     name_locations.setdefault(name, []).append(str(path))
 
 
@@ -62,7 +73,7 @@ def main():
             if f.name == "README.md":
                 continue
             agent_count += 1
-            check_file(f, f.stem, errors, name_locations)
+            check_file(f, f.stem, errors, name_locations, require_agent_fields=True)
 
     dupes = {n: locs for n, locs in name_locations.items() if len(locs) > 1}
     for n, locs in dupes.items():

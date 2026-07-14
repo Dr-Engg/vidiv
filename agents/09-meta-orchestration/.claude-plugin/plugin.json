@@ -1,7 +1,7 @@
 {
   "name": "vidiv-meta",
   "version": "1.0.0",
-  "description": "Meta & Orchestration agents (13 total) from vidiv",
+  "description": "Meta & Orchestration agents (12 total) from vidiv",
   "author": {
     "name": "vidiv contributors",
     "url": "https://github.com/Dr-Engg/vidiv"
@@ -20,7 +20,6 @@
     "./performance-monitor.md",
     "./task-coordinator.md",
     "./task-distributor.md",
-    "./workflow-director.md",
-    "./workflow-orchestrator.md"
+    "./workflow-director.md"
   ]
 }

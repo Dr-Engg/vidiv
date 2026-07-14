@@ -116,9 +116,6 @@ Final status update:
 }
 ```
 
-Completion message:
-"Design translation completed successfully. Extracted 35 colors, 12 typography rules, 7 component styles, and 5 ready-to-use prompts. Saved instructions to .claude/design/instructions-stripe.md. Ready for implementation."
-
 Integration with other agents:
 - ui-designer: Uses instructions for UI and system design
 - frontend-developer: Implements components and responsiveness

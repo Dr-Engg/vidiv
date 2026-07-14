@@ -52,6 +52,50 @@ README and `agents/<category>/README.md` files for the resulting list;
 if you'd prefer the toolkit's take on any specific overlapping role, it
 can still be found in the original `awesome-claude-code-toolkit` repo.
 
+## Post-merge content cleanup (2026-07)
+
+A quality audit after the initial merge found and fixed several issues in
+the merged content itself (not just the merge/dedup tooling):
+
+- **Fabricated metrics removed.** 130 of the original 210 agents (mostly
+  from the toolkit's VoltAgent-overlap set) ended their body with a
+  scripted "delivery/completion" line stating invented, hyper-specific
+  fake statistics (e.g. "reduced costs by 35%", "managing 2.3M contexts
+  with 47ms average retrieval time") as if they were real results. These
+  lines were deleted; nothing else in the affected files changed.
+- **10 additional near-duplicate agents consolidated.** The original
+  same-name dedup rule (above) didn't catch pairs with *different* names
+  covering the same role, since VoltAgent and the toolkit sometimes named
+  the same specialization differently. Removed the generic/checklist
+  version and kept the more substantive one in each case: kept
+  `vue-specialist`, `typescript-specialist`, `golang-developer`,
+  `php-developer`, `swift-developer`, `python-engineer`,
+  `database-admin`, `accessibility-specialist`, `workflow-director`, and
+  `customer-success`; removed their weaker counterparts
+  (`vue-expert`, `typescript-pro`, `golang-pro`, `php-pro`,
+  `swift-expert`, `python-pro`, `database-administrator`,
+  `accessibility-tester`, `workflow-orchestrator`,
+  `customer-success-manager`). `machine-learning-engineer` and
+  `ml-engineer` were reviewed and kept as-is: both share the same
+  generic writing style, but cover genuinely different scope (serving
+  infrastructure vs. training/lifecycle), so neither is a clean removal.
+- **`skills/agentkit-seo` removed.** It dispatched to six module skills
+  (`agentkit-seo-linkedin`, `-github`, `-cv-ats`, `-web-portfolio`,
+  `-x-twitter`, `-agent-context-optimization`) that never existed
+  anywhere in this repo — a non-functional router with no destinations.
+- **`skills/styleseed` corrected.** Its Quick Start told the user to
+  `cp -r styleseed/engine/*`, but no `engine/` directory ships in this
+  repo — that command only works after separately cloning the external
+  `bitjaru/styleseed` project, which the doc didn't say. Fixed the
+  instructions and dropped hardcoded rule/component/command counts that
+  had already drifted from the live upstream project.
+- **`healthcare-admin.md` corrected.** It claimed to be "backed by 51
+  specialized sub-agents" and tracked `"sub_agents_active": 51` in a
+  progress example, implying this repo ships that multi-agent system. It
+  ships as a single file; the misleading framing was removed. The
+  existing `Source` attribution to `ajhcs/healthcare-agents` (which does
+  have that sub-agent structure) is accurate and was left as-is.
+
 ## Questions / removal requests
 
 If you're a contributor to any of the above projects and have concerns

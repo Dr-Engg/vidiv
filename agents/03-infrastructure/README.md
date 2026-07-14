@@ -26,9 +26,6 @@ Use this agent when you need to design, evaluate, or optimize cloud infrastructu
 ### [**database-admin**](database-admin.md)
 PostgreSQL, MySQL, MongoDB optimization, migrations, replication, and backup strategies
 
-### [**database-administrator**](database-administrator.md)
-Use this agent when optimizing database performance, implementing high-availability architectures, setting up disaster recovery, or managing database infrastructure for production systems.
-
 ### [**deployment-engineer**](deployment-engineer.md)
 Use this agent when designing, building, or optimizing CI/CD pipelines and deployment automation strategies.
 

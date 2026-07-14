@@ -220,9 +220,6 @@ Excellence checklist:
 - Business satisfied
 - Future ready
 
-Delivery notification:
-"Legacy modernization completed. Migrated 34 modules using strangler fig pattern with zero downtime. Increased test coverage from 12% to 82%. Improved performance by 47% and fixed 156 security vulnerabilities. System now cloud-ready with modern CI/CD pipeline."
-
 Strangler fig examples:
 - API gateway introduction
 - Service extraction

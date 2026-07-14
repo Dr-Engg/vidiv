@@ -9,14 +9,23 @@ directory.
 These files are wholly derived (no hand-written prose to preserve), so
 this script always overwrites them fully. Rerun after adding/removing
 agents, commands, skills, hooks, rules, templates, mcp-configs, or contexts.
+
+Usage: python scripts/generate_plugins.py [--check]
+  --check   exit 1 if regenerating would change any manifest, without
+            writing (useful in CI to catch a marketplace.json/plugin.json
+            that's gone stale because generate_plugins.py wasn't rerun
+            after adding/removing content)
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS_DIR = ROOT / "agents"
 REPO_URL = "https://github.com/Dr-Engg/vidiv"
 AUTHOR = {"name": "vidiv contributors", "url": REPO_URL}
+
+PLANNED_WRITES = []
 
 AGENT_CATEGORY_META = {
     "01-core-development": ("core-dev", "Core Development", ["backend", "frontend", "fullstack", "api", "mobile"]),
@@ -33,8 +42,7 @@ AGENT_CATEGORY_META = {
 
 
 def write_json(path: Path, data: dict):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    PLANNED_WRITES.append((path, data))
 
 
 def base_manifest(name, description, version="1.0.0"):
@@ -146,8 +154,29 @@ def main():
         "plugins": marketplace_plugins,
     }
     write_json(ROOT / ".claude-plugin" / "marketplace.json", marketplace)
-    print(f"wrote marketplace.json with {len(marketplace_plugins)} plugins")
+
+    check_only = "--check" in sys.argv
+    if check_only:
+        stale = []
+        for path, data in PLANNED_WRITES:
+            new_text = json.dumps(data, indent=2) + "\n"
+            current_text = path.read_text(encoding="utf-8") if path.exists() else None
+            if current_text != new_text:
+                stale.append(path)
+        if stale:
+            print("Plugin manifests are stale. Run: python scripts/generate_plugins.py")
+            for p in stale:
+                print(f"  stale: {p.relative_to(ROOT)}")
+            return 1
+        print(f"All {len(PLANNED_WRITES)} plugin manifests up to date.")
+        return 0
+
+    for path, data in PLANNED_WRITES:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {len(PLANNED_WRITES)} plugin manifest(s), including marketplace.json with {len(marketplace_plugins)} plugins")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

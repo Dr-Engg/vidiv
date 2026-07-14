@@ -20,9 +20,6 @@ Use these subagents when you need to:
 ### [**accessibility-specialist**](accessibility-specialist.md)
 WCAG 2.2 compliance, screen reader testing, keyboard navigation, and ARIA patterns
 
-### [**accessibility-tester**](accessibility-tester.md)
-Use this agent when you need comprehensive accessibility testing, WCAG compliance verification, or assessment of assistive technology support.
-
 ### [**ad-security-reviewer**](ad-security-reviewer.md)
 Use this agent when you need to audit Active Directory security posture, evaluate privilege escalation risks, review identity delegation patterns, or assess authentication protocol hardening.
 

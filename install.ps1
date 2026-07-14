@@ -52,19 +52,36 @@ Write-Host "Target: $ClaudeDir"
 if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $ClaudeDir | Out-Null }
 Write-Host ""
 
-if (Confirm-Action "Install agents (210 files, 10 categories)?" $true) {
+function Count-Files($Path) {
+    # counts *.md files directly under each immediate subdir of $Path, skipping README.md
+    if (-not (Test-Path $Path)) { return 0 }
+    (Get-ChildItem -Path $Path -Directory | Get-ChildItem -Filter "*.md" -File | Where-Object { $_.Name -ne "README.md" } | Measure-Object).Count
+}
+
+function Count-Dirs($Path) {
+    if (-not (Test-Path $Path)) { return 0 }
+    (Get-ChildItem -Path $Path -Directory | Where-Object { $_.Name -notlike ".*" } | Measure-Object).Count
+}
+
+$AgentCount = Count-Files "$RepoDir\agents"
+$AgentCats = Count-Dirs "$RepoDir\agents"
+$CommandCount = Count-Files "$RepoDir\commands"
+$CatalogCount = (Get-ChildItem -Path "$RepoDir\tools\catalog" -Filter "*.md" -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "README.md" } | Measure-Object).Count
+$SkillsCount = Count-Dirs "$RepoDir\skills"
+
+if (Confirm-Action "Install agents ($AgentCount files, $AgentCats categories)?" $true) {
     Copy-Tree "$RepoDir\agents" "$ClaudeDir\agents" "agents"
 }
 
-if (Confirm-Action "Install slash commands (42 files)?" $true) {
+if (Confirm-Action "Install slash commands ($CommandCount files)?" $true) {
     Copy-Tree "$RepoDir\commands" "$ClaudeDir\commands" "commands"
 }
 
-if (Confirm-Action "Install catalog search commands (/catalog:*)?" $true) {
+if (Confirm-Action "Install catalog search commands (/catalog:*, $CatalogCount files)?" $true) {
     Copy-Tree "$RepoDir\tools\catalog" "$ClaudeDir\commands\catalog" "catalog commands"
 }
 
-if (Confirm-Action "Install skills (40 folders)?" $true) {
+if (Confirm-Action "Install skills ($SkillsCount folders)?" $true) {
     Copy-Tree "$RepoDir\skills" "$ClaudeDir\skills" "skills"
 }
 

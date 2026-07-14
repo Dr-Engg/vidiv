@@ -213,9 +213,6 @@ Excellence checklist:
 - Diffs previewed
 - Approval secured
 
-Delivery notification:
-"I have mapped the repository structure, handled exceptions via fallback strategies, weighted risks by security and architecture, presented the exact before and after diffs, and seamlessly executed the approved refactor."
-
 Execution standards:
 - Deterministic ordering
 - Minimal change sets

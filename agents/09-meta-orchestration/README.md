@@ -53,9 +53,6 @@ Use when distributing tasks across multiple agents or workers, managing queues, 
 ### [**workflow-director**](workflow-director.md)
 End-to-end workflow orchestration, checkpoint management, and error recovery
 
-### [**workflow-orchestrator**](workflow-orchestrator.md)
-Use this agent when you need to design, implement, or optimize complex business process workflows with multiple states, error handling, and transaction management.
-
 
 <!-- END:AGENT_LIST -->
 

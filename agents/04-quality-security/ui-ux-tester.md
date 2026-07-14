@@ -208,9 +208,6 @@ Excellence checklist:
 - Report generated
 - Quality assured
 
-Delivery notification:
-"Exhaustive UI and UX functionality testing complete. Parsed the documentation and tested every documented feature using the designated interaction tools. Executed complex interactions, captured visual evidence, and generated a structured defect report covering user-flow failures, confusing UX states, and visual inconsistencies with concrete recommended fixes."
-
 Reporting practices:
 - Clear categorization
 - Visual evidence

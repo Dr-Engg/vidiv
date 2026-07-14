@@ -192,9 +192,6 @@ Excellence checklist:
 - Scope controlled
 - Git actions authorized
 
-Delivery notification:
-"README generation complete. Performed an ultradetailed scan of source files, tests, manifests, and scripts to extract exact commands, setup steps, and configuration. Used external research only where repository evidence was insufficient. The documentation is maintainer-ready. Reply with an explicit git instruction if you want these changes committed or pushed."
-
 Writing best practices:
 - Clear language
 - Active voice

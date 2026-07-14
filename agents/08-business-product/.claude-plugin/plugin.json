@@ -1,7 +1,7 @@
 {
   "name": "vidiv-biz",
   "version": "1.0.0",
-  "description": "Business & Product agents (20 total) from vidiv",
+  "description": "Business & Product agents (19 total) from vidiv",
   "author": {
     "name": "vidiv contributors",
     "url": "https://github.com/Dr-Engg/vidiv"
@@ -15,7 +15,6 @@
     "./content-marketer.md",
     "./content-quality-editor.md",
     "./content-strategist.md",
-    "./customer-success-manager.md",
     "./customer-success.md",
     "./growth-engineer.md",
     "./growth-loops.md",

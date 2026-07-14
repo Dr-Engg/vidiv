@@ -26,7 +26,7 @@
     {
       "name": "vidiv-lang",
       "source": "./agents/02-language-specialists",
-      "description": "Language Specialists agents (45 total) from vidiv",
+      "description": "Language Specialists agents (39 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -40,7 +40,7 @@
     {
       "name": "vidiv-infra",
       "source": "./agents/03-infrastructure",
-      "description": "Infrastructure agents (17 total) from vidiv",
+      "description": "Infrastructure agents (16 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -54,7 +54,7 @@
     {
       "name": "vidiv-qa-sec",
       "source": "./agents/04-quality-security",
-      "description": "Quality & Security agents (20 total) from vidiv",
+      "description": "Quality & Security agents (19 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -106,7 +106,7 @@
     {
       "name": "vidiv-biz",
       "source": "./agents/08-business-product",
-      "description": "Business & Product agents (20 total) from vidiv",
+      "description": "Business & Product agents (19 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -119,7 +119,7 @@
     {
       "name": "vidiv-meta",
       "source": "./agents/09-meta-orchestration",
-      "description": "Meta & Orchestration agents (13 total) from vidiv",
+      "description": "Meta & Orchestration agents (12 total) from vidiv",
       "version": "1.0.0",
       "category": "agents",
       "keywords": [
@@ -151,7 +151,7 @@
     {
       "name": "vidiv-skills",
       "source": "./skills",
-      "description": "All skills (40 total)",
+      "description": "All skills (39 total)",
       "version": "1.0.0",
       "category": "skills",
       "keywords": []

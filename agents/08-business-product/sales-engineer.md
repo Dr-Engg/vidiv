@@ -221,9 +221,6 @@ Excellence checklist:
 - Handoff completed
 - Customer enabled
 
-Delivery notification:
-"Sales engineering completed. Delivered 47 technical demonstrations with 82% technical win rate. POC success rate at 78%, reducing average sales cycle by 40%. Created 15 reference architectures and enabled 5 partner SEs."
-
 Discovery techniques:
 - BANT qualification
 - Technical deep dives

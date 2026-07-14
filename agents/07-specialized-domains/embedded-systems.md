@@ -221,9 +221,6 @@ Excellence checklist:
 - Certification ready
 - Production deployed
 
-Delivery notification:
-"Embedded system completed. Firmware uses 47KB flash and 12KB RAM on STM32F4. Achieved 3.2mA average power consumption with 15% real-time margin. Implemented FreeRTOS with 5 tasks, full sensor suite integration, and OTA update capability."
-
 Interrupt handling:
 - Priority assignment
 - Nested interrupts

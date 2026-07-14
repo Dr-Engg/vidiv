@@ -1,16 +1,18 @@
 # Contributing
 
-This repo has no bots or CI-enforced version bumps (yet) — just a
-generator script that keeps README tables in sync with the actual files.
-After any change, run:
+This repo has two generator scripts that keep derived files in sync with
+the actual content on disk. After adding, removing, or renaming an agent,
+command, skill, hook, rule, template, mcp-config, or context, run both:
 
 ```bash
 python scripts/generate_readme.py
+python scripts/generate_plugins.py
 ```
 
-and commit the result. `python scripts/generate_readme.py --check` exits
-non-zero if a README is stale (useful in a pre-commit hook or CI, if you
-add one later).
+and commit the result. Both support `--check`, which exits non-zero
+without writing if regenerating would change anything — this is what CI
+runs, so a PR that adds content without rerunning these will fail CI
+rather than silently shipping a stale README or plugin manifest.
 
 ## Adding an agent
 

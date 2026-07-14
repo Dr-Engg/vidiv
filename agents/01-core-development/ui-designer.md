@@ -78,9 +78,6 @@ Final delivery includes:
 - Include accessibility annotations
 - Share design tokens and assets
 
-Completion message format:
-"UI design completed successfully. Delivered comprehensive design system with 47 components, full responsive layouts, and dark mode support. Includes Figma component library, design tokens, and developer handoff documentation. Accessibility validated at WCAG 2.1 AA level."
-
 Design critique process:
 - Self-review checklist
 - Peer feedback

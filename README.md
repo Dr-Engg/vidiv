@@ -14,9 +14,9 @@ This repo is content, not a product: drop what you need into `.claude/`
 ## What's inside
 
 <!-- BEGIN:STATS -->
-- **210** agents across **10** categories
+- **200** agents across **10** categories
 - **42** commands across **8** categories
-- **40** skills
+- **39** skills
 - **20** hook scripts
 - **15** rules
 - **16** MCP config bundles
@@ -46,14 +46,14 @@ categories. Each category folder has its own README with a fuller
 | Category | Agents | Link |
 |---|---|---|
 | Core Development | 17 | [01-core-development](agents/01-core-development/README.md) |
-| Language Specialists | 45 | [02-language-specialists](agents/02-language-specialists/README.md) |
-| Infrastructure | 17 | [03-infrastructure](agents/03-infrastructure/README.md) |
-| Quality & Security | 20 | [04-quality-security](agents/04-quality-security/README.md) |
+| Language Specialists | 39 | [02-language-specialists](agents/02-language-specialists/README.md) |
+| Infrastructure | 16 | [03-infrastructure](agents/03-infrastructure/README.md) |
+| Quality & Security | 19 | [04-quality-security](agents/04-quality-security/README.md) |
 | Data & AI | 20 | [05-data-ai](agents/05-data-ai/README.md) |
 | Developer Experience | 20 | [06-developer-experience](agents/06-developer-experience/README.md) |
 | Specialized Domains | 22 | [07-specialized-domains](agents/07-specialized-domains/README.md) |
-| Business & Product | 20 | [08-business-product](agents/08-business-product/README.md) |
-| Meta & Orchestration | 13 | [09-meta-orchestration](agents/09-meta-orchestration/README.md) |
+| Business & Product | 19 | [08-business-product](agents/08-business-product/README.md) |
+| Meta & Orchestration | 12 | [09-meta-orchestration](agents/09-meta-orchestration/README.md) |
 | Research & Analysis | 16 | [10-research-analysis](agents/10-research-analysis/README.md) |
 
 <!-- END:AGENT_CATEGORIES -->
@@ -83,7 +83,6 @@ Slash commands (`.claude/commands/<category>/<name>.md`), invoked as
 | Skill | Description |
 |---|---|
 | [accessibility-wcag](skills/accessibility-wcag/SKILL.md) | Web accessibility patterns for WCAG 2.2 compliance including ARIA, keyboard navigation, screen readers, and testing |
-| [agentkit-seo](skills/agentkit-seo/SKILL.md) | Route broad or ambiguous AgentKit SEO work to the right module while keeping context scoped. Use when a request spans multiple surfaces, asks for overall digital-presence strategy, involves provider or install architecture, needs agent-context planning, or the correct platform skill is unclear. |
 | [api-design-patterns](skills/api-design-patterns/SKILL.md) | REST API design with resource naming, pagination, versioning, and OpenAPI spec generation |
 | [authentication-patterns](skills/authentication-patterns/SKILL.md) | Authentication and authorization patterns including OAuth2, JWT, RBAC, session management, and PKCE flows |
 | [aws-cloud-patterns](skills/aws-cloud-patterns/SKILL.md) | AWS cloud patterns for Lambda, ECS, S3, DynamoDB, and Infrastructure as Code with CDK/Terraform |

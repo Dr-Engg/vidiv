@@ -39,19 +39,34 @@ copy_tree() {
   echo "Installed $label -> $dest"
 }
 
-if prompt_yn "Install agents (210 files, 10 categories)?" "y"; then
+count_files() {
+  # counts *.md files directly under each immediate subdir of $1, skipping README.md
+  find "$1" -mindepth 2 -maxdepth 2 -name '*.md' ! -name 'README.md' 2>/dev/null | wc -l | tr -d ' '
+}
+
+count_dirs() {
+  find "$1" -mindepth 1 -maxdepth 1 -type d ! -name '.*' 2>/dev/null | wc -l | tr -d ' '
+}
+
+AGENT_COUNT=$(count_files "$REPO_DIR/agents")
+AGENT_CATS=$(count_dirs "$REPO_DIR/agents")
+COMMAND_COUNT=$(count_files "$REPO_DIR/commands")
+CATALOG_COUNT=$(find "$REPO_DIR/tools/catalog" -maxdepth 1 -name '*.md' ! -name 'README.md' 2>/dev/null | wc -l | tr -d ' ')
+SKILLS_COUNT=$(count_dirs "$REPO_DIR/skills")
+
+if prompt_yn "Install agents ($AGENT_COUNT files, $AGENT_CATS categories)?" "y"; then
   copy_tree "$REPO_DIR/agents" "$CLAUDE_DIR/agents" "agents"
 fi
 
-if prompt_yn "Install slash commands (42 files)?" "y"; then
+if prompt_yn "Install slash commands ($COMMAND_COUNT files)?" "y"; then
   copy_tree "$REPO_DIR/commands" "$CLAUDE_DIR/commands" "commands"
 fi
 
-if prompt_yn "Install catalog search commands (/catalog:*)?" "y"; then
+if prompt_yn "Install catalog search commands (/catalog:*, $CATALOG_COUNT files)?" "y"; then
   copy_tree "$REPO_DIR/tools/catalog" "$CLAUDE_DIR/commands/catalog" "catalog commands"
 fi
 
-if prompt_yn "Install skills (40 folders)?" "y"; then
+if prompt_yn "Install skills ($SKILLS_COUNT folders)?" "y"; then
   copy_tree "$REPO_DIR/skills" "$CLAUDE_DIR/skills" "skills"
 fi
 

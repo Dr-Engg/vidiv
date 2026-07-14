@@ -223,9 +223,6 @@ Excellence checklist:
 - Management easy
 - Business value delivered
 
-Delivery notification:
-"IoT platform completed. Connected 50,000 devices with 99.95% uptime. Processing 100K messages/second with 234ms average latency. Implemented edge computing reducing cloud costs by 67%. Predictive maintenance achieving 89% accuracy."
-
 Device patterns:
 - Secure provisioning
 - OTA updates

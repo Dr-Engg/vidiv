@@ -1,7 +1,7 @@
 {
   "name": "vidiv-qa-sec",
   "version": "1.0.0",
-  "description": "Quality & Security agents (20 total) from vidiv",
+  "description": "Quality & Security agents (19 total) from vidiv",
   "author": {
     "name": "vidiv contributors",
     "url": "https://github.com/Dr-Engg/vidiv"
@@ -10,7 +10,6 @@
   "license": "MIT",
   "agents": [
     "./accessibility-specialist.md",
-    "./accessibility-tester.md",
     "./ad-security-reviewer.md",
     "./ai-writing-auditor.md",
     "./architect-reviewer.md",

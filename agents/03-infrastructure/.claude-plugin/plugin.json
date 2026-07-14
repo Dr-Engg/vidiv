@@ -1,7 +1,7 @@
 {
   "name": "vidiv-infra",
   "version": "1.0.0",
-  "description": "Infrastructure agents (17 total) from vidiv",
+  "description": "Infrastructure agents (16 total) from vidiv",
   "author": {
     "name": "vidiv contributors",
     "url": "https://github.com/Dr-Engg/vidiv"
@@ -12,7 +12,6 @@
     "./azure-infra-engineer.md",
     "./cloud-architect.md",
     "./database-admin.md",
-    "./database-administrator.md",
     "./deployment-engineer.md",
     "./devops-engineer.md",
     "./devops-incident-responder.md",

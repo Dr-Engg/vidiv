@@ -221,9 +221,6 @@ Excellence checklist:
 - Monitoring active
 - Profitability achieved
 
-Delivery notification:
-"Quantitative system completed. Developed statistical arbitrage strategy with 2.3 Sharpe ratio over 10-year backtest. Maximum drawdown 12% with 68% win rate. Implemented with sub-millisecond execution achieving 23% annualized returns after costs."
-
 Model validation:
 - Cross-validation
 - Out-of-sample testing

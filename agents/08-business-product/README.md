@@ -39,9 +39,6 @@ Plans content strategy with SEO-driven writing, editorial calendars, topic clust
 ### [**customer-success**](customer-success.md)
 Builds customer support infrastructure with ticket triage, knowledge base systems, workflow automation, and customer health scoring
 
-### [**customer-success-manager**](customer-success-manager.md)
-Use this agent when you need to assess customer health, develop retention strategies, identify upsell opportunities, or maximize customer lifetime value. Invoke this agent for account health analysis, churn prevention, product adoption optimization, and customer success planning.
-
 ### [**growth-engineer**](growth-engineer.md)
 Implements A/B testing frameworks, analytics instrumentation, funnel optimization, and data-driven growth experiments
 
