@@ -29,9 +29,9 @@ rewritten — see `NOTICE.md` for the full removal list. `embedded-systems`
 was kept and refocused on embedded Rust rather than removed. Totals below
 reflect the reduced set.
 
-Status: **50 / 110 done**. Categories `01-core-development` (11/11),
-`02-language-specialists` (13/13), `03-infrastructure` (13/13), and
-`04-quality-security` (12/12) are complete.
+Status: **63 / 110 done**. Categories `01-core-development` (11/11),
+`02-language-specialists` (13/13), `03-infrastructure` (13/13),
+`04-quality-security` (12/12), and `05-data-ai` (13/13) are complete.
 
 ## Legend
 - `[ ]` pending
@@ -108,7 +108,7 @@ Status: **50 / 110 done**. Categories `01-core-development` (11/11),
 - [x] nlp-engineer.md
 - [x] postgres-pro.md
 - [x] prompt-engineer.md
-- [ ] reinforcement-learning-engineer.md
+- [x] reinforcement-learning-engineer.md
 
 ## 06-developer-experience (12)
 - [ ] build-engineer.md
