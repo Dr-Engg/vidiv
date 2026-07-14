@@ -85,10 +85,10 @@ complete.
 - [x] architect-reviewer.md
 - [x] chaos-engineer.md
 - [x] code-reviewer.md
-- [ ] compliance-auditor.md
-- [ ] debugger.md
-- [ ] error-detective.md
-- [ ] penetration-tester.md
+- [x] compliance-auditor.md
+- [x] debugger.md
+- [x] error-detective.md
+- [x] penetration-tester.md
 - [ ] performance-engineer.md
 - [ ] qa-expert.md
 - [ ] security-auditor.md
