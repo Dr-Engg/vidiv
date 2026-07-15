@@ -25,6 +25,8 @@ import json
 import sys
 from pathlib import Path
 
+from install_hooks import substituted_hooks
+
 
 def main():
     if len(sys.argv) != 4:
@@ -39,9 +41,7 @@ def main():
         print(f"{target_path} does not exist -- nothing to uninstall.")
         return 0
 
-    source_text = source_path.read_text(encoding="utf-8")
-    source_text = source_text.replace("${CLAUDE_PLUGIN_ROOT}/scripts", scripts_dir)
-    source_hooks = json.loads(source_text)["hooks"]
+    source_hooks = substituted_hooks(source_path, scripts_dir)
 
     settings = json.loads(target_path.read_text(encoding="utf-8"))
     hooks = settings.get("hooks", {})

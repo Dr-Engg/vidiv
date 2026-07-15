@@ -54,13 +54,22 @@ Add the script to `hooks/scripts/`, then add an entry to `hooks/hooks.json`
 (`type`, `matcher`, `description`, `command`). Run
 `python scripts/validate_hooks.py` before committing — it's what CI runs,
 and it catches a mistyped event name or a `command` pointing at a script
-that doesn't exist in `hooks/scripts/`.
+that doesn't exist in `hooks/scripts/`. If you have an authenticated
+`claude` CLI, also run `python scripts/verify_hooks_live.py` — it
+installs the hooks into a scratch project and proves they fire in a real
+headless session (CI can't do this part; see `hooks/README.md`).
 
 ## Adding a rule, template, or MCP config
 
 Drop a new `.md` (rules/templates) or `.json` (mcp-configs) file into the
 matching folder — no registration step needed, they aren't tracked in the
 generated tables.
+
+For MCP configs specifically: only reference packages that actually
+exist — check with `python scripts/check_freshness.py`, which verifies
+every npm/PyPI package and GitHub reference in the repo against the live
+registries. A scheduled workflow (`freshness.yml`) re-runs it monthly to
+catch references that rot after merging.
 
 ## Style
 

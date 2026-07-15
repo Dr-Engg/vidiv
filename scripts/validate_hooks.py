@@ -6,7 +6,11 @@ Validates hooks/hooks.json and the install_hooks.py merge behavior:
 - every matcher group's "hooks" entries are {"type": "command", ...}
   with a "command" referencing an existing hooks/scripts/* file
 - install_hooks.py, run against a scratch settings.json, produces
-  correct ${CLAUDE_PLUGIN_ROOT} substitution
+  correct ${CLAUDE_PLUGIN_ROOT} substitution, and the substituted
+  script path survives as a single shell token even when the install
+  path contains spaces (the scratch path used here contains one on
+  purpose -- an unquoted substitution broke every hook for install
+  paths like "C:\\Users\\First Last\\...")
 - re-running install_hooks.py against its own output is idempotent
   (no duplicate matcher groups), matching the documented merge behavior
 - install_hooks.py leaves unrelated existing settings.json keys (and
@@ -16,20 +20,22 @@ Validates hooks/hooks.json and the install_hooks.py merge behavior:
   from a settings.json that had no other hooks drops the empty "hooks"
   key rather than leaving it behind
 
-This can't confirm hooks actually *fire* in a live Claude Code session
-(see hooks/README.md's "Verified against a real session" section, which
-documents that as a one-time manual check) -- it catches schema/merge
-regressions mechanically instead, without needing an authenticated
-`claude` CLI in CI.
+This can't confirm hooks actually *fire* in a live Claude Code session --
+scripts/verify_hooks_live.py does that with a real authenticated `claude`
+CLI (run it locally after touching hooks/); this validator catches the
+schema/merge regression class mechanically in CI instead.
 
 Usage: python scripts/validate_hooks.py
 Exit code 0 = clean, 1 = problems found (printed to stderr).
 """
 import json
+import shlex
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from install_hooks import substituted_hooks
 
 ROOT = Path(__file__).resolve().parent.parent
 HOOKS_JSON = ROOT / "hooks" / "hooks.json"
@@ -82,7 +88,10 @@ def run_merge_script(script: Path, scripts_dir_value: str, target: Path) -> subp
 
 
 def check_merge(events: dict, errors: list):
-    scripts_dir_value = "/absolute/scratch/path/scripts"
+    # The space in this path is itself a regression test: an unquoted
+    # substitution produces commands like `node /absolute/scratch path/...`
+    # that silently break every hook on install paths containing spaces.
+    scripts_dir_value = "/absolute/scratch path/scripts"
 
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "settings.json"
@@ -108,17 +117,21 @@ def check_merge(events: dict, errors: list):
         if preexisting_group not in merged.get("hooks", {}).get("PreToolUse", []):
             errors.append("install_hooks.py: pre-existing hook entry was dropped rather than preserved")
 
-        for event, groups in events.items():
+        expected = substituted_hooks(HOOKS_JSON, scripts_dir_value)
+        for event, groups in expected.items():
             merged_groups = merged.get("hooks", {}).get(event, [])
             for group in groups:
-                substituted = json.loads(
-                    json.dumps(group).replace("${CLAUDE_PLUGIN_ROOT}/scripts", scripts_dir_value)
-                )
-                if substituted not in merged_groups:
-                    errors.append(f"install_hooks.py: {event}: expected substituted group not found in merged output: {substituted}")
-                for entry in substituted.get("hooks", []):
-                    if "${CLAUDE_PLUGIN_ROOT}" in entry.get("command", ""):
-                        errors.append(f"install_hooks.py: {event}: unsubstituted placeholder left in command: {entry['command']!r}")
+                if group not in merged_groups:
+                    errors.append(f"install_hooks.py: {event}: expected substituted group not found in merged output: {group}")
+                for entry in group.get("hooks", []):
+                    command = entry.get("command", "")
+                    if "${CLAUDE_PLUGIN_ROOT}" in command:
+                        errors.append(f"install_hooks.py: {event}: unsubstituted placeholder left in command: {command!r}")
+                    if not any(t.startswith(scripts_dir_value + "/") for t in shlex.split(command)):
+                        errors.append(
+                            f"install_hooks.py: {event}: script path is not a single shell token "
+                            f"(missing quoting around a path with spaces?): {command!r}"
+                        )
 
         # Idempotency: running again against the already-merged file must not duplicate groups.
         result2 = run_merge_script(INSTALL_HOOKS_PY, scripts_dir_value, target)

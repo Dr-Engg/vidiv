@@ -24,10 +24,33 @@ repo's matcher-groups are appended to any existing ones in the target
 settings.json, skipping any matcher-group that's already present
 byte-for-byte (so re-running the installer doesn't duplicate entries).
 Every other key in settings.json is left untouched.
+
+The substituted script path is double-quoted in the command, because
+install paths routinely contain spaces (C:\\Users\\First Last\\...) and
+an unquoted `node /path with space/hook.js` silently breaks every hook.
 """
 import json
+import re
 import sys
 from pathlib import Path
+
+PLACEHOLDER = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/scripts(\S*)")
+
+
+def substituted_hooks(source_path: Path, scripts_dir: str) -> dict:
+    """hooks.json's "hooks" dict with every command's
+    ${CLAUDE_PLUGIN_ROOT}/scripts/<file> replaced by the real path,
+    quoted as a single shell token. Shared with uninstall_hooks.py so
+    removal reconstructs exactly what installation added."""
+    hooks = json.loads(source_path.read_text(encoding="utf-8"))["hooks"]
+    for groups in hooks.values():
+        for group in groups:
+            for entry in group.get("hooks", []):
+                if "command" in entry:
+                    entry["command"] = PLACEHOLDER.sub(
+                        lambda m: f'"{scripts_dir}{m.group(1)}"', entry["command"]
+                    )
+    return hooks
 
 
 def main():
@@ -39,9 +62,7 @@ def main():
     scripts_dir = sys.argv[2]
     target_path = Path(sys.argv[3])
 
-    source_text = source_path.read_text(encoding="utf-8")
-    source_text = source_text.replace("${CLAUDE_PLUGIN_ROOT}/scripts", scripts_dir)
-    source_hooks = json.loads(source_text)["hooks"]
+    source_hooks = substituted_hooks(source_path, scripts_dir)
 
     if target_path.exists():
         settings = json.loads(target_path.read_text(encoding="utf-8"))

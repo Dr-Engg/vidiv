@@ -1,9 +1,18 @@
 # Room for Improvement — Path to 10/10
 
-Current rating: **9.9/10**. This document records exactly what's left, with
-verified counts and file lists rather than estimates, so the next pass
-(by a contributor or a future Claude Code session) can pick up without
-re-deriving any of this.
+This document records exactly what's left, with verified counts and file
+lists rather than estimates, so the next pass (by a contributor or a
+future Claude Code session) can pick up without re-deriving any of this.
+
+**Status (2026-07-15)**: every item fixable by editing this repo is
+resolved, including the two structural gaps behind the last honest
+rating deduction — external-reference rot now has automated monthly
+detection (`scripts/check_freshness.py` + `freshness.yml`, which caught
+and led to fixing 6 stale MCP package references on its first run), and
+"hooks verified in a real session" is now a scripted, re-runnable check
+(`scripts/verify_hooks_live.py`, which caught a real installer quoting
+bug on *its* first run). What remains (item 6) needs a decision only the
+repo owner can make, not a code change.
 
 **Language scope narrowed (2026-07)**: the project now supports only
 Python, JavaScript/TypeScript (incl. React/Vue/Angular/Svelte/Next.js/
@@ -21,6 +30,16 @@ details in `NOTICE.md`. The agent count below reflects this reduced set.
   modes wired into CI; `validate_frontmatter.py` enforces `name`,
   `description`, `tools`, and `model`; `validate_plugins.py` checks every
   manifest reference resolves to a real file.
+- Freshness: `check_freshness.py` verifies every npm/PyPI package in
+  `mcp-configs/` and every `uses: owner/repo@ref` action reference
+  (workflows and content examples) against the live registries, with a
+  `--self-test` proving the failure path detects fakes; `freshness.yml`
+  re-runs it monthly plus on manual dispatch, so external references
+  can't rot silently between commits.
+- Live-session verification: `verify_hooks_live.py` proves hooks
+  installed via the raw-file path actually fire in a real headless
+  `claude` session (canary marker files per event, plus a no-hook-crashed
+  assertion) — runnable by anyone with an authenticated CLI.
 - Installers (`install.sh`/`install.ps1`) compute file counts at runtime,
   are safe (no destructive ops), and support dry-run.
 - Attribution (`NOTICE.md`) is rigorous and self-consistent, including a
@@ -208,43 +227,46 @@ This closes the full coverage gap — every file in `agents/`, `rules/`,
 `commands/` has now been read in full at least once, with every real
 defect found fixed rather than just flagged.
 
-## 4. No automated end-to-end smoke test — PARTIALLY RESOLVED (2026-07)
+## 4. No automated end-to-end smoke test — RESOLVED (2026-07-15)
 
-`hooks/README.md` states the hooks schema and installer merge were
-"verified against a real session" — that was (and still is) a one-time
-manual verification (a human/agent ran `claude --debug hooks` once), not
-something CI re-checks on every change. Actually re-running that check
-in CI would require an authenticated `claude` CLI in GitHub Actions
-(API key secret, headless invocation, session flakiness) — scoped and
-rejected as disproportionate to what it buys.
+Two layers now cover what this item worried about.
 
-What *is* automatable without the live CLI is the regression class this
-item actually worried about: a future edit to `hooks/hooks.json` or
-`scripts/install_hooks.py` silently breaking the schema or the merge.
-`scripts/validate_hooks.py` (wired into `ci.yml`) now checks, on every
-push/PR:
+**In CI, on every push/PR** (`scripts/validate_hooks.py`, wired into
+`ci.yml`): every event name in `hooks.json` is one Claude Code actually
+recognizes; every hook entry is `{"type": "command", ...}` referencing a
+`hooks/scripts/*` file that exists; `install_hooks.py` against a scratch
+`settings.json` substitutes `${CLAUDE_PLUGIN_ROOT}/scripts` correctly,
+leaves no placeholders, preserves unrelated settings, is idempotent on
+re-run, and round-trips cleanly through `uninstall_hooks.py`. The
+scratch path deliberately contains a space, with a `shlex` token
+assertion — see below for why. Verified to actually catch regressions:
+renaming an event to `NotAnEvent` makes it exit 1 with that diagnostic,
+and removing the path quoting fails the token assertion.
 
-- every event name in `hooks.json` is one Claude Code actually
-  recognizes (catches typos like a stray `NotAnEvent`)
-- every hook entry is `{"type": "command", ...}` referencing a
-  `hooks/scripts/*` file that actually exists
-- running `install_hooks.py` against a scratch `settings.json` correctly
-  substitutes `${CLAUDE_PLUGIN_ROOT}/scripts` and leaves no unsubstituted
-  placeholders
-- unrelated existing `settings.json` keys and pre-existing hook entries
-  survive the merge untouched
-- re-running `install_hooks.py` against its own output is idempotent
-  (no duplicate matcher groups), matching the documented merge behavior
+**Locally, against a real session** (`scripts/verify_hooks_live.py`):
+installs the hooks into a scratch project through the same
+`install_hooks.py` path the installers use, runs a real headless
+`claude -p` session there, and asserts (a) canary hooks on every
+print-mode-reachable event (SessionStart, UserPromptSubmit, Stop,
+SessionEnd) left disk evidence of firing, (b) no repo hook script was
+reported as failed by Claude Code, and (c) the session completed
+normally. This replaced the previous one-time manual verification with
+something anyone with an authenticated CLI can re-run; last run
+2026-07-15 (Claude Code 2.1.210, Windows), all green.
 
-Verified to actually catch regressions, not just pass trivially: renaming
-an event to `NotAnEvent` in a scratch copy of `hooks.json` makes the
-script exit 1 with that exact diagnostic.
+The live check proved its worth immediately: its first run caught
+`install_hooks.py` substituting the scripts path into hook commands
+*unquoted*, silently breaking every hook for install paths containing a
+space (`C:\Users\First Last\...`) — a bug the one-time manual check had
+missed, presumably because it ran from a space-free path. Fixed by
+quoting the substituted path (install, uninstall, and validator updated
+together so the round-trip stays exact).
 
-What remains open: nothing in CI proves hooks *fire* inside a real
-Claude Code session — that still rests on the one-time manual check
-`hooks/README.md` documents. Closing that gap fully would need Claude
-Code available and authenticated in CI, which is a plan/infra decision
-rather than a code change (same category as item 6 below).
+Running the live check *in CI* would still need an authenticated
+`claude` CLI in GitHub Actions — still scoped and rejected as
+disproportionate, and no longer load-bearing now that the check is
+scripted, documented, and cheap to re-run locally (one short haiku
+turn).
 
 ## 5. `mcp-configs/` credential placeholders — RESOLVED (2026-07)
 

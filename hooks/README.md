@@ -23,24 +23,37 @@ project they're installed in — this is by design (session continuity and
 a daily learning log meant to span all your projects), but worth knowing
 if you only expected project-local effects from a project-scoped install.
 
-## Verified against a real session
+## Verified against a real session — scripted and re-runnable
 
-This hooks.json schema and the installer's settings.json merge were
-verified by actually installing into a scratch project and running a
-real `claude` session with `--debug hooks`, confirming SessionStart,
-UserPromptSubmit, PreToolUse, Stop, and SessionEnd hooks all fire
-correctly end-to-end — not just checked for syntax validity.
+`scripts/verify_hooks_live.py` installs this hooks.json into a scratch
+project via `install_hooks.py` (the exact path the installers use) and
+runs a real headless `claude -p` session there, asserting that every
+print-mode-reachable event's hooks actually fire (SessionStart,
+UserPromptSubmit, Stop, SessionEnd — via canary hooks that leave disk
+evidence) and that none of this repo's hook scripts crash when Claude
+Code executes them. Run it locally after touching `hooks.json`,
+`hooks/scripts/`, or the install/uninstall scripts; it needs an
+authenticated `claude` CLI, which is why it isn't in CI. Last verified:
+2026-07-15, Claude Code 2.1.210, Windows.
 
-That live-session run was a one-time manual check, not something CI
-repeats on every change (doing so would need an authenticated `claude`
-CLI in CI). What CI *does* re-check on every push/PR, via
-`scripts/validate_hooks.py`, is the regression class most likely to
-actually recur: every event name in `hooks.json` is one Claude Code
-recognizes, every `command` references a script that exists in
-`hooks/scripts/`, and `install_hooks.py`'s merge into `settings.json` —
-substitution, idempotency, and preservation of unrelated existing
-settings — behaves as documented above. It also verifies the reverse
-direction: `scripts/uninstall_hooks.py` (used by
-`uninstall.sh`/`uninstall.ps1`) removes exactly the matcher-groups the
-installer added, so an install → uninstall round-trip restores your
-prior `settings.json`.
+This check earns its keep: on its first run it caught a real installer
+bug the previous one-time manual verification had missed —
+`install_hooks.py` substituted the scripts path into hook commands
+unquoted, which silently broke *every* hook for install paths containing
+a space (e.g. `C:\Users\First Last\...`). The path is now quoted, and
+`scripts/validate_hooks.py` uses a space-containing scratch path so the
+regression class stays covered in CI.
+
+What CI re-checks on every push/PR, via `scripts/validate_hooks.py`, is
+the mechanical regression class: every event name in `hooks.json` is one
+Claude Code recognizes, every `command` references a script that exists
+in `hooks/scripts/`, and `install_hooks.py`'s merge into `settings.json`
+— substitution (including the quoting above), idempotency, and
+preservation of unrelated existing settings — behaves as documented. It
+also verifies the reverse direction: `scripts/uninstall_hooks.py` (used
+by `uninstall.sh`/`uninstall.ps1`) removes exactly the matcher-groups
+the installer added, so an install → uninstall round-trip restores your
+prior `settings.json`. (One consequence of the quoting fix: an install
+made with a pre-fix version won't byte-match what the current
+uninstaller reconstructs — re-run the installer once before
+uninstalling, or remove the old entries by hand.)
