@@ -5,14 +5,9 @@
       "args": ["kubectl-mcp-server"],
       "description": "270+ Kubernetes management tools: pods, deployments, services, helm, networking, RBAC, and cluster operations."
     },
-    "kubectl-app": {
-      "command": "npx",
-      "args": ["-y", "kubectl-mcp-app"],
-      "description": "8 interactive UI dashboards for Kubernetes: pods, logs, deployments, helm, cluster, cost, events, network."
-    },
     "docker": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-docker"],
+      "command": "uvx",
+      "args": ["mcp-server-docker"],
       "description": "Manage Docker containers, images, volumes, and networks for local development and testing."
     },
     "github": {

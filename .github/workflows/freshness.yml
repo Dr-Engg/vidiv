@@ -1,0 +1,32 @@
+name: Freshness
+
+# External facts (npm/PyPI package names in mcp-configs, GitHub Actions
+# refs in workflows and content examples) rot without any commit to this
+# repo — so this runs on a schedule, not per-push, where a registry
+# hiccup would fail unrelated changes. Manual dispatch for on-demand runs.
+
+on:
+  schedule:
+    - cron: "23 5 4 * *" # monthly, 4th at 05:23 UTC
+  workflow_dispatch:
+
+jobs:
+  external-references:
+    name: External references still resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Checker self-test (failure path detects fakes)
+        run: python scripts/check_freshness.py --self-test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: npm / PyPI / GitHub references resolve
+        run: python scripts/check_freshness.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

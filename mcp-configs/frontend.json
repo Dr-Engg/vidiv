@@ -35,8 +35,8 @@
       "description": "Manage PRs, review UI changes, and track frontend-related issues."
     },
     "fetch": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
       "description": "Fetch component library docs, MDN references, and CSS specification details."
     }
   }

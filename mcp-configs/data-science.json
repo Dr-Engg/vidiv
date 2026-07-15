@@ -6,8 +6,8 @@
       "description": "Create, edit, and execute Jupyter notebook cells. Manage kernels and inspect outputs."
     },
     "sqlite": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-sqlite", "/path/to/analysis.db"],
+      "command": "uvx",
+      "args": ["mcp-server-sqlite", "--db-path", "/path/to/analysis.db"],
       "description": "Query SQLite databases for local data exploration, schema inspection, and ad-hoc analytics."
     },
     "postgres": {
@@ -24,8 +24,8 @@
       "description": "Read CSV, Parquet, and JSON data files. Write processed outputs and reports."
     },
     "fetch": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
       "description": "Fetch datasets from public APIs, download documentation, and access data catalogs."
     },
     "memory": {

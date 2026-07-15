@@ -35,8 +35,8 @@
       "description": "Browser automation for testing UI, taking screenshots, and verifying rendered output."
     },
     "fetch": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
       "description": "Fetch web pages and API documentation, convert HTML to markdown for analysis."
     },
     "memory": {

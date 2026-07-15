@@ -118,6 +118,21 @@ the merged content itself (not just the merge/dedup tooling):
   providers" figure in `llm-cost.json`) that had already drifted from
   their live upstream sources, following the same pattern as the earlier
   `styleseed` fix above.
+- **`mcp-configs/` second pass, this time mechanical (2026-07-15).** A
+  new registry checker (`scripts/check_freshness.py`, run monthly by the
+  `freshness.yml` workflow) verified every npm/PyPI package and GitHub
+  reference in the repo against the live registries and caught six more
+  stale entries the manual audit above had missed:
+  `@modelcontextprotocol/server-fetch` and
+  `@modelcontextprotocol/server-sqlite` are Python servers, not npm
+  packages (corrected to `uvx mcp-server-fetch` / `uvx mcp-server-sqlite`
+  across nine bundle files); `@modelcontextprotocol/server-docker` was
+  never published (corrected to the community `mcp-server-docker` on
+  PyPI); `awslabs.aws-mcp-server` doesn't exist (corrected to
+  `awslabs.aws-api-mcp-server`); and `kubectl-mcp-app` exists on no
+  registry and its "8 interactive UI dashboards" description matched no
+  findable project, so the entry was removed from `kubernetes.json`
+  rather than replaced with a guess.
 - **`rules/` C#/.NET coverage gap fixed.** `naming.md`,
   `coding-style.md`, and `dependency-management.md` covered every
   in-scope language except C#/.NET despite it being one of the six kept

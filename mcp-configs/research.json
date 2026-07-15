@@ -6,8 +6,8 @@
       "description": "Search scientific papers with full-text experimental data via BGPT. 50 free searches, no API key needed."
     },
     "fetch": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
       "description": "Fetch web pages, documentation, and research resources as markdown."
     },
     "memory": {

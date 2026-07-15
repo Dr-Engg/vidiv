@@ -17,8 +17,8 @@
       "description": "Read and write strategy files, portfolio configs, and analysis outputs."
     },
     "fetch": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
       "description": "Fetch blockchain explorer data, protocol documentation, and governance proposals."
     },
     "memory": {

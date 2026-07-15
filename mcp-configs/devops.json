@@ -2,7 +2,7 @@
   "mcpServers": {
     "aws": {
       "command": "uvx",
-      "args": ["awslabs.aws-mcp-server"],
+      "args": ["awslabs.aws-api-mcp-server"],
       "env": {
         "AWS_PROFILE": "default",
         "AWS_REGION": "us-east-1"
@@ -10,9 +10,9 @@
       "description": "Manage AWS resources: EC2, S3, Lambda, ECS, RDS, CloudFormation, and IAM."
     },
     "docker": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-docker"],
-      "description": "Build, run, and manage Docker containers, images, volumes, and networks."
+      "command": "uvx",
+      "args": ["mcp-server-docker"],
+      "description": "Manage Docker containers, images, volumes, and networks."
     },
     "github": {
       "command": "npx",
