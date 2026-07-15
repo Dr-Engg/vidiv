@@ -166,10 +166,17 @@ flagged:
   the premise was wrong, not just an unbuilt file. Reframed both as
   prompted workflows instead, with a pointer to
   `commands/documentation/memory-bank.md` for anyone who wants an
-  actual installable command. (Soft note, not fixed: `ci-cd-pipelines`
-  and `devops-automation` share a near-identical GitHub Actions example —
-  duplicated content, not a fabrication; lower priority than the fixes
-  above.)
+  actual installable command. (The soft note previously recorded here —
+  `ci-cd-pipelines` and `devops-automation` sharing a near-identical
+  GitHub Actions lint/test/deploy example — was resolved 2026-07.
+  The duplicated workflow in `devops-automation` also contradicted the
+  skill's own GitOps section by ending in a push-based `./deploy.sh`;
+  it was replaced with a build → push-image → bump-manifests pipeline
+  that feeds its ArgoCD flow and holds no cluster credentials, the
+  frontmatter description was re-scoped to match, and the two skills
+  now cross-reference each other's territory in their opening
+  paragraphs — the same de-duplication pattern applied to
+  `refactoring/cleanup.md`/`dead-code.md` below.)
 - **`commands/` (all 42 files, in three parallel batches)**: the large
   majority clean — real tool invocations (`gh`, `git`, `docker`,
   `kubectl`, per-language test/lint/audit commands), no fabricated

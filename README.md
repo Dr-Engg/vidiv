@@ -92,7 +92,7 @@ Slash commands (`.claude/commands/<category>/<name>.md`), invoked as
 | [data-engineering](skills/data-engineering/SKILL.md) | Data engineering patterns for ETL pipelines, data warehousing, Apache Spark, and data quality validation |
 | [database-optimization](skills/database-optimization/SKILL.md) | Query optimization, indexing strategies, and database performance tuning for PostgreSQL and MySQL |
 | [deep-dive](skills/deep-dive/SKILL.md) | Claude-native deep research using DAG-based query planning, parallel subagent execution, and gap-driven iteration. No external API needed. |
-| [devops-automation](skills/devops-automation/SKILL.md) | CI/CD pipeline design with GitHub Actions, Docker, Kubernetes, Helm, and GitOps patterns |
+| [devops-automation](skills/devops-automation/SKILL.md) | Containerized delivery pipeline - Docker multi-stage builds, image push, Kubernetes manifests, Helm charts, and ArgoCD GitOps |
 | [django-patterns](skills/django-patterns/SKILL.md) | Django architecture patterns including DRF, ORM optimization, signals, middleware, and project structure |
 | [docker-best-practices](skills/docker-best-practices/SKILL.md) | Docker best practices including multi-stage builds, compose patterns, image optimization, and security |
 | [frontend-excellence](skills/frontend-excellence/SKILL.md) | Modern frontend patterns for React Server Components, performance optimization, and Core Web Vitals |

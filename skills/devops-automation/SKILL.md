@@ -1,66 +1,72 @@
 ---
 name: devops-automation
-description: CI/CD pipeline design with GitHub Actions, Docker, Kubernetes, Helm, and GitOps patterns
+description: Containerized delivery pipeline - Docker multi-stage builds, image push, Kubernetes manifests, Helm charts, and ArgoCD GitOps
 ---
 
 # DevOps Automation
 
-This is the end-to-end shape of a deploy pipeline: build and test in CI, package as a container, describe the desired cluster state as manifests/Helm, and let GitOps continuously reconcile the cluster to match Git. Each stage below is one link in that chain.
+This is the delivery chain that starts where CI's test signal ends: package the build as a container image, push it to a registry, describe the desired cluster state as manifests/Helm, and let GitOps continuously reconcile the cluster to match Git. For the CI stage itself — lint/test job graphs, parallelization trade-offs, matrix builds, GitLab CI, flake handling — see the ci-cd-pipelines skill; this skill covers everything from the image build onward.
 
-## GitHub Actions Workflow
+## GitHub Actions: Build, Push, Release via Git
 
 ```yaml
-name: CI/CD
+name: Release
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
-  lint:
+  build-push:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: 'npm' }
-      - run: npm ci
-      - run: npm run lint
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-  test:
+  release:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [20, 22]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: ${{ matrix.node-version }}, cache: 'npm' }
-      - run: npm ci
-      - run: npm test -- --coverage
-      - uses: actions/upload-artifact@v4
-        with: { name: coverage-${{ matrix.node-version }}, path: coverage/ }
-
-  deploy:
-    runs-on: ubuntu-latest
-    needs: [lint, test]
-    if: github.ref == 'refs/heads/main'
+    needs: build-push
     environment: production
     steps:
       - uses: actions/checkout@v4
-      - run: ./deploy.sh
+        with:
+          repository: org/k8s-manifests
+          token: ${{ secrets.MANIFESTS_TOKEN }}
+      - name: Point production at the new image
+        run: |
+          yq -i '.image.tag = "${{ github.sha }}"' apps/api-server/values-production.yaml
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git commit -am "api-server: release ${{ github.sha }}"
+          git push
 ```
 
 Key points:
-- `concurrency` cancels a still-running CI for a commit that's already been superseded by a newer push to the same ref
-- `lint` and `test` run independently (no `needs` between them); only `deploy` waits on both, since that's the only point where you actually need both signals before proceeding
-- Dependency caching comes from `setup-node`'s built-in `cache` option, not a hand-rolled cache step
-- `environment: production` is what makes GitHub enforce any configured protection rules (required reviewers, wait timers) on `deploy`
-- The version matrix in `test` catches Node-version-specific regressions before they ship, at the cost of running the test suite twice per push
+- The pipeline ends at a Git commit, not a cluster operation — no `kubectl`, no `helm upgrade`, no cluster credentials in CI at all. ArgoCD (below) sees the manifests change and converges the cluster toward it; a compromised CI job can *propose* a rollout but can't touch production directly.
+- The image tag is the commit SHA: immutable, and traceable from any running pod back to the exact source that built it.
+- `environment: production` puts GitHub's protection rules (required reviewers, wait timers) in front of `release`, so approval happens before the commit that triggers the rollout — the GitOps equivalent of a deploy gate. `cancel-in-progress` is safe on this pipeline for the same structural reason: a "deploy" here is only a Git commit, so cancelling mid-run leaves nothing half-applied to a cluster.
+- `MANIFESTS_TOKEN` is a fine-scoped PAT or GitHub App token with write access to the manifests repo only — the default `GITHUB_TOKEN` is scoped to the current repo and can't push elsewhere.
+- `cache-from`/`cache-to: type=gha` persists Docker layer cache between runs, so an unchanged `npm ci` layer is a cache hit instead of a rebuild.
+- In a real setup, lint/test jobs gate `build-push` via `needs:` — that job graph and its trade-offs are the ci-cd-pipelines skill's territory.
 
 ## Docker Multi-Stage Build
 
@@ -231,11 +237,10 @@ Alerting starting points: error rate > 1% over 5m, p99 latency > 2s over 10m, me
 
 ## Pipeline Best Practices
 
-1. Keep CI under ~10 minutes — parallelize independent jobs and cache aggressively; every minute added is a minute of context-switch risk for whoever's waiting on the result
-2. Run lint/typecheck before or alongside tests, never after — they're cheaper and catch a large class of failures before spending time on a full test run
-3. Use ephemeral, per-PR preview environments so review happens against a running system, not just a diff
-4. Pin third-party Action versions to a commit SHA, not a mutable tag — a compromised tag is a supply-chain attack vector. GitHub's own `actions/*` (as used above) are the usual exception: tracked by major-version tag with Dependabot auto-updating the pin, since GitHub itself vouches for that namespace. Treat any non-GitHub marketplace action as untrusted until it's pinned to a full SHA
-5. Store secrets in the CI platform's secret store, never in workflow files
-6. Use OIDC federation for cloud provider auth instead of long-lived access keys checked into CI config
-7. Tag images with the git SHA (or a semantic version resolved from it), never `latest` — the same rule the Helm chart's `values.yaml` follows above
-8. Run image vulnerability scans (Trivy, Snyk, Grype) in CI, before a build is pushed to a registry
+1. Keep the CI stage that gates image builds fast and parallel — job-graph design, caching strategy, and matrix trade-offs are covered in the ci-cd-pipelines skill
+2. Use ephemeral, per-PR preview environments so review happens against a running system, not just a diff
+3. Pin third-party Action versions to a commit SHA, not a mutable tag — a compromised tag is a supply-chain attack vector. GitHub's own `actions/*` and Docker's `docker/*` (as used above) are the usual exceptions: tracked by major-version tag with Dependabot auto-updating the pin, since those vendors vouch for their namespaces. Treat any other marketplace action as untrusted until it's pinned to a full SHA
+4. Store secrets in the CI platform's secret store, never in workflow files
+5. Use OIDC federation for cloud provider auth instead of long-lived access keys checked into CI config
+6. Tag images with the git SHA (or a semantic version resolved from it), never `latest` — the same rule the Helm chart's `values.yaml` follows above
+7. Run image vulnerability scans (Trivy, Snyk, Grype) in CI, before a build is pushed to a registry

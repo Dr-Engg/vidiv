@@ -5,6 +5,8 @@ description: CI/CD pipeline patterns for GitHub Actions, GitLab CI, testing stra
 
 # CI/CD Pipelines
 
+This skill covers the CI job graph itself — lint/test/deploy ordering, parallelization trade-offs, caching, matrix builds, and flake handling — on GitHub Actions and GitLab CI. For what happens after the tests pass in a containerized setup (image build and push, Kubernetes manifests, Helm, ArgoCD GitOps), see the devops-automation skill.
+
 ## GitHub Actions Workflow
 
 ```yaml
