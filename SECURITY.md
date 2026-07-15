@@ -38,13 +38,13 @@ references (report those upstream instead).
 This repo doesn't use version tags for security-fix backporting — fixes
 land on `master` and are expected to be picked up on next install/update.
 
-## Automated scanning caveat
+## Automated scanning
 
-`.github/workflows/codeql.yml` runs CodeQL on every push, but its results
-upload is currently a no-op: this repo is private on GitHub Free, and
-code scanning (GitHub Advanced Security) isn't available for private
-repos on that plan. The analysis still runs (so a real crash in the
-workflow itself would still surface), but findings won't appear in the
-Security tab until this repo is made public or moved to a plan that
-includes GHAS. The same plan restriction is why branch protection isn't
-enabled on `master` yet either.
+`.github/workflows/codeql.yml` runs CodeQL on every push, with findings
+uploaded to this repo's Security tab (available since the repo went
+public on 2026-07-15 — code scanning is free for public repos).
+`master` is protected: force pushes and deletions are blocked, and the
+CI validation job is a required status check. A scheduled workflow
+(`freshness.yml`) additionally re-verifies monthly that every external
+package and action reference this repo asserts still resolves on its
+registry.

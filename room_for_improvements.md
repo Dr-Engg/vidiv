@@ -283,17 +283,18 @@ is an obvious placeholder pattern (`<your-github-pat>`,
 `postgresql://user:password@localhost...` connection string) — none is a
 real or real-looking leaked credential. No action needed.
 
-## 6. Environmental blockers (not fixable by editing files)
+## 6. Environmental blockers — RESOLVED (2026-07-15)
 
-`SECURITY.md` already documents these honestly, repeating here only so
-this file is a complete picture of what's between the repo and a
-"perfect" security posture:
+Both items needed a repo-owner decision rather than a code change, and
+the owner made it: the repo is now **public**.
 
-- CodeQL results don't appear in the Security tab because this repo is
-  private on GitHub Free (no GHAS). Fix requires making the repo public
-  or upgrading the plan — a product/billing decision, not a code change.
-- Branch protection on `master` isn't enabled, for the same plan reason.
+- CodeQL results now upload to the Security tab (code scanning is free
+  for public repos; the workflow had been running all along, only the
+  upload was a no-op while private).
+- Branch protection is enabled on `master`: force pushes and deletions
+  blocked for everyone, the CI "Validate repo integrity" job is a
+  required status check, with `enforce_admins` off so the maintainer's
+  direct-push workflow keeps working.
 
-These aren't included in the 9.9/10 vs 10/10 gap assessment above since
-they're outside what a content/code change can address, but a fully
-"perfect" repo posture would need them resolved too.
+`SECURITY.md`'s "Automated scanning caveat" section was rewritten to
+describe the active posture instead of the limitation.
