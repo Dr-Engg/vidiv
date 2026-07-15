@@ -1,15 +1,34 @@
 # vidiv
 
+**Agents, slash commands, skills, hooks, rules, and MCP configs for
+[Claude Code](https://claude.com/claude-code) — three community catalogs
+merged into one deduplicated set, audited file-by-file, and kept accurate
+by CI.**
+
 [![CI](https://github.com/Dr-Engg/vidiv/actions/workflows/ci.yml/badge.svg)](https://github.com/Dr-Engg/vidiv/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Dr-Engg/vidiv/actions/workflows/codeql.yml/badge.svg)](https://github.com/Dr-Engg/vidiv/actions/workflows/codeql.yml)
+[![Freshness](https://github.com/Dr-Engg/vidiv/actions/workflows/freshness.yml/badge.svg)](https://github.com/Dr-Engg/vidiv/actions/workflows/freshness.yml)
+[![License: MIT](https://img.shields.io/github/license/Dr-Engg/vidiv)](LICENSE)
 
-A combined, deduplicated toolkit of agents, slash commands, skills, hooks,
-rules, and configs for [Claude Code](https://claude.com/claude-code) —
-merged from three community projects into one installable set, packaged as
-a Claude Code plugin marketplace.
+This repo is content, not a product: install the pieces you want as
+Claude Code plugins, or drop the raw files into `.claude/`, and start
+using them. Every table below is generated from the files on disk and
+checked in CI, so what you read here is what's actually in the repo.
 
-This repo is content, not a product: drop what you need into `.claude/`
-(or install everything as plugins) and start using it.
+## Quick start
+
+In any Claude Code session:
+
+```
+/plugin marketplace add Dr-Engg/vidiv
+/plugin install vidiv-skills
+```
+
+Each agent category is its own plugin (`vidiv-core-dev`, `vidiv-infra`,
+`vidiv-qa-sec`, ...), alongside the `vidiv-commands`, `vidiv-skills`,
+`vidiv-hooks`, `vidiv-rules`, `vidiv-mcp-configs`, and `vidiv-catalog`
+bundles — install only what you'll use. Prefer plain files over plugins?
+See [Install](#install) for the scripted raw-file route.
 
 ## What's inside
 
@@ -28,18 +47,39 @@ Plus: 5 context-mode files (`contexts/`), 7 CLAUDE.md project templates
 `/catalog:*` set of slash commands for searching all of the above from
 inside a session.
 
-All of the tables below are generated — never hand-edit content between
-`<!-- BEGIN:X -->` / `<!-- END:X -->` markers. Run this after adding or
-editing anything:
+## How this stays accurate
 
-```bash
-python scripts/generate_readme.py
-```
+Catalogs like this usually rot: package names go stale, docs drift from
+content, and impressive-sounding claims never get checked. This repo
+treats that as an engineering problem:
+
+- **Generated docs** — every table in this README and the category
+  READMEs is generated from the files on disk; CI fails any change where
+  regenerating would produce a different result.
+- **Validators on every push** — agent/skill frontmatter shape, plugin
+  manifest references, and the hooks schema + installer merge (with a
+  regression test for the paths-with-spaces installer bug a live session
+  caught).
+- **Monthly freshness checks** — a scheduled workflow re-verifies that
+  every npm/PyPI package in `mcp-configs/` and every `uses:` action
+  reference still resolves on its live registry, because external facts
+  rot without any commit happening. Its first run caught six stale
+  package references; all fixed.
+- **Verified against a real session** — the hooks aren't just
+  schema-checked: `scripts/verify_hooks_live.py` installs them into a
+  scratch project and proves they fire in an actual headless `claude`
+  run (see `hooks/README.md`).
+- **Audited content** — every file has been read in full at least once,
+  with fabricated metrics, nonexistent packages, and contradictory
+  guidance fixed rather than flagged. `NOTICE.md` documents each
+  correction.
+- **CodeQL + SonarCloud** — static analysis on the executable parts
+  (hook scripts, installers, tooling).
 
 ## Agents
 
-176 subagent definitions (`.claude/agents/`-droppable), organized into 10
-categories. Each category folder has its own README with a fuller
+Subagent definitions (`.claude/agents/`-droppable), organized by
+category. Each category folder has its own README with a fuller
 "when to use" guide.
 
 <!-- BEGIN:AGENT_CATEGORIES -->
@@ -125,21 +165,19 @@ Slash commands (`.claude/commands/<category>/<name>.md`), invoked as
 
 ## Hooks
 
-`hooks/hooks.json` wires 20 scripts (mostly Node.js, one Python) into
+`hooks/hooks.json` wires a set of Node.js (plus one Python) scripts into
 Claude Code's lifecycle events (PreToolUse, PostToolUse, SessionStart,
-Stop, etc.) — secret scanning, lint/type-check on edit, commit guards,
-dev-server safety, and more. See `hooks/README.md` (if present) or
-`hooks/hooks.json` directly for the full list.
+Stop, ...) — secret scanning, lint/type-check on edit, commit guards,
+dev-server safety, and more. See [hooks/README.md](hooks/README.md) for
+the full list and for how the pipeline is verified against a real
+session.
 
 ## Rules, templates, MCP configs, contexts, examples
 
-- `rules/` — 15 standalone topical rules (security, testing, git workflow, ...) to drop in `.claude/rules/` or reference from your `CLAUDE.md`.
+- `rules/` — standalone topical rules (security, testing, git workflow, ...) to drop in `.claude/rules/` or reference from your `CLAUDE.md`.
 - `templates/claude-md/` — starter `CLAUDE.md` files for different project shapes.
-- `templates/project-starters/` — project scaffolding docs (currently
-  empty — its one file was removed as off-topic third-party
-  self-promotion unrelated to this repo, see `NOTICE.md`; open to real
-  scaffolding-doc contributions per `CONTRIBUTING.md`).
-- `mcp-configs/` — 16 themed MCP server bundles (devops, security, finance, etc.) — fill in the placeholder credentials before use.
+- `templates/project-starters/` — project scaffolding docs (currently empty; contributions welcome per `CONTRIBUTING.md` — `NOTICE.md` explains why its predecessor was removed).
+- `mcp-configs/` — themed MCP server bundles (devops, security, finance, ...) — fill in the placeholder credentials before use.
 - `contexts/` — 5 "mode" files (dev/review/research/debug/deploy).
 - `examples/` — worked walkthroughs, including a multi-agent pipeline example.
 
@@ -147,7 +185,7 @@ dev-server safety, and more. See `hooks/README.md` (if present) or
 
 `tools/catalog/` provides `/catalog:search`, `/catalog:list`, and
 `/catalog:fetch` — browse everything in this repo without leaving Claude
-Code. Install it like any other command set (see below).
+Code. Install it like any other command set.
 
 ## Install
 
@@ -184,5 +222,8 @@ content came from which upstream project and under what license.
 
 ## Contributing
 
-See `CONTRIBUTING.md` for where new agents/commands/skills/hooks go, and
-remember to run `python scripts/generate_readme.py` before committing.
+See `CONTRIBUTING.md` for where new agents/commands/skills/hooks go and
+which validators to run. One rule matters everywhere: content between
+`<!-- BEGIN:X -->` / `<!-- END:X -->` markers is generated — edit the
+underlying files and run `python scripts/generate_readme.py` instead of
+editing the tables.
