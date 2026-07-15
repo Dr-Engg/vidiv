@@ -47,6 +47,10 @@ USES_RE = re.compile(
     r"uses:\s*([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)((?:/[A-Za-z0-9_.-]+)*)@([A-Za-z0-9_./-]+)"
 )
 
+# Documentation placeholders, not external facts — `uses: owner/repo@ref`
+# in prose explaining the syntax can't rot and shouldn't be checked.
+PLACEHOLDER_OWNERS = {"owner", "org", "your-org", "example", "myorg"}
+
 
 def http_status(url, token=None):
     """GET the URL, return the HTTP status code. Retries once on a
@@ -208,6 +212,9 @@ def main():
     for key, sources in gh_extra.items():
         gh_refs.setdefault(key, set()).update(sources)
     for (repo, ref), sources in sorted(gh_refs.items()):
+        if repo.split("/")[0].lower() in PLACEHOLDER_OWNERS:
+            skipped.append(f"placeholder ref, nothing to rot: {repo}@{ref} ({', '.join(sorted(sources))})")
+            continue
         exists = check_gh_ref(repo, ref, token)
         srcs = ", ".join(sorted(sources))
         print(f"{'OK  ' if exists else 'FAIL'} gh   {repo}@{ref}  ({srcs})")
