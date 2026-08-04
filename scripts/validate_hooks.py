@@ -4,7 +4,10 @@ Validates hooks/hooks.json and the install_hooks.py merge behavior:
 - hooks.json is well-formed and every event name is one Claude Code
   actually recognizes
 - every matcher group's "hooks" entries are {"type": "command", ...}
-  with a "command" referencing an existing hooks/scripts/* file
+  with a "command" referencing an existing hooks/scripts/* file, whose
+  path stays a single shell token once ${CLAUDE_PLUGIN_ROOT} expands
+  (the plugin install runs these commands verbatim, and plugin roots
+  contain spaces as readily as install paths do)
 - install_hooks.py, run against a scratch settings.json, produces
   correct ${CLAUDE_PLUGIN_ROOT} substitution, and the substituted
   script path survives as a single shell token even when the install
@@ -43,6 +46,9 @@ SCRIPTS_DIR = ROOT / "hooks" / "scripts"
 INSTALL_HOOKS_PY = ROOT / "scripts" / "install_hooks.py"
 UNINSTALL_HOOKS_PY = ROOT / "scripts" / "uninstall_hooks.py"
 
+# Stand-in plugin root for the quoting check below; the space is the point.
+PLUGIN_ROOT_WITH_SPACE = "/plugin root with spaces"
+
 VALID_EVENTS = {
     "PreToolUse",
     "PostToolUse",
@@ -72,7 +78,29 @@ def check_schema(errors: list) -> dict:
                 if "${CLAUDE_PLUGIN_ROOT}/scripts/" not in command:
                     errors.append(f"hooks.json: {event}: command does not reference a scripts/ file: {command!r}")
                     continue
-                script_name = command.rsplit("/", 1)[-1]
+                # The plugin install path runs these commands verbatim --
+                # ${CLAUDE_PLUGIN_ROOT} expands to the installed plugin
+                # directory, which routinely contains spaces, so the path
+                # must survive shell splitting as a single token here too.
+                # (check_merge covers the same property for the separate
+                # raw-files install path, which rewrites these commands.)
+                # The check has to run against an *expanded* path: the bare
+                # placeholder contains no space, so an unquoted command looks
+                # like a single token until the plugin root is substituted in.
+                expanded = command.replace("${CLAUDE_PLUGIN_ROOT}", PLUGIN_ROOT_WITH_SPACE)
+                try:
+                    tokens = shlex.split(expanded)
+                except ValueError as exc:
+                    errors.append(f"hooks.json: {event}: command is not valid shell syntax ({exc}): {command!r}")
+                    continue
+                script_tokens = [t for t in tokens if t.startswith(PLUGIN_ROOT_WITH_SPACE + "/scripts/")]
+                if not script_tokens:
+                    errors.append(
+                        f"hooks.json: {event}: script path is not a single shell token "
+                        f"(missing quoting around ${{CLAUDE_PLUGIN_ROOT}}?): {command!r}"
+                    )
+                    continue
+                script_name = script_tokens[0].rsplit("/", 1)[-1]
                 if not (SCRIPTS_DIR / script_name).exists():
                     errors.append(f"hooks.json: {event}: references missing script hooks/scripts/{script_name}")
 

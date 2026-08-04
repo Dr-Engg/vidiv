@@ -4,23 +4,23 @@
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/scripts/smart-approve.py" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/block-dev-server.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/pre-push-check.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/commit-guard.js" }
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/smart-approve.py\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/block-dev-server.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/pre-push-check.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/commit-guard.js\"" }
         ]
       },
       {
         "matcher": "Write",
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/block-md-creation.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/secret-scanner.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/block-md-creation.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/secret-scanner.js\"" }
         ]
       },
       {
         "matcher": "Edit",
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/secret-scanner.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/secret-scanner.js\"" }
         ]
       }
     ],
@@ -28,56 +28,56 @@
       {
         "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/post-edit-check.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/lint-fix.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/type-check.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/auto-test.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/bundle-check.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/suggest-compact.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/post-edit-check.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/lint-fix.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/type-check.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/auto-test.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/bundle-check.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/suggest-compact.js\"" }
         ]
       }
     ],
     "SessionStart": [
       {
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/session-start.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context-loader.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-start.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context-loader.js\"" }
         ]
       }
     ],
     "SessionEnd": [
       {
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/session-end.js" },
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/learning-log.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-end.js\"" },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/learning-log.js\"" }
         ]
       }
     ],
     "PreCompact": [
       {
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/pre-compact.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/pre-compact.js\"" }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/stop-check.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/stop-check.js\"" }
         ]
       }
     ],
     "Notification": [
       {
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/notification-log.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/notification-log.js\"" }
         ]
       }
     ],
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/prompt-check.js" }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/prompt-check.js\"" }
         ]
       }
     ]

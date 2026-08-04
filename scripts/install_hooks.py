@@ -28,13 +28,17 @@ Every other key in settings.json is left untouched.
 The substituted script path is double-quoted in the command, because
 install paths routinely contain spaces (C:\\Users\\First Last\\...) and
 an unquoted `node /path with space/hook.js` silently breaks every hook.
+hooks.json ships its commands already quoted (the plugin install path
+runs them verbatim, and ${CLAUDE_PLUGIN_ROOT} has the same spaces
+problem), so the pattern below absorbs any quotes already around the
+placeholder and re-emits exactly one pair rather than nesting them.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-PLACEHOLDER = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/scripts(\S*)")
+PLACEHOLDER = re.compile(r'"?\$\{CLAUDE_PLUGIN_ROOT\}/scripts([^"\s]*)"?')
 
 
 def substituted_hooks(source_path: Path, scripts_dir: str) -> dict:
